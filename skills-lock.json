@@ -1,5 +1,12 @@
 {
   "skills": {
+    "fumadocs": {
+      "commit": "ba96bdb0001bbc4df32f9a1fe79a98af745e59c5",
+      "computedHash": "4ae8b79070379394e8025da055f39830bd9f2eab589b0c0e28f3f57965e4706b",
+      "skillPath": "skills/fumadocs/SKILL.md",
+      "source": "fuma-nama/fumadocs",
+      "sourceType": "github"
+    },
     "migrate-radix-to-base": {
       "commit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
       "computedHash": "7644de21e9aa533904def58c30f809ae6574c3cabc6396ab8b03dee751e8ffbe",
