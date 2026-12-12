@@ -1,4 +1,4 @@
-"use client";
+"use client"
 
 /**
  * SlideCommit, from https://motion-brew.com/components/slide-commit
@@ -17,141 +17,176 @@
  * permission notice are included in all copies or substantial portions.
  */
 
-import { clsx, type ClassValue } from "clsx";
-import { AnimatePresence, animate, motion, useAnimation, useMotionValue, useReducedMotion, useTransform, type Transition } from "motion/react";
-import * as React from "react";
-import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
-import { twMerge } from "tailwind-merge";
+import { clsx, type ClassValue } from "clsx"
+import {
+  AnimatePresence,
+  animate,
+  motion,
+  useAnimation,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+  type Transition,
+} from "motion/react"
+import * as React from "react"
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react"
+import { twMerge } from "tailwind-merge"
 
 // cn(): merges Tailwind classes, later ones win.
 /** Merge Tailwind classes, letting later classes win conflicts. */
 function cn(...inputs: ClassValue[]): string {
-  return twMerge(clsx(inputs));
+  return twMerge(clsx(inputs))
 }
 
 // Animated icon: chevron-right
 const ChevronRightIcon = (() => {
-interface ChevronRightIconHandle {
-  startAnimation: () => void;
-  stopAnimation: () => void;
-}
+  interface ChevronRightIconHandle {
+    startAnimation: () => void
+    stopAnimation: () => void
+  }
 
-interface ChevronRightIconProps extends React.HTMLAttributes<HTMLSpanElement> {
-  /** Size in px; by default it follows className, like a lucide icon. */
-  size?: number;
-  /** Play while true; when set, hover no longer drives it. */
-  active?: boolean;
-  /** Line weight, like a lucide icon's. Default `2`. */
-  strokeWidth?: number | string;
-}
+  interface ChevronRightIconProps extends React.HTMLAttributes<HTMLSpanElement> {
+    /** Size in px; by default it follows className, like a lucide icon. */
+    size?: number
+    /** Play while true; when set, hover no longer drives it. */
+    active?: boolean
+    /** Line weight, like a lucide icon's. Default `2`. */
+    strokeWidth?: number | string
+  }
 
-const DEFAULT_TRANSITION: Transition = {
-  times: [0, 0.4, 1],
-  duration: 0.5,
-};
+  const DEFAULT_TRANSITION: Transition = {
+    times: [0, 0.4, 1],
+    duration: 0.5,
+  }
 
-const ChevronRightIcon = forwardRef<
-  ChevronRightIconHandle,
-  ChevronRightIconProps
->(({ onMouseEnter, onMouseLeave, className, size, active, style, strokeWidth, ...props }, ref) => {
-  const controls = useAnimation();
-  const isControlledRef = useRef(false);
+  const ChevronRightIcon = forwardRef<
+    ChevronRightIconHandle,
+    ChevronRightIconProps
+  >(
+    (
+      {
+        onMouseEnter,
+        onMouseLeave,
+        className,
+        size,
+        active,
+        style,
+        strokeWidth,
+        ...props
+      },
+      ref
+    ) => {
+      const controls = useAnimation()
+      const isControlledRef = useRef(false)
 
-  useImperativeHandle(ref, () => {
-    isControlledRef.current = true;
-    return {
-      startAnimation: () => controls.start("animate"),
-      stopAnimation: () => controls.start("normal"),
-    };
-  });
+      useImperativeHandle(ref, () => {
+        isControlledRef.current = true
+        return {
+          startAnimation: () => controls.start("animate"),
+          stopAnimation: () => controls.start("normal"),
+        }
+      })
 
-  const handleMouseEnter = useCallback(
-    (e: React.MouseEvent<HTMLSpanElement>) => {
-      if (isControlledRef.current) {
-        onMouseEnter?.(e);
-      } else {
-        controls.start("animate");
-      }
-    },
-    [controls, onMouseEnter]
-  );
+      const handleMouseEnter = useCallback(
+        (e: React.MouseEvent<HTMLSpanElement>) => {
+          if (isControlledRef.current) {
+            onMouseEnter?.(e)
+          } else {
+            controls.start("animate")
+          }
+        },
+        [controls, onMouseEnter]
+      )
 
-  const handleMouseLeave = useCallback(
-    (e: React.MouseEvent<HTMLSpanElement>) => {
-      if (isControlledRef.current) {
-        onMouseLeave?.(e);
-      } else {
-        controls.start("normal");
-      }
-    },
-    [controls, onMouseLeave]
-  );
-    // Play with the nearest interactive parent, or whenever `active` is set.
-    // Reduced motion keeps the icon still.
-    const wrap = useRef<HTMLSpanElement>(null);
-    const reduced = useReducedMotion();
-    const [hosted, setHosted] = useState(false);
-    useEffect(() => {
-      const fake = {} as React.MouseEvent<HTMLSpanElement>;
-      if (reduced) {
-        setHosted(true);
-        return;
-      }
-      if (active !== undefined) {
-        setHosted(true);
-        (active ? handleMouseEnter : handleMouseLeave)(fake);
-        return;
-      }
-      const host = wrap.current?.parentElement?.closest<HTMLElement>("button, a, [role=button], [role=menuitem], [role=tab], [role=switch], [role=radio], label");
-      setHosted(!!host);
-      if (!host) return;
-      const on = () => handleMouseEnter(fake);
-      const off = () => handleMouseLeave(fake);
-      host.addEventListener("pointerenter", on);
-      host.addEventListener("pointerleave", off);
-      return () => {
-        host.removeEventListener("pointerenter", on);
-        host.removeEventListener("pointerleave", off);
-      };
-    }, [active, reduced, handleMouseEnter, handleMouseLeave]);
+      const handleMouseLeave = useCallback(
+        (e: React.MouseEvent<HTMLSpanElement>) => {
+          if (isControlledRef.current) {
+            onMouseLeave?.(e)
+          } else {
+            controls.start("normal")
+          }
+        },
+        [controls, onMouseLeave]
+      )
+      // Play with the nearest interactive parent, or whenever `active` is set.
+      // Reduced motion keeps the icon still.
+      const wrap = useRef<HTMLSpanElement>(null)
+      const reduced = useReducedMotion()
+      const [hosted, setHosted] = useState(false)
+      useEffect(() => {
+        const fake = {} as React.MouseEvent<HTMLSpanElement>
+        if (reduced) {
+          setHosted(true)
+          return
+        }
+        if (active !== undefined) {
+          setHosted(true)
+          ;(active ? handleMouseEnter : handleMouseLeave)(fake)
+          return
+        }
+        const host = wrap.current?.parentElement?.closest<HTMLElement>(
+          "button, a, [role=button], [role=menuitem], [role=tab], [role=switch], [role=radio], label"
+        )
+        setHosted(!!host)
+        if (!host) return
+        const on = () => handleMouseEnter(fake)
+        const off = () => handleMouseLeave(fake)
+        host.addEventListener("pointerenter", on)
+        host.addEventListener("pointerleave", off)
+        return () => {
+          host.removeEventListener("pointerenter", on)
+          host.removeEventListener("pointerleave", off)
+        }
+      }, [active, reduced, handleMouseEnter, handleMouseLeave])
 
-  return (
-    <span
-      ref={wrap}
-      className={cn("inline-grid size-6 shrink-0 place-items-center align-middle [&>svg]:size-full", className)}
-      style={size ? { width: size, height: size, ...style } : style}
-      onMouseEnter={hosted ? undefined : handleMouseEnter}
-      onMouseLeave={hosted ? undefined : handleMouseLeave}
-      {...props}
-    >
-      <svg
-        fill="none"
-        height={size}
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={strokeWidth ?? 2}
-        viewBox="0 0 24 24"
-        width={size}
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <motion.path
-          animate={controls}
-          d="m9 18 6-6-6-6"
-          transition={DEFAULT_TRANSITION}
-          variants={{
-            normal: { x: 0 },
-            animate: { x: [0, 2, 0] },
-          }}
-        />
-      </svg>
-    </span>
-  );
-});
+      return (
+        <span
+          ref={wrap}
+          className={cn(
+            "inline-grid size-6 shrink-0 place-items-center align-middle [&>svg]:size-full",
+            className
+          )}
+          style={size ? { width: size, height: size, ...style } : style}
+          onMouseEnter={hosted ? undefined : handleMouseEnter}
+          onMouseLeave={hosted ? undefined : handleMouseLeave}
+          {...props}
+        >
+          <svg
+            fill="none"
+            height={size}
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={strokeWidth ?? 2}
+            viewBox="0 0 24 24"
+            width={size}
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <motion.path
+              animate={controls}
+              d="m9 18 6-6-6-6"
+              transition={DEFAULT_TRANSITION}
+              variants={{
+                normal: { x: 0 },
+                animate: { x: [0, 2, 0] },
+              }}
+            />
+          </svg>
+        </span>
+      )
+    }
+  )
 
-ChevronRightIcon.displayName = "ChevronRightIcon";
-  return ChevronRightIcon;
-})();
+  ChevronRightIcon.displayName = "ChevronRightIcon"
+  return ChevronRightIcon
+})()
 
 // SlideCommit
 
@@ -180,30 +215,30 @@ ChevronRightIcon.displayName = "ChevronRightIcon";
 
 export interface SlideCommitProps {
   /** Label in the track. Default `"Slide to commit"`. */
-  label?: string;
+  label?: string
   /** Label while the action runs. Default `"Committing"`. */
-  pendingLabel?: string;
+  pendingLabel?: string
   /** Label once committed. Default `"Committed"`. */
-  doneLabel?: string;
+  doneLabel?: string
   /** Share of the track the handle must pass to commit, 0.5 to 0.95. Default `0.82`. */
-  threshold?: number;
+  threshold?: number
   /** Called on commit. Return a promise to hold the spinner until it settles; a rejection springs back. */
-  onCommit?: () => void | Promise<unknown>;
+  onCommit?: () => void | Promise<unknown>
   /** Seconds before it resets on its own. `0` waits for a press. Default `2.4`. */
-  resetAfter?: number;
-  className?: string;
+  resetAfter?: number
+  className?: string
 }
 
-type Phase = "idle" | "loading" | "done";
+type Phase = "idle" | "loading" | "done"
 
-const HANDLE = 48;
-const PAD = 4;
-const INK = "#242423";
-const SUCCESS = "#269a5a";
+const HANDLE = 48
+const PAD = 4
+const INK = "#242423"
+const SUCCESS = "#269a5a"
 /** The same soft tint as the search pill, so the track reads on any light surface. */
-const TRACK = "rgba(36, 36, 35, 0.06)";
-const GLIDE = [0.22, 1, 0.36, 1] as const;
-const HOME = { type: "spring", stiffness: 520, damping: 26 } as const;
+const TRACK = "rgba(36, 36, 35, 0.06)"
+const GLIDE = [0.22, 1, 0.36, 1] as const
+const HOME = { type: "spring", stiffness: 520, damping: 26 } as const
 
 export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
   function SlideCommit(
@@ -216,114 +251,111 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
       resetAfter = 2.4,
       className,
     },
-    ref,
+    ref
   ) {
-    const still = !!useReducedMotion();
-    const track = React.useRef<HTMLDivElement>(null);
-    React.useImperativeHandle(ref, () => track.current as HTMLDivElement);
-    const [phase, setPhase] = React.useState<Phase>("idle");
-    const [armed, setArmed] = React.useState(false);
-    const [max, setMax] = React.useState(0);
-    const x = useMotionValue(0);
-    const pass = Math.min(0.95, Math.max(0.5, threshold));
+    const still = !!useReducedMotion()
+    const track = React.useRef<HTMLDivElement>(null)
+    React.useImperativeHandle(ref, () => track.current as HTMLDivElement)
+    const [phase, setPhase] = React.useState<Phase>("idle")
+    const [armed, setArmed] = React.useState(false)
+    const [max, setMax] = React.useState(0)
+    const x = useMotionValue(0)
+    const pass = Math.min(0.95, Math.max(0.5, threshold))
 
     // How far along the handle is, 0 to 1, drives the fill and the label.
-    const progress = useTransform(x, (v) => (max > 0 ? v / max : 0));
-    const fill = useTransform(x, (v) => v + HANDLE + PAD * 2);
-    const labelOpacity = useTransform(progress, [0, 0.55], [1, 0]);
-    const labelShift = useTransform(progress, [0, 1], [0, 18]);
+    const progress = useTransform(x, (v) => (max > 0 ? v / max : 0))
+    const fill = useTransform(x, (v) => v + HANDLE + PAD * 2)
+    const labelOpacity = useTransform(progress, [0, 0.55], [1, 0])
+    const labelShift = useTransform(progress, [0, 1], [0, 18])
 
     React.useLayoutEffect(() => {
-      const el = track.current;
-      if (!el) return;
-      const measure = () => setMax(el.clientWidth - HANDLE - PAD * 2);
-      measure();
-      const ro = new ResizeObserver(measure);
-      ro.observe(el);
-      return () => ro.disconnect();
-    }, []);
+      const el = track.current
+      if (!el) return
+      const measure = () => setMax(el.clientWidth - HANDLE - PAD * 2)
+      measure()
+      const ro = new ResizeObserver(measure)
+      ro.observe(el)
+      return () => ro.disconnect()
+    }, [])
 
     // A small pulse when the handle crosses the line, so the commit is felt before release.
     React.useEffect(
       () =>
         progress.on("change", (p) => {
-          if (phase !== "idle") return;
-          const on = p >= pass;
-          setArmed((a) => (a === on ? a : on));
+          if (phase !== "idle") return
+          const on = p >= pass
+          setArmed((a) => (a === on ? a : on))
         }),
-      [progress, pass, phase],
-    );
+      [progress, pass, phase]
+    )
 
     const reset = React.useCallback(() => {
-      setPhase("idle");
-      setArmed(false);
-      animate(x, 0, still ? { duration: 0 } : HOME);
-    }, [still, x]);
+      setPhase("idle")
+      setArmed(false)
+      animate(x, 0, still ? { duration: 0 } : HOME)
+    }, [still, x])
 
     // Done resets itself after a while unless asked to wait.
     React.useEffect(() => {
-      if (phase !== "done" || resetAfter <= 0) return;
-      const t = window.setTimeout(reset, resetAfter * 1000);
-      return () => window.clearTimeout(t);
-    }, [phase, resetAfter, reset]);
+      if (phase !== "done" || resetAfter <= 0) return
+      const t = window.setTimeout(reset, resetAfter * 1000)
+      return () => window.clearTimeout(t)
+    }, [phase, resetAfter, reset])
 
     const commit = async () => {
-      if (phase !== "idle") return;
-      setPhase("loading");
+      if (phase !== "idle") return
+      setPhase("loading")
       await animate(
         x,
         max,
         still
           ? { duration: 0 }
-          : { type: "spring", stiffness: 600, damping: 34 },
-      );
+          : { type: "spring", stiffness: 600, damping: 34 }
+      )
       try {
         await Promise.all([
           onCommit?.(),
           new Promise((r) => setTimeout(r, still ? 150 : 900)),
-        ]);
-        setPhase("done");
+        ])
+        setPhase("done")
       } catch {
-        reset();
+        reset()
       }
-    };
+    }
 
     const release = () => {
-      if (phase !== "idle") return;
-      if (x.get() >= max * pass) void commit();
-      else animate(x, 0, still ? { duration: 0 } : HOME);
-    };
+      if (phase !== "idle") return
+      if (x.get() >= max * pass) void commit()
+      else animate(x, 0, still ? { duration: 0 } : HOME)
+    }
 
     const onKey = (e: React.KeyboardEvent) => {
       if (phase === "done" && (e.key === "Enter" || e.key === " ")) {
-        e.preventDefault();
-        return reset();
+        e.preventDefault()
+        return reset()
       }
-      if (phase !== "idle") return;
+      if (phase !== "idle") return
       if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        void commit();
+        e.preventDefault()
+        void commit()
       } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-        e.preventDefault();
+        e.preventDefault()
         const next = Math.max(
           0,
-          Math.min(
-            max,
-            x.get() + (e.key === "ArrowRight" ? 1 : -1) * max * 0.2,
-          ),
-        );
+          Math.min(max, x.get() + (e.key === "ArrowRight" ? 1 : -1) * max * 0.2)
+        )
         animate(
           x,
           next,
           still
             ? { duration: 0 }
-            : { type: "spring", stiffness: 500, damping: 32 },
-        );
-        if (next >= max * pass) void commit();
+            : { type: "spring", stiffness: 500, damping: 32 }
+        )
+        if (next >= max * pass) void commit()
       }
-    };
+    }
 
-    const done = phase === "done";
+    const done = phase === "done"
 
     return (
       <motion.div
@@ -338,12 +370,11 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
         animate={done && !still ? { scaleX: [1, 1.025, 1] } : { scaleX: 1 }}
         transition={{ duration: 0.45, ease: GLIDE }}
         className={cn(
-          "relative h-14 w-[320px] max-w-full select-none overflow-hidden rounded-full outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900",
+          "relative h-14 w-full min-w-50 overflow-hidden rounded-full outline-none select-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900",
           done ? "cursor-pointer" : "cursor-default",
-          className,
+          className
         )}
       >
-        {/* The fill stretches behind the handle as it travels. */}
         <motion.span
           aria-hidden
           className="absolute inset-y-0 left-0 rounded-full"
@@ -375,7 +406,7 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
         <motion.span
           className={cn(
             "pointer-events-none absolute inset-0 grid place-items-center text-sm font-medium",
-            phase === "idle" ? "pl-[60px] pr-6" : "pl-6 pr-[60px]",
+            phase === "idle" ? "pr-6 pl-[60px]" : "pr-[60px] pl-6"
           )}
           style={
             phase === "idle"
@@ -387,7 +418,7 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
             <span
               className={cn(
                 "bg-clip-text text-transparent",
-                !still && "animate-[slide-commit-shine_2.2s_linear_infinite]",
+                !still && "animate-[slide-commit-shine_2.2s_linear_infinite]"
               )}
               style={{
                 backgroundImage:
@@ -420,7 +451,7 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
                   className={cn(
                     "bg-clip-text text-transparent",
                     !still &&
-                      "animate-[slide-commit-shine_1.6s_linear_infinite]",
+                      "animate-[slide-commit-shine_1.6s_linear_infinite]"
                   )}
                   style={{
                     backgroundImage:
@@ -455,7 +486,7 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
               <motion.span
                 key={d}
                 aria-hidden
-                className="pointer-events-none absolute right-1 top-1 size-12 rounded-full border-2 border-white"
+                className="pointer-events-none absolute top-1 right-1 size-12 rounded-full border-2 border-white"
                 initial={{ scale: 1, opacity: 0.8 }}
                 animate={{ scale: 2.2, opacity: 0 }}
                 exit={{ opacity: 0 }}
@@ -493,10 +524,10 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
             backgroundColor: { duration: 0.3, ease: GLIDE },
           }}
           className={cn(
-            "absolute left-1 top-1 grid size-12 place-items-center rounded-full shadow-[0_1px_2px_rgba(0,0,0,0.12),0_6px_16px_-6px_rgba(0,0,0,0.35)] outline-none",
+            "absolute top-1 left-1 grid size-12 place-items-center rounded-full shadow-[0_1px_2px_rgba(0,0,0,0.12),0_6px_16px_-6px_rgba(0,0,0,0.35)] outline-none",
             phase === "idle"
               ? "cursor-grab active:cursor-grabbing"
-              : "cursor-default",
+              : "cursor-default"
           )}
         >
           <AnimatePresence mode="popLayout" initial={false}>
@@ -577,7 +608,6 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
 
         <style>{`@keyframes slide-commit-shine { from { background-position: 100% 0 } to { background-position: -150% 0 } }`}</style>
       </motion.div>
-    );
-  },
-);
-
+    )
+  }
+)
