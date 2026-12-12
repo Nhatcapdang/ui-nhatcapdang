@@ -78,6 +78,45 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@animate-ui/react@npm:^2.5.1":
+  version: 2.5.1
+  resolution: "@animate-ui/react@npm:2.5.1"
+  peerDependencies:
+    "@base-ui/react": ^1.8.0
+    "@floating-ui/react": ^0.27.20
+    "@shadcn/react": ^0.3.1
+    embla-carousel: ^8.6.0
+    embla-carousel-react: ^8.6.0
+    input-otp: ^1.5.0
+    motion: ^14.0.0 || ^15.0.0
+    radix-ui: ^1.6.0
+    react: ^19.0.0
+    react-aria-components: ^1.21.0
+    react-dom: ^19.0.0
+    shiki: ^4.5.0
+  peerDependenciesMeta:
+    "@base-ui/react":
+      optional: true
+    "@floating-ui/react":
+      optional: true
+    "@shadcn/react":
+      optional: true
+    embla-carousel:
+      optional: true
+    embla-carousel-react:
+      optional: true
+    input-otp:
+      optional: true
+    radix-ui:
+      optional: true
+    react-aria-components:
+      optional: true
+    shiki:
+      optional: true
+  checksum: 10c0/f2b93e4e4b3036465f9cc8d6c31cc184fdb28c0586e203f4a8017e4a544b6f993c4a6bc42f85b2b657403ae666716d3b33073397e47981892136e083fdcca2ed
+  languageName: node
+  linkType: hard
+
 "@babel/code-frame@npm:^7.29.17":
   version: 7.29.17
   resolution: "@babel/code-frame@npm:7.29.17"
@@ -1072,6 +1111,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@mantine/hooks@npm:^9.9.1":
+  version: 9.9.1
+  resolution: "@mantine/hooks@npm:9.9.1"
+  peerDependencies:
+    react: ^19.2.0
+    react-dom: ^19.2.0
+  checksum: 10c0/cca1bcaa9e0c472e4cbe33630340b06f3bb654d918182821a007cd438f15d3e51362d678380e5499ae4da26bd9f8d5584491a147fbe8406186377bcb12781a96
+  languageName: node
+  linkType: hard
+
 "@mdx-js/mdx@npm:^3.1.1":
   version: 3.1.1
   resolution: "@mdx-js/mdx@npm:3.1.1"
@@ -1577,6 +1626,25 @@ __metadata:
     postcss: "npm:^8.5.25"
     tailwindcss: "npm:4.3.5"
   checksum: 10c0/fe739b6cc968c05b9a22ba4e56f2f0ca3c71398804afdd0023645eb23ef974c10089e4032f0ad682830a9ba9e0021173790a81a88e6681f89f6612429626c2a8
+  languageName: node
+  linkType: hard
+
+"@tanstack/hotkeys@npm:0.49.0":
+  version: 0.49.0
+  resolution: "@tanstack/hotkeys@npm:0.49.0"
+  checksum: 10c0/aded4762e6b91d92989296ede4b6ad0fe16fb4521eb73aba8967e19d8157f712a2deb6a3c71fb181b6d735c75f9d3e0162df5b7ff598619c268ef41d94d59a4d
+  languageName: node
+  linkType: hard
+
+"@tanstack/react-hotkeys@npm:^0.37.0":
+  version: 0.37.0
+  resolution: "@tanstack/react-hotkeys@npm:0.37.0"
+  dependencies:
+    "@tanstack/hotkeys": "npm:0.49.0"
+  peerDependencies:
+    react: ">=18.0.0"
+    react-dom: ">=18.0.0"
+  checksum: 10c0/fd8b3dffd321a18654f74aebae0213d934b9bbb6aecad6b34daba5f173c8d09d155e6fe7067a4a40be10138c1d24cfa98e1379476437624aab354695260d57ac
   languageName: node
   linkType: hard
 
@@ -2856,12 +2924,15 @@ __metadata:
   resolution: "dsda@workspace:."
   dependencies:
     "@ai-sdk/react": "npm:^4.0.0"
+    "@animate-ui/react": "npm:^2.5.1"
     "@base-ui/react": "npm:^1.9.0"
     "@fuma-translate/react": "npm:^1.0.2"
     "@fumadocs/language": "npm:^0.2.22"
+    "@mantine/hooks": "npm:^9.9.1"
     "@openrouter/ai-sdk-provider": "npm:^3.1.0"
     "@pierre/highlights": "npm:^0.6.0"
     "@tailwindcss/postcss": "npm:^4"
+    "@tanstack/react-hotkeys": "npm:^0.37.0"
     "@types/hast": "npm:^3.0.5"
     "@types/mdx": "npm:^2.0.14"
     "@types/node": "npm:^20"
