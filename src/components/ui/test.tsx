@@ -11,6 +11,7 @@ export default function Test() {
         description="Slide to confirm: drag the handle past the line and it commits with a spinner and a green check; let go early and it springs home."
         tags={["Buttons", "Drag", "Motion"]}
         related={["Download", "Receipt", "Fuse", "Magnetic"]}
+        source="src/components/ui/buttons/slide-commit.tsx"
       >
         <CardComp>
           <SlideCommitDemo />
@@ -21,6 +22,7 @@ export default function Test() {
         description="A text that rotates around a circle."
         tags={["Text", "Motion"]}
         related={["Download", "Receipt", "Fuse", "Magnetic"]}
+        source="src/components/ui/texts/rotating-text.tsx"
       >
         <CardComp>
           <RotatingText text="Nhat Cap Dang • " />

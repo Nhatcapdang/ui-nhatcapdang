@@ -34,6 +34,11 @@ export function SlideCommitDemo() {
   const { threshold, resetAfter, text } = useControls(controls)
 
   return (
-    <SlideCommit label={text} threshold={threshold} resetAfter={resetAfter} />
+    <SlideCommit
+      label={text}
+      threshold={threshold}
+      resetAfter={resetAfter}
+      className="max-w-xs"
+    />
   )
 }

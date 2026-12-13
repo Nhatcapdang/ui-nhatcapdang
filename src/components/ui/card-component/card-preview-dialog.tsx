@@ -20,13 +20,14 @@ import {
 } from "../dialog"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../tabs"
 import { CustomizeFields, useCustomizeContext } from "./customize-ctx"
+import { FileSource } from "./file-source"
 
 export default function CardPreviewDialog({
   children,
 }: {
   children: React.ReactNode
 }) {
-  const { name, description, tags, related } = useCustomizeContext()
+  const { name, description, tags, related, source } = useCustomizeContext()
 
   return (
     <Dialog>
@@ -105,10 +106,24 @@ export default function CardPreviewDialog({
                 </Button>
               }
             />
-            <div className="grid min-h-0 flex-1 place-items-center px-8">
-              <TabsContent value="preview">{children}</TabsContent>
-              <TabsContent value="source" className="text-sm text-[#8b877d]">
-                Source
+            <div className="flex min-h-0 flex-1 flex-col">
+              <TabsContent
+                value="preview"
+                className="grid min-h-0 place-items-center px-8"
+              >
+                {children}
+              </TabsContent>
+              <TabsContent
+                value="source"
+                className="min-h-0 overflow-hidden px-4 pt-14"
+              >
+                {source ? (
+                  <FileSource path={source} />
+                ) : (
+                  <p className="grid h-full place-items-center text-sm text-[#8b877d]">
+                    Source
+                  </p>
+                )}
               </TabsContent>
             </div>
             <div className="flex justify-end px-6 pb-5">
