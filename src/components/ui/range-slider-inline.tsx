@@ -322,7 +322,7 @@ export function InlineSlider({
       onPointerCancel={endGesture}
       onLostPointerCapture={endGesture}
       className={cn(
-        "relative h-10 w-full touch-none overflow-hidden rounded-lg bg-muted select-none",
+        "relative h-10 w-full touch-none overflow-hidden rounded-lg bg-foreground/15 select-none",
         TOUCH_GESTURE_CLASS,
         options.disabled
           ? "pointer-events-none opacity-50"
@@ -351,7 +351,7 @@ export function InlineSlider({
         </span>
         <span
           ref={readoutRef}
-          className="absolute end-5 top-1/2 max-w-[40%] -translate-y-1/2 truncate text-sm leading-5 font-medium tracking-tight tabular-nums"
+          className="absolute inset-e-5 top-1/2 max-w-[40%] -translate-y-1/2 truncate text-sm leading-5 font-medium tracking-tight tabular-nums"
         >
           {format(current)}
         </span>

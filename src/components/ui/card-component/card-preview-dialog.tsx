@@ -1,7 +1,6 @@
 "use client"
 
 import { Badge } from "@/components/ui/badge"
-import { InlineSlider } from "@/components/ui/range-slider-inline"
 import {
   ArrowUpRight,
   Bug,
@@ -20,20 +19,15 @@ import {
   DialogTrigger,
 } from "../dialog"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../tabs"
-
-const TAGS = ["Buttons", "Drag", "Motion"]
-const RELATED = [
-  "Download button",
-  "Receipt button",
-  "Fuse button",
-  "Magnetic button",
-]
+import { CustomizeFields, useCustomizeContext } from "./customize-ctx"
 
 export default function CardPreviewDialog({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const { name, description, tags, related } = useCustomizeContext()
+
   return (
     <Dialog>
       <DialogTrigger
@@ -51,45 +45,20 @@ export default function CardPreviewDialog({
             <div className="flex flex-col gap-4">
               <div className="flex flex-col gap-2">
                 <DialogTitle className="text-[18px] font-semibold tracking-tight text-[#161513]">
-                  Slide commit
+                  {name}
                 </DialogTitle>
                 <div className="flex flex-wrap gap-1.5">
-                  {TAGS.map((tag) => (
+                  {tags.map((tag) => (
                     <Badge key={tag} variant="outline" size="lg" radius="full">
                       {tag}
                     </Badge>
                   ))}
                 </div>
                 <DialogDescription className="text-[13px] leading-snug text-[#57544d]">
-                  Slide to confirm: drag the handle past the line and it commits
-                  with a spinner and a green check; let go early and it springs
-                  home.
+                  {description}
                 </DialogDescription>
               </div>
-              <div className="flex flex-col gap-2">
-                <p className="text-[13px] font-medium text-[#161513]">
-                  Customize
-                </p>
-                <InlineSlider
-                  sound
-                  defaultValue={48}
-                  min={8}
-                  max={128}
-                  label="Threshold"
-                  aria-label="Threshold"
-                  formatValueText={(value) => `${value} pixels`}
-                />
-                <InlineSlider
-                  sound
-                  defaultValue={48}
-                  min={8}
-                  max={128}
-                  step={8}
-                  label="Reset after"
-                  aria-label="Reset after"
-                  formatValueText={(value) => `${value} pixels`}
-                />
-              </div>
+              <CustomizeFields />
             </div>
             <div>
               <div className="mb-2 flex items-baseline justify-between">
@@ -107,15 +76,15 @@ export default function CardPreviewDialog({
                 </Button>
               </div>
               <div className="flex flex-wrap gap-1.5">
-                {RELATED.map((name) => (
+                {related.map((item) => (
                   <Button
-                    key={name}
+                    key={item}
                     type="button"
                     variant="ghost"
                     size="sm"
                     className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[13px] text-foreground hover:bg-black/5"
                   >
-                    {name}
+                    {item}
                     <ArrowUpRight className="size-3 text-foreground" />
                   </Button>
                 ))}

@@ -6,6 +6,7 @@ import Link from "next/link"
 import { useState, useSyncExternalStore } from "react"
 import { Button } from "../button"
 import CardPreviewDialog from "./card-preview-dialog"
+import { useCustomizeContext } from "./customize-ctx"
 
 const EASE = [0.22, 1, 0.36, 1] as const
 const REVEAL = 52
@@ -24,6 +25,7 @@ function hoverNone() {
 }
 
 export default function CardComp({ children }: { children: React.ReactNode }) {
+  const { name } = useCustomizeContext()
   const reduceMotion = useReducedMotion()
   const alwaysRevealed = useSyncExternalStore(
     subscribeHoverNone,
@@ -77,12 +79,12 @@ export default function CardComp({ children }: { children: React.ReactNode }) {
             href="/components/otp-code"
             className="flex min-w-0 flex-1 items-baseline gap-2 rounded-md text-[16px] outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <span className="text-ink truncate font-medium">OTP code</span>
+            <span className="text-ink truncate font-medium">{name}</span>
             <span className="text-ink-3 shrink-0">Type</span>
           </Link>
           <Button
             type="button"
-            aria-label="Replay OTP code"
+            aria-label={`Replay ${name}`}
             onClick={() => setReplayKey((key) => key + 1)}
           >
             Replay
