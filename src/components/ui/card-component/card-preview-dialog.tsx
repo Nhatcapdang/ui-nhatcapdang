@@ -7,6 +7,7 @@ import {
   Copy,
   Download,
   MessageSquare,
+  Smartphone,
   XIcon,
 } from "lucide-react"
 import { Button } from "../button"
@@ -18,6 +19,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../dialog"
+import { Iphone } from "../iphone"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../tabs"
 import { CustomizeFields, useCustomizeContext } from "./customize-ctx"
 import { FileSource } from "./file-source"
@@ -114,6 +116,14 @@ export default function CardPreviewDialog({
                 {children}
               </TabsContent>
               <TabsContent
+                value="phone"
+                className="grid min-h-0 place-items-center overflow-hidden px-8 py-6"
+              >
+                <Iphone className="h-[min(640px,calc(100dvh-14rem))] w-auto max-w-full">
+                  {children}
+                </Iphone>
+              </TabsContent>
+              <TabsContent
                 value="source"
                 className="min-h-0 overflow-hidden px-4 pt-14"
               >
@@ -134,6 +144,13 @@ export default function CardPreviewDialog({
                     className="h-8 flex-none rounded-full px-3 text-[13px] shadow-none data-active:bg-[#f4f4f4]"
                   >
                     Preview
+                  </TabsTrigger>
+                  <TabsTrigger
+                    value="phone"
+                    aria-label="Phone preview"
+                    className="h-8 flex-none rounded-full px-3 text-[13px] shadow-none data-active:bg-[#f4f4f4]"
+                  >
+                    <Smartphone aria-hidden="true" className="size-4" />
                   </TabsTrigger>
                   <TabsTrigger
                     value="source"

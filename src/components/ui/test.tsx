@@ -1,6 +1,7 @@
 import CardComp from "./card-component/card-comp"
 import { CustomizeProvider } from "./card-component/customize-ctx"
 import { SlideCommitDemo } from "./card-component/slide-commit-demo"
+import { Iphone } from "./iphone"
 import { RotatingText } from "./texts/rotating-text"
 
 export default function Test() {
@@ -28,6 +29,7 @@ export default function Test() {
           <RotatingText text="Nhat Cap Dang • " />
         </CardComp>
       </CustomizeProvider>
+      <Iphone />
     </div>
   )
 }
