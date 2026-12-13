@@ -1,0 +1,79 @@
+---
+description: Enforce TanStack Hotkeys for all keyboard shortcut implementations.
+alwaysApply: false
+---
+
+# Keyboard Shortcuts Rules
+
+## Mandatory Library
+
+- MUST use `@tanstack/react-hotkeys` for all keyboard shortcut implementations in React applications.
+- MUST prefer `useHotkey` for a single shortcut.
+- MUST prefer `useHotkeys` for multiple shortcuts.
+- MUST use `HotkeysProvider` when provider-level configuration, scopes, or app hotkeys are needed.
+- MUST use the official TanStack Hotkeys API.
+
+## Forbidden Implementations
+
+- DO NOT manually implement keyboard shortcuts using:
+  - window.addEventListener('keydown', ...)
+  - window.addEventListener('keyup', ...)
+  - document.addEventListener('keydown', ...)
+  - document.addEventListener('keyup', ...)
+  - Custom keyboard event listeners using useEffect.
+- DO NOT create custom keyboard shortcut managers.
+- DO NOT reinvent functionality already provided by TanStack Hotkeys.
+
+## Implementation Guidelines
+
+- Use TypeScript.
+- Use `Mod` instead of hardcoding `Ctrl` or `Meta` for cross-platform shortcuts.
+- Use `enabled` to conditionally activate shortcuts.
+- Respect input fields and editable elements.
+- Use scopes for dialogs, modals, and contextual shortcuts when appropriate.
+- Ensure shortcuts are automatically cleaned up when components unmount.
+- Follow React Hooks rules.
+
+## Examples
+
+Single shortcut:
+
+```tsx
+import { useHotkey } from '@tanstack/react-hotkeys'
+
+useHotkey('Mod+K', () => {
+openSearch()
+})
+```
+
+Multiple shortcuts:
+
+```tsx
+import { useHotkeys } from '@tanstack/react-hotkeys'
+
+useHotkeys([
+{
+hotkey: 'Mod+S',
+callback: () => save(),
+},
+{
+hotkey: 'Escape',
+callback: () => close(),
+},
+])
+```
+
+## Exception
+
+Only use native keyboard event listeners when:
+
+1. The functionality cannot be implemented using TanStack Hotkeys.
+2. The code runs outside React and the official library APIs are insufficient.
+3. There is a documented technical reason.
+
+If an exception is necessary, explain why before implementing it.
+
+## Before Writing Code
+
+Always check whether `@tanstack/react-hotkeys` is already installed.
+If not installed, inform the developer instead of silently implementing a custom solution.

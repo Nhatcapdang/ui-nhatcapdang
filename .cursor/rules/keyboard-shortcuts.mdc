@@ -1,0 +1,103 @@
+---
+description: Enforce @mantine/hooks for common React hooks and browser-related utilities.
+alwaysApply: false
+---
+
+# Mantine Hooks Rules
+
+## Mandatory Library
+
+- MUST prioritize `@mantine/hooks` for common React hooks and UI utilities.
+- MUST check the official Mantine Hooks API before implementing custom hooks.
+- MUST use the existing Mantine hook whenever it covers the required functionality.
+- MUST use TypeScript with proper type inference.
+- MUST import hooks directly from `@mantine/hooks`.
+
+## Preferred Hooks
+
+Use the appropriate Mantine hook for these use cases:
+
+### State Management
+
+- useDebouncedValue: Debounce rapidly changing values.
+- useDebouncedCallback: Debounce callback execution.
+- useThrottledValue: Throttle frequently changing values.
+- useThrottledCallback: Throttle callback execution.
+- useDisclosure: Manage boolean states such as modals and drawers.
+- useToggle: Toggle between values.
+- useListState: Manage array state.
+- useMap: Manage Map state.
+- useSet: Manage Set state.
+- useLocalStorage: Persist state in localStorage.
+- useSessionStorage: Persist state in sessionStorage.
+- usePrevious: Access the previous value.
+
+### UI and DOM
+
+- useClickOutside: Detect clicks outside an element.
+- useClickAnyWhere: Detect clicks anywhere on the document.
+- useHover: Track hover state.
+- useFocusWithin: Track focus within an element.
+- useFocusTrap: Trap focus inside an element.
+- useFocusReturn: Restore focus after an interaction.
+- useMergedRef: Combine multiple refs.
+- useResizeObserver: Observe element dimensions.
+- useIntersection: Observe element visibility.
+- useElementSize: Track element dimensions.
+- useWindowScroll: Track window scroll position.
+- useScrollIntoView: Scroll to an element.
+- useViewportSize: Get viewport dimensions.
+- useMediaQuery: Subscribe to media queries.
+- useReducedMotion: Respect user motion preferences.
+- useFullscreen: Manage fullscreen mode.
+
+### Browser Utilities
+
+- useClipboard: Copy text to clipboard.
+- useDocumentTitle: Update document title.
+- useFavicon: Update favicon.
+- useNetwork: Track network status.
+- useOnline: Track online/offline status.
+- useIdle: Detect user inactivity.
+- usePageLeave: Detect when the user leaves the page.
+- useInterval: Manage intervals.
+- useTimeout: Manage timeouts.
+- useWindowEvent: Subscribe to window events.
+- useEventListener: Subscribe to DOM events.
+- useHotkeys: Handle keyboard shortcuts.
+- useHash: Read and update URL hash.
+
+## Forbidden Patterns
+
+- DO NOT reinvent existing Mantine hooks.
+- DO NOT create custom hooks for functionality already supported by @mantine/hooks.
+- DO NOT manually implement browser subscriptions when an appropriate Mantine hook exists.
+- DO NOT use window.addEventListener or document.addEventListener directly when useWindowEvent, useEventListener, or another suitable Mantine hook covers the use case.
+- DO NOT use setInterval or setTimeout inside useEffect when useInterval or useTimeout is suitable.
+- DO NOT duplicate state-management logic already provided by Mantine hooks.
+
+## React and Next.js Guidelines
+
+- Follow React Hooks rules.
+- Ensure hooks are called at the top level of React components or custom hooks.
+- Avoid unnecessary effects and duplicated state.
+- Consider SSR and hydration compatibility in Next.js.
+- Never access window, document, or localStorage during server rendering.
+- Use client components when browser-dependent hooks are required.
+- Avoid hydration mismatches.
+
+## Exception
+
+Native React hooks or browser APIs are allowed when:
+
+1. Mantine does not provide an appropriate solution.
+2. A custom implementation is genuinely required.
+3. The implementation needs behavior that Mantine hooks cannot support.
+
+Explain the reason before introducing a custom hook or native browser API.
+
+## Before Implementation
+
+- Check whether @mantine/hooks is installed.
+- Verify the exact hook name and API against the installed version.
+- Never invent Mantine hook names, parameters, or return types.

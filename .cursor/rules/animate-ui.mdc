@@ -1,0 +1,137 @@
+---
+description: Enforce Animate UI for animated components and interactions. Prioritize existing Animate UI and shadcn/ui components over custom animation implementations.
+alwaysApply: false
+---
+
+# Animate UI Rules
+
+## 1. Mandatory Library
+
+- MUST prioritize Animate UI for animated UI components and interactions.
+- MUST reuse existing Animate UI components before implementing custom animations.
+- MUST use shadcn/ui as the foundation for standard UI components.
+- MUST use Motion through Animate UI when appropriate.
+- MUST follow the official Animate UI documentation.
+- MUST use TypeScript.
+- DO NOT reinvent animations already provided by Animate UI.
+
+## 2. Component Discovery
+
+Before implementing any UI:
+
+1. Inspect existing components in the project.
+2. Check `src/components/animate-ui/`.
+3. Check `src/components/ui/`.
+4. Check existing Animate UI imports and installed packages.
+5. Search the official Animate UI documentation for suitable components.
+6. Reuse existing implementations whenever possible.
+
+Never create a duplicate component if an existing implementation satisfies the requirements.
+
+## 3. Animate UI Priority
+
+Use Animate UI components when the UI requires:
+
+- Animated buttons and interactive elements.
+- Animated icons.
+- Animated text and typography.
+- Animated tabs and navigation.
+- Animated dialogs and popovers.
+- Animated dropdown menus.
+- Animated tooltips.
+- Animated accordions and collapsible sections.
+- Animated carousels.
+- Animated backgrounds.
+- Page transitions.
+- Scroll-based animations.
+- Entrance and exit animations.
+- Micro-interactions.
+
+Prefer existing Animate UI components and primitives over custom Motion implementations.
+
+## 4. shadcn/ui Integration
+
+- Keep existing shadcn/ui components and their APIs.
+- Use Animate UI animated primitives when a supported primitive exists.
+- Do not replace all shadcn components unnecessarily.
+- Preserve existing component variants, sizes and styling.
+- Do not duplicate shadcn components.
+- Do not create custom animated Button components if a suitable existing component is available.
+
+For existing shadcn components:
+
+- Check whether their primitives have already been migrated to Animate UI.
+- Reuse the existing implementation.
+- Do not manually replace primitive imports without checking compatibility.
+
+## 5. Animation Implementation
+
+- Prefer Animate UI's built-in animations.
+- Use Motion (`motion/react`) only when the required animation is not available through existing Animate UI components.
+- Use existing animation tokens and utilities when available.
+- Prefer transform and opacity animations.
+- Avoid unnecessary layout animations.
+- Avoid excessive animations.
+- Keep animations smooth, interruptible and responsive.
+- Respect prefers-reduced-motion.
+- Do not animate keyboard navigation or interfere with focus behavior.
+- Ensure animations do not block user interactions.
+
+## 6. Animation Guidelines
+
+- Use short and purposeful animations.
+- Prefer spring transitions for natural interactions.
+- Use ease-out transitions for entrances.
+- Keep exit animations faster than entrance animations when appropriate.
+- Avoid excessive bounce, scale and blur effects.
+- Avoid animating every element without a UX reason.
+- Preserve accessibility and usability.
+
+## 7. Tailwind CSS Rules
+
+- Use Tailwind CSS for layout, spacing and responsive styling.
+- Use existing shadcn design tokens.
+- Reuse existing CSS variables and utility classes.
+- Do not recreate Animate UI component styling manually.
+- Avoid unnecessary custom keyframes.
+- Avoid duplicating animation classes.
+- Do not combine CSS animations with Motion animations on the same element unless intentionally required.
+
+## 8. Custom Animation Restrictions
+
+DO NOT:
+
+- Reimplement an existing Animate UI animation.
+- Create custom animation hooks when an existing solution is available.
+- Create duplicate animated components.
+- Use arbitrary CSS keyframes for animations already supported by Animate UI.
+- Add another animation library without explicit approval.
+- Introduce unnecessary animation dependencies.
+- Use Framer Motion imports when the project uses Motion's `motion/react` API.
+
+## 9. Exceptions
+
+Custom Motion or CSS animations are allowed only when:
+
+1. Animate UI does not provide the required component or animation.
+2. The interaction requires specialized behavior.
+3. The animation is unique to the product experience.
+
+Before implementing a custom animation:
+
+- Explain why Animate UI cannot satisfy the requirement.
+- Reuse existing animation conventions.
+- Respect reduced motion.
+- Avoid introducing unnecessary dependencies.
+
+## 10. Final Verification
+
+Before completing implementation:
+
+- Verify existing Animate UI components were reused.
+- Check that no duplicate components were created.
+- Check that animations do not conflict with CSS transitions.
+- Verify responsive behavior.
+- Verify keyboard navigation and accessibility.
+- Verify reduced-motion behavior.
+- Ensure the implementation follows existing shadcn/ui conventions.

@@ -1,0 +1,135 @@
+---
+description: Enforce Zod for TypeScript runtime validation, schemas, forms and API data.
+alwaysApply: false
+---
+
+# Zod Validation Rules
+
+## Mandatory Library
+
+- MUST use Zod for runtime data validation and schema definitions.
+- MUST use Zod as the single source of truth for validation rules.
+- MUST infer TypeScript types from Zod schemas instead of manually duplicating types.
+- MUST reuse existing schemas whenever possible.
+- MUST check the installed Zod version before using APIs.
+- MUST follow the official Zod documentation.
+
+## Schema Organization
+
+- Define schemas separately from UI components.
+- Keep reusable schemas in a dedicated schemas directory.
+- Organize schemas by feature or domain.
+- Use descriptive naming conventions:
+  - userSchema
+  - createUserSchema
+  - updateUserSchema
+  - userResponseSchema
+  - loginSchema
+
+Example:
+
+```ts
+import * as z from 'zod'
+
+export const userSchema = z.object({
+  id: z.string(),
+  name: z.string().min(1),
+  email: z.email(),
+})
+
+export type User = z.infer<typeof userSchema>
+```
+
+## Type Inference
+
+- MUST use z.infer<typeof schema> for output types.
+- MUST use z.input<typeof schema> when input and output types differ.
+- MUST use z.output<typeof schema> when transformed output types are needed.
+- DO NOT manually duplicate types already represented by Zod schemas.
+- DO NOT use `any` to bypass schema validation.
+
+## Validation Methods
+
+- Use `.parse()` when invalid data should throw an exception.
+- Prefer `.safeParse()` when validation errors must be handled explicitly.
+- Use `.parseAsync()` for asynchronous refinements or transforms.
+- Use `.safeParseAsync()` when asynchronous validation needs safe error handling.
+- Handle validation errors explicitly.
+
+Example:
+
+```ts
+const result = userSchema.safeParse(data)
+
+if (!result.success) {
+  console.error(result.error.issues)
+  return
+}
+
+const user = result.data
+```
+
+## Validation Rules
+
+- Use built-in Zod validators whenever possible.
+- Use `.min()`, `.max()`, `.email()`, `.uuid()`, `.url()`, `.regex()` and other appropriate validators.
+- Use `.refine()` for custom single-condition validation.
+- Use `.superRefine()` when multiple validation issues or custom paths are needed.
+- Use `.transform()` for input normalization and transformations.
+- Use `.preprocess()` only when input normalization must happen before schema validation.
+- Avoid unnecessary custom validation logic.
+- Never throw exceptions inside refinement callbacks.
+
+## Schema Reusability
+
+- Use `.extend()` to extend object schemas.
+- Use `.pick()` to select specific fields.
+- Use `.omit()` to exclude fields.
+- Use `.partial()` for optional update fields.
+- Use `.merge()` or the version-appropriate composition API when combining schemas.
+- Avoid duplicating similar schemas.
+
+## API and External Data Validation
+
+- MUST validate untrusted external data at system boundaries.
+- Validate API responses when runtime safety is required.
+- Validate URL search parameters and query parameters.
+- Validate environment variables.
+- Validate localStorage and sessionStorage data before using it.
+- Validate form submissions before sending requests.
+- Never assume API response data is valid just because TypeScript defines an interface.
+
+## React Forms
+
+- Reuse Zod schemas for form validation.
+- Integrate Zod with the existing form library.
+- Avoid duplicating validation rules between frontend and backend.
+- Display meaningful validation messages.
+- Preserve correct input and output types when using transformations.
+
+## Forbidden Patterns
+
+- DO NOT write manual validation logic when Zod already supports it.
+- DO NOT create duplicate TypeScript interfaces for existing Zod schemas.
+- DO NOT trust external data without runtime validation.
+- DO NOT use type assertions (`as`) to bypass validation.
+- DO NOT use `z.any()` or `z.unknown()` as a shortcut when a concrete schema is possible.
+- DO NOT duplicate validation schemas across components.
+- DO NOT silently convert invalid values into valid-looking defaults.
+
+## Exception
+
+Manual validation is allowed only when:
+
+1. Zod cannot reasonably express the required validation.
+2. A specialized library is more appropriate.
+3. Performance constraints justify a simpler validation approach.
+
+Document the reason for any exception.
+
+## Before Implementation
+
+- Check the installed Zod version.
+- Verify API compatibility with that version.
+- Reuse existing schemas before creating new ones.
+- Ensure inferred TypeScript types remain correct.

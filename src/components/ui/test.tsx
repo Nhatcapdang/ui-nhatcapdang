@@ -1,5 +1,5 @@
 import { SlideCommit } from "./buttons/slide-commit"
-import CardComp from "./card-comp"
+import CardComp from "./card-component/card-comp"
 
 export default function Test() {
   return (

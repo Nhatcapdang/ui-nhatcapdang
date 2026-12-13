@@ -92,7 +92,7 @@ export function Tabs({
     _value === undefined
       ? // eslint-disable-next-line react-hooks/rules-of-hooks -- not supposed to change controlled/uncontrolled
         useState(defaultValue)
-      : // eslint-disable-next-line react-hooks/rules-of-hooks -- not supposed to change controlled/uncontrolled
+      :  
         [_value, (v: string) => _onValueChange?.(v)];
 
   const onChange = useEffectEvent((v: string) => {
