@@ -41,13 +41,13 @@ export default function CardPreviewDialog({
       </DialogTrigger>
       <DialogContent
         showCloseButton={false}
-        className="flex h-[min(860px,calc(100dvh-2rem))] w-[min(1120px,calc(100%-2rem))] max-w-none flex-col gap-0 overflow-hidden rounded-[28px] bg-[#f4f4f4] p-0 text-base ring-0 sm:max-w-none"
+        className="flex h-dvh w-full max-w-none flex-col gap-0 overflow-hidden rounded-none p-0 text-base ring-0 sm:h-[min(860px,calc(100dvh-2rem))] sm:w-[min(1120px,calc(100%-2rem))] sm:max-w-none sm:rounded-[28px]"
       >
-        <div className="relative grid min-h-0 flex-1 grid-cols-[minmax(0,280px)_minmax(0,1fr)]">
-          <aside className="flex min-h-0 flex-col justify-between gap-6 overflow-y-auto p-6">
+        <div className="relative grid min-h-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)_minmax(0,min(42dvh,22rem))] lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)] lg:grid-rows-1">
+          <aside className="order-2 flex min-h-0 flex-col justify-between gap-4 overflow-y-auto border-t p-4 md:p-5 lg:order-1 lg:gap-6 lg:border-t-0 lg:p-6">
             <div className="flex flex-col gap-4">
               <div className="flex flex-col gap-2">
-                <DialogTitle className="text-[18px] font-semibold tracking-tight text-[#161513]">
+                <DialogTitle className="text-base font-semibold tracking-tight sm:text-[18px]">
                   {name}
                 </DialogTitle>
                 <div className="flex flex-wrap gap-1.5">
@@ -57,7 +57,7 @@ export default function CardPreviewDialog({
                     </Badge>
                   ))}
                 </div>
-                <DialogDescription className="text-[13px] leading-snug text-[#57544d]">
+                <DialogDescription className="text-[13px] leading-snug">
                   {description}
                 </DialogDescription>
               </div>
@@ -65,14 +65,14 @@ export default function CardPreviewDialog({
             </div>
             <div>
               <div className="mb-2 flex items-baseline justify-between">
-                <p className="text-[13px] font-medium text-[#161513]">
+                <p className="text-[13px] font-medium text-foreground">
                   More buttons
                 </p>
                 <Button
                   type="button"
                   variant="ghost"
                   size="sm"
-                  className="text-[13px] text-foreground hover:bg-black/5 hover:text-foreground"
+                  className="text-[13px]"
                   aria-label="See all"
                 >
                   See all
@@ -80,13 +80,7 @@ export default function CardPreviewDialog({
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {related.map((item) => (
-                  <Button
-                    key={item}
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[13px] text-foreground hover:bg-black/5"
-                  >
+                  <Button key={item} type="button" variant="ghost" size="sm">
                     {item}
                     <ArrowUpRight className="size-3 text-foreground" />
                   </Button>
@@ -95,13 +89,16 @@ export default function CardPreviewDialog({
             </div>
           </aside>
 
-          <Tabs defaultValue="preview" className="h-full min-h-0 gap-0">
+          <Tabs
+            defaultValue="preview"
+            className="order-1 h-full min-h-0 gap-0 lg:order-2"
+          >
             <DialogClose
               render={
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="absolute top-4 right-4 z-10 rounded-full hover:bg-black/5"
+                  className="absolute top-3 right-3 z-10 rounded-full sm:top-4 sm:right-4"
                   aria-label="Close"
                 >
                   <XIcon />
@@ -111,55 +108,55 @@ export default function CardPreviewDialog({
             <div className="flex min-h-0 flex-1 flex-col">
               <TabsContent
                 value="preview"
-                className="grid min-h-0 place-items-center px-8"
+                className="grid min-h-0 place-items-center px-4 sm:px-6 lg:px-8"
               >
                 {children}
               </TabsContent>
               <TabsContent
                 value="phone"
-                className="grid min-h-0 place-items-center overflow-hidden px-8 py-6"
+                className="grid min-h-0 place-items-center overflow-hidden px-4 py-4 sm:px-6 sm:py-6 lg:px-8"
               >
-                <Iphone className="h-[min(640px,calc(100dvh-14rem))] w-auto max-w-full">
+                <Iphone className="h-full max-h-full w-auto max-w-full">
                   {children}
                 </Iphone>
               </TabsContent>
               <TabsContent
                 value="source"
-                className="min-h-0 overflow-hidden px-4 pt-14"
+                className="min-h-0 overflow-hidden px-3 pt-12 sm:px-4 sm:pt-14"
               >
                 {source ? (
                   <FileSource path={source} />
                 ) : (
-                  <p className="grid h-full place-items-center text-sm text-[#8b877d]">
+                  <p className="grid h-full place-items-center text-sm text-muted-foreground">
                     Source
                   </p>
                 )}
               </TabsContent>
             </div>
-            <div className="flex justify-end px-6 pb-5">
-              <div className="flex items-center gap-1 rounded-full bg-white p-1 shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
-                <TabsList className="h-auto rounded-full bg-transparent p-0">
+            <div className="flex min-w-0 px-3 pb-3 sm:px-4 sm:pb-4 lg:justify-end lg:px-6 lg:pb-5">
+              <div className="m-auto flex w-max min-w-0 items-center gap-1 overflow-x-auto rounded-full bg-card p-1 text-card-foreground shadow-sm lg:w-auto">
+                <TabsList className="h-auto shrink-0 rounded-full bg-transparent p-0">
                   <TabsTrigger
                     value="preview"
-                    className="h-8 flex-none rounded-full px-3 text-[13px] shadow-none data-active:bg-[#f4f4f4]"
+                    className="h-8 flex-none rounded-full px-2.5 text-[13px] sm:px-3"
                   >
                     Preview
                   </TabsTrigger>
                   <TabsTrigger
                     value="phone"
                     aria-label="Phone preview"
-                    className="h-8 flex-none rounded-full px-3 text-[13px] shadow-none data-active:bg-[#f4f4f4]"
+                    className="h-8 flex-none rounded-full px-2.5 text-[13px] sm:px-3"
                   >
                     <Smartphone aria-hidden="true" className="size-4" />
                   </TabsTrigger>
                   <TabsTrigger
                     value="source"
-                    className="h-8 flex-none rounded-full px-3 text-[13px] shadow-none data-active:bg-[#f4f4f4]"
+                    className="h-8 flex-none rounded-full px-2.5 text-[13px] sm:px-3"
                   >
                     Source
                   </TabsTrigger>
                 </TabsList>
-                <span className="mx-1 h-4 w-px bg-black/10" />
+                <span className="mx-1 h-4 w-px shrink-0 bg-border" />
                 {(
                   [
                     [MessageSquare, "Feedback"],
@@ -174,14 +171,19 @@ export default function CardPreviewDialog({
                     variant="ghost"
                     size="icon-sm"
                     aria-label={label}
-                    className="rounded-full"
+                    className="shrink-0 rounded-full"
                   >
                     <Icon />
                   </Button>
                 ))}
-                <Button type="button" size="sm" className="rounded-full">
+                <Button
+                  type="button"
+                  size="sm"
+                  aria-label="Copy prompt"
+                  className="shrink-0 rounded-full"
+                >
                   <Copy data-icon="inline-start" />
-                  Copy prompt
+                  <span className="hidden sm:inline">Copy prompt</span>
                 </Button>
               </div>
             </div>

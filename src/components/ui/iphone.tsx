@@ -75,7 +75,7 @@ export function Iphone({
 
       {hasChildren && (
         <div
-          className="@container absolute z-0 overflow-hidden bg-white text-black"
+          className="@container absolute z-0 overflow-hidden bg-card text-card-foreground"
           style={{
             left: `${LEFT_PCT}%`,
             top: `${TOP_PCT}%`,
@@ -100,7 +100,7 @@ export function Iphone({
             </div>
           </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-[1.2%] z-10 flex justify-center">
-            <div className="h-[1.7cqw] w-[34%] rounded-full bg-black" />
+            <div className="h-[1.7cqw] w-[34%] rounded-full bg-card" />
           </div>
         </div>
       )}
@@ -136,7 +136,7 @@ export function Iphone({
         <g mask={hasMedia ? `url(#${maskId})` : undefined}>
           <path
             d="M2 73C2 32.6832 34.6832 0 75 0H357C397.317 0 430 32.6832 430 73V809C430 849.317 397.317 882 357 882H75C34.6832 882 2 849.317 2 809V73Z"
-            className="fill-[#1c1c1e] stroke-white/25"
+            className="fill-card stroke-card-foreground/25"
             strokeWidth={2}
           />
           <path

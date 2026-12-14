@@ -270,7 +270,7 @@ function SelectRow({
     >
       <SelectTrigger
         aria-label={control.label}
-        className="h-10 w-full rounded-lg border-0 bg-foreground/15 px-5 shadow-none"
+        className="w-full rounded-lg border-0 bg-foreground/15 px-5 shadow-none"
       >
         <span className="text-sm font-medium">{control.label}</span>
         <SelectValue className="justify-end text-sm font-medium" />
@@ -320,12 +320,12 @@ export function CustomizeFields() {
   return (
     <div className="relative flex flex-col gap-2">
       <div className="flex items-center justify-between">
-        <p className="text-[13px] font-medium text-[#161513]">Customize</p>
+        <p className="text-[13px] font-medium text-foreground">Customize</p>
         <Button
           type="button"
           variant="ghost"
           size="sm"
-          className="text-[13px] text-foreground hover:bg-black/5 hover:text-foreground"
+          className="text-[13px] text-foreground hover:bg-accent hover:text-accent-foreground"
           onClick={() => {
             store.reset()
           }}
