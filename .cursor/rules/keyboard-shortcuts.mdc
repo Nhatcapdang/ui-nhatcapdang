@@ -1,5 +1,6 @@
 ---
 description: Enforce @mantine/hooks for common React hooks and browser-related utilities.
+globs: "**/*.{ts,tsx}"
 alwaysApply: false
 ---
 

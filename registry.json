@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "nhatcapdang",
+  "homepage": "http://localhost:3000",
+  "items": [
+    {
+      "name": "slide-commit",
+      "type": "registry:ui",
+      "title": "Slide Commit",
+      "description": "A slide-to-confirm control. Drag the handle past the threshold to commit an action, with a pending state and a success reset.",
+      "dependencies": ["clsx", "tailwind-merge", "motion"],
+      "files": [
+        {
+          "path": "src/components/ui/buttons/slide-commit.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/slide-commit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rotating-text",
+      "type": "registry:ui",
+      "title": "Rotating Text",
+      "description": "Text set on a circle spins slowly around a center badge; hovering speeds the spin up and the arrow in the middle turns to point the way.",
+      "dependencies": ["clsx", "tailwind-merge", "motion"],
+      "files": [
+        {
+          "path": "src/components/ui/texts/rotating-text.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/rotating-text.tsx"
+        }
+      ]
+    }
+  ]
+}

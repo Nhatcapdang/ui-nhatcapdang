@@ -3,6 +3,7 @@
 import { RotateCcw } from "lucide-react"
 import { motion, useReducedMotion } from "motion/react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useState, useSyncExternalStore } from "react"
 import { Button } from "../button"
 import CardPreviewDialog from "./card-preview-dialog"
@@ -26,6 +27,7 @@ function hoverNone() {
 
 export default function CardComp({ children }: { children: React.ReactNode }) {
   const { name } = useCustomizeContext()
+  const pathname = usePathname()
   const reduceMotion = useReducedMotion()
   const alwaysRevealed = useSyncExternalStore(
     subscribeHoverNone,
@@ -76,12 +78,12 @@ export default function CardComp({ children }: { children: React.ReactNode }) {
           transition={transition}
         >
           <Link
-            href="/components/otp-code"
+            href={`${pathname}/${name.toLowerCase().replace(" ", "-")}`}
             className="flex min-w-0 flex-1 items-baseline gap-2 rounded-md text-[16px] outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <span className="text-ink truncate font-medium">{name}</span>
-            <span className="text-ink-3 shrink-0">Type</span>
           </Link>
+          <span className="text-ink-3 shrink-0">Type</span>
           <Button
             type="button"
             aria-label={`Replay ${name}`}

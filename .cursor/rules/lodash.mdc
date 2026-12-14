@@ -1,0 +1,148 @@
+---
+description: Guidelines for using Lodash utilities and avoiding duplicate utility implementations.
+globs: "**/*.{ts,tsx,js,jsx}"
+alwaysApply: false
+---
+
+# Lodash Rules
+
+## 1. Prioritize Lodash
+
+- MUST check Lodash before implementing common utility functions.
+- Prefer existing Lodash methods when they provide the required functionality.
+- DO NOT reinvent utility functions that Lodash already provides.
+- Avoid writing custom implementations for common array, object, string, collection, and function operations.
+- Use Lodash consistently instead of mixing multiple utility libraries without a clear reason.
+
+## 2. Common Utility Methods
+
+Prefer Lodash methods when appropriate:
+
+### Array
+
+- `_.chunk`
+- `_.compact`
+- `_.uniq`
+- `_.uniqBy`
+- `_.difference`
+- `_.intersection`
+- `_.flatten`
+- `_.flattenDeep`
+- `_.groupBy`
+- `_.keyBy`
+- `_.orderBy`
+- `_.sortBy`
+- `_.shuffle`
+- `_.sample`
+- `_.sampleSize`
+
+### Object
+
+- `_.get`
+- `_.set`
+- `_.has`
+- `_.hasIn`
+- `_.pick`
+- `_.omit`
+- `_.merge`
+- `_.cloneDeep`
+- `_.defaults`
+- `_.mapKeys`
+- `_.mapValues`
+
+### Collection
+
+- `_.filter`
+- `_.find`
+- `_.findIndex`
+- `_.findKey`
+- `_.includes`
+- `_.keyBy`
+- `_.groupBy`
+- `_.countBy`
+- `_.partition`
+- `_.reduce`
+
+### String
+
+- `_.camelCase`
+- `_.kebabCase`
+- `_.snakeCase`
+- `_.capitalize`
+- `_.startCase`
+- `_.truncate`
+- `_.upperFirst`
+- `_.lowerFirst`
+
+### Function
+
+- `_.debounce`
+- `_.throttle`
+- `_.once`
+- `_.memoize`
+- `_.before`
+- `_.after`
+- `_.curry`
+
+### Type Checking
+
+- `_.isEqual`
+- `_.isEmpty`
+- `_.isNil`
+- `_.isNull`
+- `_.isUndefined`
+- `_.isArray`
+- `_.isObject`
+- `_.isString`
+- `_.isNumber`
+- `_.isPlainObject`
+
+## 3. Import Best Practices
+
+- Prefer named imports or per-method imports when supported by the project's Lodash package.
+- Prefer `lodash-es` in ESM projects when compatible with the existing build configuration.
+- Avoid importing the entire Lodash library when only a few methods are needed.
+- Follow the existing project's import conventions.
+- Do not introduce another Lodash package if an equivalent package is already installed.
+
+Example:
+
+```ts
+import debounce from "lodash-es/debounce";
+import groupBy from "lodash-es/groupBy";
+import isEqual from "lodash-es/isEqual";
+```
+
+## 4. Native JavaScript vs Lodash
+
+- Use native JavaScript for simple operations when it is clearer and equally reliable.
+- Prefer Lodash for complex transformations, deep object operations, reusable utility methods, and cases where its behavior is more reliable.
+- DO NOT use Lodash unnecessarily for simple operations such as:
+  - `array.map()`
+  - `array.filter()`
+  - `array.find()`
+  - `array.reduce()`
+  - `Object.keys()`
+  - `Object.entries()`
+  - `String.trim()`
+- Avoid replacing modern native JavaScript APIs with Lodash without a practical benefit.
+
+## 5. Performance and Safety
+
+- Avoid unnecessary deep cloning with `cloneDeep`.
+- Be careful when using `merge` because it mutates the destination object.
+- Prefer immutable operations when working with React state.
+- Avoid unnecessary debounce/throttle recreation during React renders; use stable references or appropriate hooks.
+- Clean up debounced and throttled functions when components unmount.
+- Consider bundle size when importing utility methods.
+
+## 6. Custom Utility Functions
+
+Before creating a custom utility function:
+
+1. Check whether Lodash already provides the functionality.
+2. Check whether native JavaScript already provides a simpler solution.
+3. Reuse existing project utilities if available.
+4. Only implement custom logic when existing solutions are insufficient.
+
+When a custom implementation is necessary, explain briefly why Lodash or native JavaScript is not suitable.

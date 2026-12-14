@@ -2,6 +2,7 @@
 
 import { DynamicCodeBlock } from "fumadocs-ui/components/dynamic-codeblock"
 import { useEffect, useState } from "react"
+import { Spinner } from "../spinner"
 import { readSourceFile } from "./read-source"
 
 const LANG_BY_EXT: Record<string, string> = {
@@ -59,7 +60,7 @@ export function FileSource({ path }: FileSourceProps) {
   }
 
   if (!current?.code) {
-    return <p className="px-2 text-sm text-[#8b877d]">Loading source…</p>
+    return <Spinner className="mx-auto h-full" />
   }
 
   const code = current.code

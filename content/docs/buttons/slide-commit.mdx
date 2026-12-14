@@ -1,0 +1,107 @@
+---
+title: Slide Commit
+description: Drag the handle past the line and it commits with a spinner and a green check; let go early and it springs home.
+---
+
+<CustomizeProvider
+  name="Slide commit"
+  description="Slide to confirm: drag the handle past the line and it commits with a spinner and a green check; let go early and it springs home."
+  tags={["Buttons", "Drag", "Motion"]}
+  related={["Download", "Receipt", "Fuse", "Magnetic"]}
+  source="src/components/ui/buttons/slide-commit.tsx"
+>
+  <CardComp>
+    <SlideCommitDemo />
+  </CardComp>
+</CustomizeProvider>
+## Installation
+
+The registry is served from this app at `http://localhost:3000`. Replace that host when you move to a public domain.
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add http://localhost:3000/r/slide-commit.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add http://localhost:3000/r/slide-commit.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add http://localhost:3000/r/slide-commit.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add http://localhost:3000/r/slide-commit.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion`, `clsx`, and `tailwind-merge`, and writes the component to `components/ui/slide-commit.tsx`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Drag the handle past the threshold, or press Enter or Space, to commit. Arrow keys nudge the handle. Letting go early springs it back. A returned promise keeps the spinner up until it settles; a rejection springs the handle home. After the success state, the control resets on its own, or immediately when `resetAfter` is `0` and the track is pressed.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage"  className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { SlideCommit } from "@/components/ui/slide-commit"
+
+export function PayButton() {
+  return (
+    <SlideCommit
+      className="max-w-xs"
+      label="Slide to pay"
+      pendingLabel="Paying"
+      doneLabel="Paid"
+      onCommit={async () => {
+        await pay()
+      }}
+    />
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125 " keepMounted>
+    <FileSource path="src/components/ui/buttons/slide-commit.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+The ref is forwarded to the track element.
+
+| Prop           | Type                             | Default             | What it does                                                                                                  |
+| -------------- | -------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `label`        | `string`                         | `"Slide to commit"` | Label in the track while idle.                                                                                |
+| `pendingLabel` | `string`                         | `"Committing"`      | Label while the action runs. The component appends `...`.                                                     |
+| `doneLabel`    | `string`                         | `"Committed"`       | Label once the action has committed.                                                                          |
+| `threshold`    | `number`                         | `0.82`              | Share of the track the handle must pass to commit. Values are clamped between `0.5` and `0.95`.               |
+| `onCommit`     | `() => void \| Promise<unknown>` | —                   | Called on commit. A returned promise holds the spinner until it settles. A rejection springs the handle back. |
+| `resetAfter`   | `number`                         | `2.4`               | Seconds before the control resets. `0` waits for a press.                                                     |
+| `className`    | `string`                         | —                   | Classes merged onto the track.                                                                                |

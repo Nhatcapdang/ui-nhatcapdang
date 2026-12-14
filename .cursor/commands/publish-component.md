@@ -1,0 +1,101 @@
+---
+description: Register a UI component in registry.json and write its docs page
+---
+
+Register the attached component and write its docs page. Follow `content/docs/buttons/slide-commit.mdx` and the existing `registry.json` item for `slide-commit`. Do not invent files the component does not import.
+
+The user attaches one component file under `src/components/ui/`, for example `src/components/ui/texts/rotating-text.tsx`.
+
+## Names
+
+From `src/components/ui/{section}/{file}.tsx`:
+
+- `section` is the folder under `ui` (`texts`, `buttons`).
+- `name` is the filename without extension (`rotating-text`).
+- `title` is the filename in title case (`Rotating Text`).
+- Docs page: `content/docs/{section}/{name}.mdx`.
+- Installed import: `@/components/ui/{name}`.
+- Registry `target` for the component: `components/ui/{name}.tsx` (flat, not the `section` folder).
+- Registry item URL: `{homepage}/r/{name}.json`. Read `homepage` from `registry.json`. It is `http://localhost:3000` until that field changes.
+
+## Registry
+
+Read the component. Add one item to `registry.json`, or update the item when `name` already exists. Do not add a second item with the same `name`.
+
+```json
+{
+  "name": "{name}",
+  "type": "registry:ui",
+  "title": "{title}",
+  "description": "One sentence from the component's own doc comment.",
+  "dependencies": ["package-a", "package-b"],
+  "files": [
+    {
+      "path": "src/components/ui/{section}/{name}.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/{name}.tsx"
+    }
+  ]
+}
+```
+
+`dependencies` are external packages imported by the component or by an included hook or CSS file. Map `motion/react` to `motion`. Omit `react` and `react-dom`.
+
+Also add a `files` entry for each local CSS file or hook the component imports. Do the same for files those hooks import. Skip a file that is not imported.
+
+- CSS (`.css`, `.module.css`): `type` is `registry:file`. `target` is `components/ui/{css-filename}`. `registry:file` must include `target`.
+- Hook (`use-*.ts` or `use-*.tsx`, including `@/hooks/...`): `type` is `registry:hook`. `target` is `hooks/{hook-filename}`.
+
+## Docs path
+
+Create `content/docs/{section}/{name}.mdx`.
+
+When `content/docs/{section}/index.mdx` does not exist, add it with a title and a one-line description for that section. Do not copy the Buttons `<Test />` grid onto a new section.
+
+## MDX page
+
+Match the slide-commit page. Sections, in order: preview, Installation, Usage, Props.
+
+Preview, at the top, inside `CustomizeProvider` and `CardComp`:
+
+- `name` is the title.
+- `description` is the behavior paragraph from the component comment.
+- `tags` come from the section and what the file actually uses (for example `Motion` when it imports `motion/react`).
+- `related` is the titles of other components in the same section. Use `[]` when there are none.
+- `source` is the repo path, `src/components/ui/{section}/{name}.tsx`.
+- Render `{Name}Demo` when `src/components/ui/card-component/{name}-demo.tsx` exists. Otherwise render the component with its default props.
+
+Register every component the page renders in `src/components/mdx.tsx`.
+
+Installation uses `CodeBlockTabs` for npm, pnpm, yarn, and bun. Each fence starts at column 0, with a blank line after the opening `CodeBlockTab`. An indented fence renders as plain text.
+
+```bash
+npx shadcn@latest add {homepage}/r/{name}.json
+```
+
+```bash
+pnpm dlx shadcn@latest add {homepage}/r/{name}.json
+```
+
+```bash
+yarn dlx shadcn@latest add {homepage}/r/{name}.json
+```
+
+```bash
+bunx --bun shadcn@latest add {homepage}/r/{name}.json
+```
+
+After the tabs, state the npm dependencies, the install path `components/ui/{name}.tsx`, and any hook or CSS file that was added. Mention React 18 or 19 and Tailwind CSS v4 when the component needs them.
+
+Usage is a short paragraph of how the control is actually triggered, taken from the component comment (pointer, keyboard, reduced motion). Then `CodeBlockTabs` with `Usage` and `Code`:
+
+- `Usage` tab: `className="h-125 bg-sidebar [&_figure]:border-none"`, then a column-0 `tsx` fence. The fence imports from `@/components/ui/{name}` and shows a realistic example of the real props. Do not copy the slide-commit `pay()` example onto another component.
+- `Code` tab: `className="h-125"` and `keepMounted`, then only:
+
+```mdx
+<FileSource path="src/components/ui/{section}/{name}.tsx" />
+```
+
+`keepMounted` is required. Without it the tab unmounts `FileSource` on every visit, the source is fetched again, and the panel jumps back to the spinner.
+
+Props is a table with the columns `Prop`, `Type`, `Default`, and `What it does`. Read the exported props interface and the default parameter values. Use `—` when a prop has no default. Escape `|` inside types. When the component forwards a ref, say which element receives it in the sentence above the table.
