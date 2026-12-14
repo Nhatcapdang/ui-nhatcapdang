@@ -3,7 +3,7 @@
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 
-const SOURCE_ROOT = path.resolve(process.cwd(), "src")
+const SOURCE_ROOT = path.join(process.cwd(), "src")
 
 const ALLOWED_EXT = new Set([
   "ts",
@@ -18,17 +18,21 @@ const ALLOWED_EXT = new Set([
 export async function readSourceFile(filePath: string) {
   const relative = filePath.replaceAll("\\", "/")
   const ext = path.extname(relative).slice(1).toLowerCase()
+  const insideSrc = relative.startsWith("src/")
+    ? relative.slice("src/".length)
+    : ""
   const outside =
     path.isAbsolute(filePath) ||
     relative.split("/").includes("..") ||
-    !relative.startsWith("src/") ||
+    insideSrc.length === 0 ||
+    insideSrc.startsWith("/") ||
     !ALLOWED_EXT.has(ext)
 
   if (outside) {
     throw new Error("Source path must stay inside src")
   }
 
-  const absolute = path.resolve(process.cwd(), relative)
+  const absolute = path.join(process.cwd(), "src", insideSrc)
   const rootPrefix = `${SOURCE_ROOT}${path.sep}`
   if (!absolute.startsWith(rootPrefix)) {
     throw new Error("Source path must stay inside src")
