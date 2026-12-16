@@ -1,5 +1,12 @@
 "use client"
 
+/**
+ * ImageTrailing, from https://ui.nhatcapdang.com/docs/cursors/image-trailing
+ *
+ * Moving the pointer drops a trail of images that glide toward the cursor and fade out.
+ *
+ * Engine: motion/react useEventListener. Pointer events trigger a frame.
+ */
 import { cn } from "@/lib/utils"
 import {
   useEventListener,

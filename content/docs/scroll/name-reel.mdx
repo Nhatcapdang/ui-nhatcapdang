@@ -1,0 +1,115 @@
+---
+title: Name Reel
+description: Prints travel down a diagonal while names scroll across the middle, and the name at the center turns teal.
+---
+
+import { NameReelPreview } from "@/components/ui/scroll/name-reel-preview"
+
+<CustomizeProvider
+  name="Name Reel"
+  description="Prints travel down a diagonal while a line of names scrolls across the middle. The name whose print crosses the center turns teal. Reduced motion holds a still frame."
+  tags={["Galleries", "Images", "Motion"]}
+  related={["Scroll Reel"]}
+  source="src/components/ui/scroll/name-reel.tsx"
+>
+  <CardComponent hiddenLink>
+    <NameReelPreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add  @nhatcapdang/name-reel.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add  @nhatcapdang/name-reel.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add  @nhatcapdang/name-reel.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add  @nhatcapdang/name-reel.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion` and `@mantine/hooks`, and writes the component to `components/ui/name-reel.tsx`. It uses `cn` from `@/lib/utils`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+The reel loops on its own. Each item is one print and one name. Duration is how long it takes every name to pass the center. Reduced motion keeps the prints and the highlighted name still.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { NameReel } from "@/components/ui/name-reel"
+
+const cast = [
+  { name: "HANA VOS", src: "/photos/hana.jpg", tilt: -7 },
+  { name: "LEO MARU", src: "/photos/leo.jpg", tilt: 6 },
+  { name: "SORA QUINN", src: "/photos/sora.jpg", tilt: -3 },
+]
+
+export function Cast() {
+  return (
+    <NameReel
+      items={cast}
+      duration={14}
+      photo={0.32}
+      className="h-[36rem]"
+    />
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/scroll/name-reel.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `items` | `{ name: string; src: string; tilt?: number }[]` | sample cast | Prints and the names that scroll with them. |
+| `duration` | `number` | `14` | Seconds for every name to pass the center once. |
+| `photo` | `number` | `0.32` | Print size as a fraction of the shorter side. |
+| `label` | `string` | the names | Accessible name for the reel. |
+| `progress` | `MotionValue<number>` | — | Outside clock. When set, the reel follows it instead of time. |
+| `ink` | `string` | `#e10600` | Resting name color. |
+| `accent` | `string` | `#2ec4b6` | Color of the name at the center. |
+| `behind` | `boolean` | `false` | Draw the prints behind the names. |
+| `perspective` | `number` | `800` | Perspective depth in pixels. |
+| `rotateX` | `number` | `0` | Tilt of each print toward or away from the viewer, in degrees. |
+| `rotateY` | `number` | `0` | Turn of each print left or right, in degrees. |
+| `rotateZ` | `number` | `0` | Extra spin added to each print's own tilt, in degrees. |
+| `className` | `string` | — | Classes merged onto the root. |

@@ -1,7 +1,7 @@
 "use client"
 
 /**
- * SlideCommit, from https://motion-brew.com/components/slide-commit
+ * SlideCommit, from https://ui.nhatcapdang.com/docs/buttons/slide-commit
  *
  * One self contained file: the component, its animated icons and the cn()
  * helper. Needs React 18 or 19 and Tailwind CSS v4.
@@ -370,8 +370,8 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
         transition={{ duration: 0.45, ease: GLIDE }}
         className={cn(
           "relative h-14 w-full min-w-32 overflow-hidden rounded-full bg-foreground/6 outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:min-w-50",
-          "[--slide-ink:var(--invert)] [--slide-ink-fg:var(--invert-foreground)] [--slide-pending:var(--background)]",
-          "dark:[--slide-ink:var(--foreground)] dark:[--slide-ink-fg:var(--background)] dark:[--slide-pending:var(--foreground)]",
+          "[--slide-ink-fg:var(--invert-foreground)] [--slide-ink:var(--invert)] [--slide-pending:var(--background)]",
+          "dark:[--slide-ink-fg:var(--background)] dark:[--slide-ink:var(--foreground)] dark:[--slide-pending:var(--foreground)]",
           done ? "cursor-pointer" : "cursor-default",
           className
         )}

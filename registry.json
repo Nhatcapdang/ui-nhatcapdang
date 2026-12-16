@@ -32,6 +32,39 @@
       ]
     },
     {
+      "name": "name-reel",
+      "type": "registry:ui",
+      "title": "Name Reel",
+      "description": "Prints travel down a diagonal while a line of names scrolls across the middle. The name whose print crosses the center turns teal.",
+      "dependencies": ["motion", "@mantine/hooks"],
+      "files": [
+        {
+          "path": "src/components/ui/galleries/name-reel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/name-reel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-reel",
+      "type": "registry:ui",
+      "title": "Scroll Reel",
+      "description": "Scrolling down walks a diagonal of prints and a line of names forward. Scrolling up runs them back.",
+      "dependencies": ["motion", "@mantine/hooks"],
+      "files": [
+        {
+          "path": "src/components/ui/galleries/scroll-reel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-reel.tsx"
+        },
+        {
+          "path": "src/components/ui/galleries/name-reel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/name-reel.tsx"
+        }
+      ]
+    },
+    {
       "name": "trailing-image",
       "type": "registry:ui",
       "title": "Trailing Image",

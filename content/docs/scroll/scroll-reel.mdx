@@ -1,0 +1,116 @@
+---
+title: Scroll Reel
+description: Scrolling down walks a diagonal of prints and a line of names forward. Scrolling up runs them back.
+---
+
+import { ScrollReelPreview } from "@/components/ui/scroll/scroll-reel-preview"
+
+<CustomizeProvider
+  name="Scroll Reel"
+  description="Scrolling down walks a diagonal of prints and a line of names forward. Scrolling up runs them back. The name at the center turns gold. Reduced motion holds a still frame."
+  tags={["Galleries", "Scroll", "Motion"]}
+  related={["Name Reel"]}
+  source="src/components/ui/scroll/scroll-reel.tsx"
+>
+  <CardComponent hiddenLink>
+    <ScrollReelPreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add  @nhatcapdang/scroll-reel.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add  @nhatcapdang/scroll-reel.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add  @nhatcapdang/scroll-reel.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add  @nhatcapdang/scroll-reel.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion` and `@mantine/hooks`, and writes `components/ui/scroll-reel.tsx` and `components/ui/name-reel.tsx`. It uses `cn` from `@/lib/utils`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Scroll the page. The sticky stage stays put while the prints and names move with `scrollYProgress`. Scrolling up reverses them. Set `contained` to scroll inside the component instead of the page. Reduced motion holds a still frame.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { ScrollReel } from "@/components/ui/scroll-reel"
+
+const cast = [
+  { name: "HANA VOS", src: "/photos/hana.jpg", tilt: -7 },
+  { name: "LEO MARU", src: "/photos/leo.jpg", tilt: 6 },
+  { name: "SORA QUINN", src: "/photos/sora.jpg", tilt: -3 },
+]
+
+export function Cast() {
+  return (
+    <ScrollReel
+      items={cast}
+      length={3}
+      photo={0.34}
+      behind
+      perspective={800}
+      rotateX={18}
+      rotateY={-22}
+    />
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/scroll/scroll-reel.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `items` | `{ name: string; src: string; tilt?: number }[]` | sample cast | Prints and the names that move with them. |
+| `length` | `number` | `3` | Stage-heights of scroll for one full pass. |
+| `photo` | `number` | `0.34` | Print size as a fraction of the shorter side. |
+| `contained` | `boolean` | `false` | Scroll inside the component instead of the page. |
+| `behind` | `boolean` | `true` | Draw the prints behind the names. |
+| `perspective` | `number` | `800` | Perspective depth in pixels. |
+| `rotateX` | `number` | `18` | Tilt at the start of the scroll. It swings to the opposite angle by the end. |
+| `rotateY` | `number` | `-22` | Turn at the start of the scroll. It swings to the opposite angle by the end. |
+| `rotateZ` | `number` | `0` | Extra spin added to each print's own tilt, in degrees. |
+| `label` | `string` | a scroll hint | Accessible name for the reel. |
+| `className` | `string` | — | Classes merged onto the root. |
