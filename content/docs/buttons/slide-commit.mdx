@@ -3,6 +3,8 @@ title: Slide Commit
 description: Drag the handle past the line and it commits with a spinner and a green check; let go early and it springs home.
 ---
 
+import { SlideCommitPreview } from "@/components/ui/buttons/slide-commit-preview"
+
 <CustomizeProvider
   name="Slide commit"
   description="Slide to confirm: drag the handle past the line and it commits with a spinner and a green check; let go early and it springs home."
@@ -10,9 +12,9 @@ description: Drag the handle past the line and it commits with a spinner and a g
   related={["Download", "Receipt", "Fuse", "Magnetic"]}
   source="src/components/ui/buttons/slide-commit.tsx"
 >
-  <CardComp>
-    <SlideCommitDemo />
-  </CardComp>
+  <CardComponent hiddenLink>
+    <SlideCommitPreview />
+  </CardComponent>
 </CustomizeProvider>
 ## Installation
 
@@ -66,7 +68,7 @@ Drag the handle past the threshold, or press Enter or Space, to commit. Arrow ke
     <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
     <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
   </CodeBlockTabsList>
-  <CodeBlockTab value="Usage"  className="h-125 bg-sidebar [&_figure]:border-none">
+  <CodeBlockTab value="Usage"  className="h-125  ">
 
 ```tsx
 import { SlideCommit } from "@/components/ui/slide-commit"

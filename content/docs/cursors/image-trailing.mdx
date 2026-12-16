@@ -1,0 +1,111 @@
+---
+title: Trailing Image
+description: Moving the pointer drops a trail of images that glide toward the cursor and fade out.
+---
+
+import ImageTrailingPreview from "@/components/ui/cursors/image-trailing-preview.tsx"
+
+<CustomizeProvider
+  name="Trailing Image"
+  description="Moving the pointer drops a trail of images that glide toward the cursor and fade out."
+  tags={["Cursors", "Images", "Motion"]}
+  related={[]}
+  source="src/components/ui/cursors/image-trailing.tsx"
+>
+  <CardComponent hiddenLink>
+    <ImageTrailingPreview/>
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+The registry is served from this app at `http://localhost:3000`. Replace that host when you move to a public domain.
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add http://localhost:3000/r/trailing-image.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add http://localhost:3000/r/trailing-image.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add http://localhost:3000/r/trailing-image.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add http://localhost:3000/r/trailing-image.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion`, writes the component to `components/ui/trailing-image.tsx`, and writes `useMousePosition` to `hooks/use-mouse-position.ts`. It uses `cn` from `@/lib/utils`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Move the pointer across the frame. Each time it travels `threshold` pixels, the next image spawns, glides toward the cursor, then shrinks and fades. Touch moves the trail the same way. Set `edgeToEdge` to track the pointer on the window and leave the page clickable. Regions in `excludeRefs` suppress new spawns.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import TrailingImage from "@/components/ui/trailing-image"
+
+const images = [
+  "/photos/one.jpg",
+  "/photos/two.jpg",
+  "/photos/three.jpg",
+]
+
+export function GalleryTrail() {
+  return (
+    <TrailingImage images={images} className="h-96 w-full">
+      <p className="p-8">Move across the frame</p>
+    </TrailingImage>
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/cursors/trailing-image.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `images` | `string[]` | sample photos | Image URLs cycled along the trail. An empty array falls back to the samples. |
+| `className` | `string` | — | Classes on the trail container. |
+| `children` | `ReactNode` | — | Content rendered above the trail. |
+| `threshold` | `number` | `50` | Distance in px between trail spawns. |
+| `edgeToEdge` | `boolean` | `false` | Full-viewport trail layer. Tracks the pointer on `window` so the UI stays clickable. |
+| `layerOnly` | `boolean` | `false` | Render only the trail layer, with no children wrapper. |
+| `contained` | `boolean` | `false` | Pin the layer to `absolute inset-0` inside a positioned parent instead of `fixed`. |
+| `contentClassName` | `string` | — | Wrapper classes for interactive content when `edgeToEdge` is set. |
+| `excludeRefs` | `RefObject<HTMLElement \| null>[]` | — | Pointer regions, in viewport coordinates, where trail spawns are suppressed. |
+| `maxTrailZIndex` | `number` | — | Cap the trail's inline z-index so images stay under foreground UI. |

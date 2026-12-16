@@ -1,5 +1,22 @@
 "use client"
 
+import {
+  ColorPicker,
+  ColorPickerAlphaSlider,
+  ColorPickerArea,
+  ColorPickerContent,
+  ColorPickerEyeDropper,
+  ColorPickerFormatSelect,
+  ColorPickerHueSlider,
+  ColorPickerInput,
+  ColorPickerSwatch,
+  ColorPickerTrigger,
+} from "@/components/ui/color-picker"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 import { InlineSlider } from "@/components/ui/range-slider-inline"
 import {
   Select,
@@ -44,7 +61,22 @@ export interface SwitchControl {
   defaultValue: boolean
 }
 
-export type Control = SliderControl | SelectControl | SwitchControl
+export interface InputControl {
+  type: "input"
+  label: string
+  defaultValue: string
+  placeholder?: string
+}
+
+export interface ColorControl {
+  type: "color"
+  label: string
+  defaultValue: string
+  presets?: readonly string[]
+}
+
+export type Control =
+  SliderControl | SelectControl | SwitchControl | InputControl | ColorControl
 
 type ControlValue<T extends Control> = T extends SliderControl
   ? number
@@ -204,7 +236,7 @@ export function useCustomizeContext() {
 export function useControls<const T extends Record<string, Control>>(
   config: T
 ): ControlValues<T> {
-  const store = useCustomizeContext().store
+  const { store } = useCustomizeContext()
   const snapshot = useSyncExternalStore(
     store ? store.subscribe : subscribeNothing,
     store ? store.getSnapshot : getServerSnapshot,
@@ -296,7 +328,7 @@ function SwitchRow({
   onCheckedChange: (checked: boolean) => void
 }) {
   return (
-    <label className="flex h-10 items-center rounded-lg bg-muted px-5 text-sm font-medium">
+    <label className="flex h-10 items-center rounded-lg bg-foreground/15 px-5 text-sm font-medium">
       {control.label}
       <Switch
         className="ms-auto"
@@ -307,8 +339,135 @@ function SwitchRow({
   )
 }
 
+function InputRow({
+  control,
+  value,
+  onValueChange,
+}: {
+  control: InputControl
+  value: string
+  onValueChange: (value: string) => void
+}) {
+  return (
+    <InputGroup className="h-10 rounded-lg border-0 bg-foreground/15 shadow-none">
+      <InputGroupInput
+        type="text"
+        aria-label={control.label}
+        placeholder={control.placeholder}
+        value={value}
+        onChange={(event) => onValueChange(event.currentTarget.value)}
+        className="h-10 pe-5 text-end text-sm font-medium"
+      />
+      <InputGroupAddon
+        align="inline-start"
+        className="ps-5 text-sm font-medium text-foreground"
+      >
+        {control.label}
+      </InputGroupAddon>
+    </InputGroup>
+  )
+}
+
+const colorPresets = [
+  "#18181b",
+  "#71717a",
+  "#ffffff",
+  "#ef4444",
+  "#f97316",
+  "#eab308",
+  "#269a5a",
+  "#2563eb",
+  "#7c3aed",
+  "#db2777",
+] as const
+
+function ColorRow({
+  control,
+  value,
+  onValueChange,
+}: {
+  control: ColorControl
+  value: string
+  onValueChange: (value: string) => void
+}) {
+  const presets = control.presets ?? colorPresets
+  const selected = value.trim().toLowerCase()
+
+  return (
+    <div className="flex h-10 items-center rounded-lg bg-foreground/15 px-5 text-sm font-medium">
+      <span>{control.label}</span>
+      <ColorPicker
+        modal={false}
+        value={value}
+        onValueChange={onValueChange}
+        className="ms-auto"
+      >
+        <ColorPickerTrigger
+          aria-label={control.label}
+          nativeButton
+          render={
+            <Button variant="outline" size="icon-xs" className="rounded-md" />
+          }
+        >
+          <ColorPickerSwatch className="size-4 rounded-sm" />
+        </ColorPickerTrigger>
+        <ColorPickerContent align="start" className="w-72" side="right">
+          <ColorPickerArea />
+          <div className="flex items-center gap-2">
+            <ColorPickerEyeDropper />
+            <div className="flex flex-1 flex-col gap-2">
+              <ColorPickerHueSlider />
+              <ColorPickerAlphaSlider />
+            </div>
+          </div>
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-muted-foreground">
+                Preset colors
+              </span>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-xs"
+                aria-label="Reset color"
+                onClick={() => onValueChange(control.defaultValue)}
+              >
+                <RotateCcw aria-hidden="true" />
+              </Button>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {presets.map((preset) => {
+                const isSelected = selected === preset.toLowerCase()
+                return (
+                  <Button
+                    key={preset}
+                    type="button"
+                    aria-label={preset}
+                    aria-pressed={isSelected}
+                    className={`size-5 rounded-sm border shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                      isSelected
+                        ? "ring-2 ring-ring ring-offset-1 ring-offset-popover"
+                        : ""
+                    }`}
+                    style={{ backgroundColor: preset }}
+                    onClick={() => onValueChange(preset)}
+                  />
+                )
+              })}
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <ColorPickerFormatSelect />
+            <ColorPickerInput />
+          </div>
+        </ColorPickerContent>
+      </ColorPicker>
+    </div>
+  )
+}
+
 export function CustomizeFields() {
-  const store = useContext(CustomizeContext)?.store
+  const { store } = useCustomizeContext()
   const snapshot = useSyncExternalStore(
     store ? store.subscribe : subscribeNothing,
     store ? store.getSnapshot : getServerSnapshot,
@@ -325,7 +484,7 @@ export function CustomizeFields() {
           type="button"
           variant="ghost"
           size="sm"
-          className="text-[13px] text-foreground hover:bg-accent hover:text-accent-foreground"
+          className="text-[13px]"
           onClick={() => {
             store.reset()
           }}
@@ -360,6 +519,26 @@ export function CustomizeFields() {
                 typeof stored === "boolean" ? stored : control.defaultValue
               }
               onCheckedChange={(checked) => store.set(key, checked)}
+            />
+          )
+        }
+        if (control.type === "input") {
+          return (
+            <InputRow
+              key={key}
+              control={control}
+              value={typeof stored === "string" ? stored : control.defaultValue}
+              onValueChange={(value) => store.set(key, value)}
+            />
+          )
+        }
+        if (control.type === "color") {
+          return (
+            <ColorRow
+              key={key}
+              control={control}
+              value={typeof stored === "string" ? stored : control.defaultValue}
+              onValueChange={(value) => store.set(key, value)}
             />
           )
         }

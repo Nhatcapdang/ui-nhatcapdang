@@ -1,0 +1,96 @@
+"use client"
+
+import { SlideCommitPreview } from "./ui/buttons/slide-commit-preview"
+import CardComponent from "./ui/card-component"
+import { CustomizeProvider } from "./ui/card-component/customize-ctx"
+import ImageTrail from "./ui/cursors/image-trailing"
+import ImageTrailingPreview from "./ui/cursors/image-trailing-preview"
+import { RotatingText } from "./ui/texts/rotating-text"
+
+export default function Test() {
+  return (
+    <div>
+      {/* <LinkPreview url="https://motion-brew.com/">Slide commit</LinkPreview>
+      <HoverCard>
+        <HoverCardTrigger href={slideCommit.href}>
+          {slideCommit.name}
+        </HoverCardTrigger>
+        <HoverCardContent className="w-80 overflow-hidden p-0">
+          <div className="flex min-h-36 items-center justify-center bg-background px-4 py-8">
+            <CustomizeProvider
+              name={slideCommit.name}
+              description={slideCommit.description}
+              tags={slideCommit.tags}
+              related={slideCommit.related}
+              source={slideCommit.source}
+            >
+              <SlideCommitDemo />
+            </CustomizeProvider>
+          </div>
+          <div className="border-t px-3 py-2.5">
+            <p className="font-medium">{slideCommit.name}</p>
+            <p className="mt-1 text-muted-foreground">
+              {slideCommit.description}
+            </p>
+          </div>
+        </HoverCardContent>
+      </HoverCard> */}
+      <CustomizeProvider
+        name="Image trail"
+        description="Moving the pointer drops see-through images along the path. They stay put, then fade out."
+        tags={["Cursors", "Images", "Motion"]}
+        related={["Trailing image"]}
+        source="src/components/ui/image-trail.tsx"
+      >
+        <CardComponent>
+          <ImageTrail className="flex h-full w-full" exit="ghost" tilt={20}>
+            <p className="flex items-center justify-center text-2xl font-bold text-foreground">
+              Move the pointer to leave a trail of images.
+            </p>
+          </ImageTrail>
+        </CardComponent>
+      </CustomizeProvider>
+      <div className="grid w-full grid-cols-1 gap-4 [contain-intrinsic-size:auto_320px] [content-visibility:auto] lg:grid-cols-2">
+        <CustomizeProvider
+          name="Trailing image"
+          description="A trailing effect where the images move with the mouse."
+          tags={["Cursors", "Images", "Motion"]}
+          related={["Download", "Receipt", "Fuse", "Magnetic"]}
+          source="src/components/ui/cursors/trailing-image.tsx"
+        >
+          <CardComponent>
+            <ImageTrailingPreview />
+          </CardComponent>
+        </CustomizeProvider>
+        {Array.from({ length: 10 }).map((_, index) => (
+          <CustomizeProvider
+            key={index}
+            name="Slide commit"
+            description="A slide commit button."
+            tags={["Buttons", "Drag", "Motion"]}
+            related={["Download", "Receipt", "Fuse", "Magnetic"]}
+            source="src/components/ui/buttons/slide-commit.tsx"
+          >
+            <CardComponent key={index}>
+              <SlideCommitPreview />
+            </CardComponent>
+          </CustomizeProvider>
+        ))}
+        {Array.from({ length: 10 }).map((_, index) => (
+          <CustomizeProvider
+            key={index}
+            name="Rotating text"
+            description="A text that rotates around a circle."
+            tags={["Text", "Motion"]}
+            related={["Download", "Receipt", "Fuse", "Magnetic"]}
+            source="src/components/ui/texts/rotating-text.tsx"
+          >
+            <CardComponent>
+              <RotatingText text="Nhat Cap Dang • " />
+            </CardComponent>
+          </CustomizeProvider>
+        ))}
+      </div>
+    </div>
+  )
+}

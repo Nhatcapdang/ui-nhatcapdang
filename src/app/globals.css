@@ -226,15 +226,17 @@
   width: 8px;
 }
 
-::-webkit-scrollbar-track {}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-pink-400);
+  background: var(--color-primary);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-pink-300);
+  background: var(--color-primary);
 }
 
 @utility scrollbar-hide {

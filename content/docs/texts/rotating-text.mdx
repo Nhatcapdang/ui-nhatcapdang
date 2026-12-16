@@ -2,6 +2,7 @@
 title: Rotating Text
 description: Text set on a circle spins slowly around a center badge; hovering speeds the spin up and the arrow in the middle turns to point the way.
 ---
+import { RotatingTextPreview } from "@/components/ui/texts/rotating-text-preview"
 
 <CustomizeProvider
   name="Rotating Text"
@@ -10,9 +11,9 @@ description: Text set on a circle spins slowly around a center badge; hovering s
   related={[]}
   source="src/components/ui/texts/rotating-text.tsx"
 >
-  <CardComp>
-    <RotatingText />
-  </CardComp>
+  <CardComponent hiddenLink>
+    <RotatingTextPreview />
+  </CardComponent>
 </CustomizeProvider>
 ## Installation
 

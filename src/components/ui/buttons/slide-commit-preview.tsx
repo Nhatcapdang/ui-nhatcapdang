@@ -28,17 +28,37 @@ const controls = {
     options: ["Slide to commit", "Slide to confirm", "Slide to complete"],
     defaultValue: "Slide to commit",
   },
+  pending: {
+    type: "input" as const,
+    label: "Pending",
+    placeholder: "Committing",
+    defaultValue: "Committing",
+  },
+  accent: {
+    type: "color" as const,
+    label: "Accent",
+    defaultValue: "#269a5a",
+  },
+  uppercase: {
+    type: "switch" as const,
+    label: "Uppercase",
+    defaultValue: false,
+  },
 }
 
-export function SlideCommitDemo() {
-  const { threshold, resetAfter, text } = useControls(controls)
+export function SlideCommitPreview() {
+  const { threshold, resetAfter, text, pending, accent, uppercase } =
+    useControls(controls)
+  const label = uppercase ? text.toUpperCase() : text
 
   return (
     <SlideCommit
-      label={text}
+      label={label}
+      pendingLabel={pending}
       threshold={threshold}
       resetAfter={resetAfter}
-      className="max-w-xs"
+      color={accent}
+      className="w-full max-w-sm"
     />
   )
 }

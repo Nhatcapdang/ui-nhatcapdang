@@ -92,12 +92,8 @@ export function Iphone({
               <BatteryIcon />
             </span>
           </div>
-          <div className="size-full overflow-y-auto">
-            <div className="flex min-h-full w-full items-center justify-center px-[7%] pt-[14%] pb-[9%]">
-              <div className="flex w-full max-w-full min-w-0 justify-center">
-                {children}
-              </div>
-            </div>
+          <div className="absolute inset-0 z-0 flex items-center justify-center">
+            {children}
           </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-[1.2%] z-10 flex justify-center">
             <div className="h-[1.7cqw] w-[34%] rounded-full bg-card" />

@@ -30,6 +30,25 @@
           "target": "components/ui/rotating-text.tsx"
         }
       ]
+    },
+    {
+      "name": "trailing-image",
+      "type": "registry:ui",
+      "title": "Trailing Image",
+      "description": "Moving the pointer drops a trail of images that glide toward the cursor and fade out.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/cursors/trailing-image.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/trailing-image.tsx"
+        },
+        {
+          "path": "src/hooks/use-mouse-position.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-mouse-position.ts"
+        }
+      ]
     }
   ]
 }

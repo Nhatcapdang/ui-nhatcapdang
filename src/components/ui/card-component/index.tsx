@@ -1,13 +1,15 @@
 "use client"
 
+import { cn } from "@/lib/utils"
 import { RotateCcw } from "lucide-react"
 import { motion, useReducedMotion } from "motion/react"
+import dynamic from "next/dynamic"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState, useSyncExternalStore } from "react"
 import { Button } from "../button"
-import CardPreviewDialog from "./card-preview-dialog"
 import { useCustomizeContext } from "./customize-ctx"
+const CardPreviewDialog = dynamic(() => import("./card-preview-dialog"))
 
 const EASE = [0.22, 1, 0.36, 1] as const
 const REVEAL = 52
@@ -25,8 +27,14 @@ function hoverNone() {
   return window.matchMedia("(hover: none)").matches
 }
 
-export default function CardComp({ children }: { children: React.ReactNode }) {
-  const { name } = useCustomizeContext()
+export default function CardComponent({
+  children,
+  hiddenLink = false,
+}: {
+  children: React.ReactNode
+  hiddenLink?: boolean
+}) {
+  const { name, store } = useCustomizeContext()
   const pathname = usePathname()
   const reduceMotion = useReducedMotion()
   const alwaysRevealed = useSyncExternalStore(
@@ -65,34 +73,44 @@ export default function CardComp({ children }: { children: React.ReactNode }) {
         <div
           className={`${smooth} @container relative z-1 flex flex-col overflow-hidden pb-13 [grid-area:tile]`}
         >
-          <div className="grid min-h-[min(125cqw,20rem)] w-full flex-1 place-items-center px-10 py-16 max-sm:place-items-center-safe max-sm:px-5">
-            <div key={replayKey} className="max-w-full min-w-0">
+          <div className="grid max-h-[min(125cqw,20rem)] min-h-[min(125cqw,20rem)] w-full flex-1 place-items-center max-sm:place-items-center-safe max-sm:px-5">
+            <div
+              key={replayKey}
+              className="flex h-full w-full max-w-full min-w-0 items-center justify-center overflow-hidden"
+            >
               {children}
             </div>
           </div>
         </div>
         <motion.div
-          className="relative z-2 flex h-13 items-center gap-2 self-end pl-2 [grid-area:tile]"
+          className="relative z-2 flex h-13 items-center justify-between gap-2 self-end pl-2 [grid-area:tile]"
           initial={false}
           animate={{ opacity: revealed ? 1 : 0 }}
           transition={transition}
         >
           <Link
             href={`${pathname}/${name.toLowerCase().replace(" ", "-")}`}
-            className="flex min-w-0 flex-1 items-baseline gap-2 rounded-md text-[16px] outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className={cn(
+              "flex min-w-0 flex-1 items-baseline gap-2 text-[16px] outline-none focus-visible:ring-2 focus-visible:ring-accent",
+              { invisible: hiddenLink }
+            )}
           >
             <span className="text-ink truncate font-medium">{name}</span>
           </Link>
-          <span className="text-ink-3 shrink-0">Type</span>
-          <Button
-            type="button"
-            aria-label={`Replay ${name}`}
-            onClick={() => setReplayKey((key) => key + 1)}
-          >
-            Replay
-            <RotateCcw className="lucide lucide-rotate-ccw size-3.5" />
-          </Button>
-          <CardPreviewDialog>{children}</CardPreviewDialog>
+          <div className="flex items-center justify-end gap-2">
+            <Button
+              type="button"
+              aria-label={`Replay ${name}`}
+              onClick={() => {
+                setReplayKey((key) => key + 1)
+                store.reset()
+              }}
+            >
+              Replay
+              <RotateCcw className="lucide lucide-rotate-ccw size-3.5" />
+            </Button>
+            <CardPreviewDialog>{children}</CardPreviewDialog>
+          </div>
         </motion.div>
       </motion.article>
     </div>

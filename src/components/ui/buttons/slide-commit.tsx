@@ -226,6 +226,8 @@ export interface SlideCommitProps {
   onCommit?: () => void | Promise<unknown>
   /** Seconds before it resets on its own. `0` waits for a press. Default `2.4`. */
   resetAfter?: number
+  /** Success fill and check color. Default `#269a5a`. */
+  color?: string
   className?: string
 }
 
@@ -233,10 +235,7 @@ type Phase = "idle" | "loading" | "done"
 
 const HANDLE = 48
 const PAD = 4
-const INK = "#242423"
 const SUCCESS = "#269a5a"
-/** The same soft tint as the search pill, so the track reads on any light surface. */
-const TRACK = "rgba(36, 36, 35, 0.06)"
 const GLIDE = [0.22, 1, 0.36, 1] as const
 const HOME = { type: "spring", stiffness: 520, damping: 26 } as const
 
@@ -249,6 +248,7 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
       threshold = 0.82,
       onCommit,
       resetAfter = 2.4,
+      color = SUCCESS,
       className,
     },
     ref
@@ -366,32 +366,30 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
         aria-busy={phase === "loading"}
         onKeyDown={onKey}
         onClick={() => done && reset()}
-        style={{ backgroundColor: TRACK }}
         animate={done && !still ? { scaleX: [1, 1.025, 1] } : { scaleX: 1 }}
         transition={{ duration: 0.45, ease: GLIDE }}
         className={cn(
-          "relative h-14 w-full min-w-50 overflow-hidden rounded-full outline-none select-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900",
+          "relative h-14 w-full min-w-32 overflow-hidden rounded-full bg-foreground/6 outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:min-w-50",
+          "[--slide-ink:var(--invert)] [--slide-ink-fg:var(--invert-foreground)] [--slide-pending:var(--background)]",
+          "dark:[--slide-ink:var(--foreground)] dark:[--slide-ink-fg:var(--background)] dark:[--slide-pending:var(--foreground)]",
           done ? "cursor-pointer" : "cursor-default",
           className
         )}
       >
         <motion.span
           aria-hidden
-          className="absolute inset-y-0 left-0 rounded-full"
+          className={cn(
+            "absolute inset-y-0 left-0 rounded-full transition-colors duration-300",
+            armed ? "bg-foreground/12" : "bg-foreground/7"
+          )}
           style={{ width: fill }}
-          animate={{
-            backgroundColor: armed
-              ? "rgba(36, 36, 35, 0.12)"
-              : "rgba(36, 36, 35, 0.07)",
-          }}
-          transition={{ duration: 0.25 }}
         />
 
         {/* Success floods back across the track from the handle, right to left. */}
         <motion.span
           aria-hidden
           className="absolute inset-0 rounded-full"
-          style={{ backgroundColor: SUCCESS }}
+          style={{ backgroundColor: color }}
           initial={false}
           animate={{
             clipPath: done
@@ -422,7 +420,7 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
               )}
               style={{
                 backgroundImage:
-                  "linear-gradient(90deg, #71717a 0%, #71717a 40%, #18181b 50%, #71717a 60%, #71717a 100%)",
+                  "linear-gradient(90deg, var(--muted-foreground) 0%, var(--muted-foreground) 40%, var(--foreground) 50%, var(--muted-foreground) 60%, var(--muted-foreground) 100%)",
                 backgroundSize: "250% 100%",
               }}
             >
@@ -455,7 +453,7 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
                   )}
                   style={{
                     backgroundImage:
-                      "linear-gradient(90deg, #52525b 0%, #52525b 38%, #d4d4d8 50%, #52525b 62%, #52525b 100%)",
+                      "linear-gradient(90deg, var(--muted-foreground) 0%, var(--muted-foreground) 38%, var(--slide-pending) 50%, var(--muted-foreground) 62%, var(--muted-foreground) 100%)",
                     backgroundSize: "250% 100%",
                   }}
                   initial={
@@ -514,7 +512,7 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
                 : armed && phase === "idle" && !still
                   ? 1.06
                   : 1,
-            backgroundColor: done ? "#ffffff" : INK,
+            backgroundColor: done ? "#ffffff" : "var(--slide-ink)",
           }}
           whileTap={phase === "idle" && !still ? { scale: 0.96 } : undefined}
           transition={{
@@ -534,7 +532,7 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
             {phase === "idle" && (
               <motion.span
                 key="go"
-                className="flex translate-x-px text-white"
+                className="flex translate-x-px text-(--slide-ink-fg)"
                 initial={{ opacity: 0, scale: 0.6 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.6 }}
@@ -562,7 +560,7 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
             {phase === "loading" && (
               <motion.span
                 key="spin"
-                className="size-5 rounded-full border-2 border-white/30 border-t-white"
+                className="size-5 rounded-full border-2 border-current/30 border-t-current text-(--slide-ink-fg)"
                 initial={{ opacity: 0, scale: 0.6 }}
                 animate={{ opacity: 1, scale: 1, rotate: still ? 0 : 360 }}
                 exit={{ opacity: 0, scale: 0.6 }}
