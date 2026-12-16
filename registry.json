@@ -65,6 +65,20 @@
       ]
     },
     {
+      "name": "swing-grid",
+      "type": "registry:ui",
+      "title": "Swing Grid",
+      "description": "Columns and rows drift apart as you scroll, and the columns tilt with the scroll, then spring upright.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/scroll/swing-grid.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/swing-grid.tsx"
+        }
+      ]
+    },
+    {
       "name": "trailing-image",
       "type": "registry:ui",
       "title": "Trailing Image",

@@ -1,0 +1,113 @@
+---
+title: Swing Grid
+description: Columns and rows drift apart as you scroll, and the columns tilt with the scroll, then spring upright.
+---
+
+import { SwingGridPreview } from "@/components/ui/scroll/swing-grid-preview"
+
+<CustomizeProvider
+  name="Swing Grid"
+  description="Columns travel vertically and rows travel sideways as you scroll. The columns tilt with scroll speed and spring back upright when the scroll stops. Scrolling up reverses the swing. Reduced motion holds the grid still."
+  tags={["Scroll", "Images", "Motion"]}
+  related={["Scroll Reel", "Name Reel"]}
+  source="src/components/ui/scroll/swing-grid.tsx"
+>
+  <CardComponent hiddenLink>
+    <SwingGridPreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add  @nhatcapdang/swing-grid.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add  @nhatcapdang/swing-grid.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add  @nhatcapdang/swing-grid.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add  @nhatcapdang/swing-grid.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion`, and writes the component to `components/ui/swing-grid.tsx`. It uses `cn` from `@/lib/utils`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Scroll the page. Neighboring columns move vertically in opposite directions, and neighboring rows move sideways. While the scroll is moving, the columns tilt, then spring upright when it stops. Scrolling up reverses the drift and the tilt. Set `contained` to scroll inside the component. Reduced motion holds the grid still.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { SwingGrid } from "@/components/ui/swing-grid"
+
+const portraits = [
+  "/photos/one.jpg",
+  "/photos/two.jpg",
+  "/photos/three.jpg",
+]
+
+export function Lookbook() {
+  return (
+    <SwingGrid
+      images={portraits}
+      columns={3}
+      tilt={12}
+      columnSwing={72}
+      rowSwing={36}
+    />
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/scroll/swing-grid.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `images` | `string[]` | sample portraits | Portrait URLs. They repeat to fill the grid. |
+| `columns` | `number` | `3` | Column count. |
+| `rows` | `number` | `5` | Portraits stacked in each column. |
+| `length` | `number` | `3` | Stage-heights of scroll for one pass. |
+| `tilt` | `number` | `12` | Peak column tilt, in degrees, while scrolling. |
+| `columnSwing` | `number` | `72` | How far a column travels vertically, in pixels. |
+| `rowSwing` | `number` | `36` | How far a row travels sideways, in pixels. |
+| `contained` | `boolean` | `false` | Scroll inside the component instead of the page. |
+| `label` | `string` | a scroll hint | Accessible name for the grid. |
+| `className` | `string` | — | Classes merged onto the root. |
