@@ -12,12 +12,7 @@
  */
 
 import { Button } from "@/components/ui/button"
-import {
-  Marquee,
-  MarqueeContent,
-  MarqueeDrag,
-  MarqueeItem,
-} from "@/components/ui/marquee"
+import { Marquee, MarqueeContent, MarqueeItem } from "@/components/ui/marquee"
 import { cn } from "@/lib/utils"
 import { ArrowUpIcon, ArrowUpRightIcon, StarIcon } from "lucide-react"
 import {
@@ -199,18 +194,20 @@ interface PointerSample {
   locked: boolean
 }
 
-function WordmarkBand2({
+function WordmarkBand({
   wordmark,
   speed,
   reduced,
   velocity,
   skew,
+  children,
 }: {
   wordmark: string
   speed: number
   reduced: boolean
   velocity: MotionValue<number>
   skew: MotionValue<number>
+  children: React.ReactNode
 }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const animationsRef = useRef<Animation[]>([])
@@ -395,18 +392,7 @@ function WordmarkBand2({
       onMouseEnter={handleHoverStart}
       onMouseLeave={handleHoverEnd}
     >
-      <Marquee speed={speed} autoFill gap="0.35em" tabIndex={-1} reverse>
-        <MarqueeContent>
-          <MarqueeItem className="flex items-center gap-[0.22em] text-[clamp(3rem,16cqw,8rem)] leading-none font-medium tracking-tight text-[color-mix(in_oklab,var(--foreground)_60%,var(--primary))]">
-            <span>{wordmark}</span>
-          </MarqueeItem>
-          <MarqueeItem className="flex items-center gap-[0.22em] text-[clamp(3rem,16cqw,8rem)] leading-none font-medium tracking-tight">
-            <span className="inline-flex animate-[spin_5s_linear_infinite]">
-              <StarIcon className="size-[0.28em]" />
-            </span>
-          </MarqueeItem>
-        </MarqueeContent>
-      </Marquee>
+      {children}
     </motion.div>
   )
 }
@@ -500,7 +486,7 @@ export function FooterMarquee({
           </div>
         ) : null}
       </div>
-      <MarqueeDrag
+      <WordmarkBand
         wordmark={wordmark}
         speed={speed}
         reduced={reduced}
@@ -519,7 +505,7 @@ export function FooterMarquee({
             </MarqueeItem>
           </MarqueeContent>
         </Marquee>
-      </MarqueeDrag>
+      </WordmarkBand>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3 text-sm text-muted-foreground">
         <p>

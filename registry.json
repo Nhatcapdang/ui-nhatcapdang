@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "nhatcapdang",
-  "homepage": "http://localhost:3000",
+  "homepage": "https://ui.nhatcapdang.com",
   "items": [
     {
       "name": "slide-commit",
@@ -39,7 +39,7 @@
       "dependencies": ["motion", "@mantine/hooks"],
       "files": [
         {
-          "path": "src/components/ui/galleries/name-reel.tsx",
+          "path": "src/components/ui/scroll/name-reel.tsx",
           "type": "registry:ui",
           "target": "components/ui/name-reel.tsx"
         }
@@ -53,12 +53,12 @@
       "dependencies": ["motion", "@mantine/hooks"],
       "files": [
         {
-          "path": "src/components/ui/galleries/scroll-reel.tsx",
+          "path": "src/components/ui/scroll/scroll-reel.tsx",
           "type": "registry:ui",
           "target": "components/ui/scroll-reel.tsx"
         },
         {
-          "path": "src/components/ui/galleries/name-reel.tsx",
+          "path": "src/components/ui/scroll/name-reel.tsx",
           "type": "registry:ui",
           "target": "components/ui/name-reel.tsx"
         }
@@ -79,11 +79,57 @@
       ]
     },
     {
+      "name": "marquee",
+      "type": "registry:ui",
+      "title": "Marquee",
+      "description": "A marquee that scrolls text or images horizontally or vertically.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/marquee.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/marquee.tsx"
+        }
+      ],
+      "css": {
+        "@theme inline": "--animate-marquee-left: marquee-left var(--marquee-duration) linear var(--marquee-loop-count); --animate-marquee-right: marquee-right var(--marquee-duration) linear var(--marquee-loop-count); --animate-marquee-left-rtl: marquee-left-rtl var(--marquee-duration) linear var(--marquee-loop-count); --animate-marquee-right-rtl: marquee-right-rtl var(--marquee-duration) linear var(--marquee-loop-count); --animate-marquee-up: marquee-up var(--marquee-duration) linear var(--marquee-loop-count); --animate-marquee-down: marquee-down var(--marquee-duration) linear var(--marquee-loop-count);",
+        "@keyframes marquee-left": {
+          "0%": { "transform": "translateX(0%)" },
+          "100%": {
+            "transform": "translateX(calc(-100% - var(--marquee-gap)))"
+          }
+        },
+        "@keyframes marquee-right": {
+          "0%": { "transform": "translateX(calc(-100% - var(--marquee-gap)))" },
+          "100%": { "transform": "translateX(0%)" }
+        },
+        "@keyframes marquee-up": {
+          "0%": { "transform": "translateY(0%)" },
+          "100%": {
+            "transform": "translateY(calc(-100% - var(--marquee-gap)))"
+          }
+        },
+        "@keyframes marquee-down": {
+          "0%": { "transform": "translateY(calc(-100% - var(--marquee-gap)))" },
+          "100%": { "transform": "translateY(0%)" }
+        },
+        "@keyframes marquee-left-rtl": {
+          "0%": { "transform": "translateX(0%)" },
+          "100%": { "transform": "translateX(calc(100% + var(--marquee-gap)))" }
+        },
+        "@keyframes marquee-right-rtl": {
+          "0%": { "transform": "translateX(calc(100% + var(--marquee-gap)))" },
+          "100%": { "transform": "translateX(0%)" }
+        }
+      }
+    },
+    {
       "name": "footer-marquee",
       "type": "registry:ui",
       "title": "Footer marquee",
       "description": "A footer whose giant wordmark speeds up and leans with scroll, scrubs under a drag, and slows to a crawl on hover.",
       "dependencies": ["motion", "@mantine/hooks", "lucide-react"],
+      "registryDependencies": ["https://ui.nhatcapdang.com/r/marquee.json"],
       "files": [
         {
           "path": "src/components/ui/footer/footer-marquee.tsx",
@@ -91,62 +137,11 @@
           "target": "components/ui/footer-marquee.tsx"
         },
         {
-          "path": "src/components/ui/marquee.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/marquee.tsx"
-        },
-        {
           "path": "src/components/ui/direction.tsx",
           "type": "registry:ui",
           "target": "components/ui/direction.tsx"
         }
-      ],
-      "css": {
-        "@theme inline": {
-          "--animate-marquee-left": "marquee-left var(--marquee-duration) linear var(--marquee-loop-count)",
-          "--animate-marquee-right": "marquee-right var(--marquee-duration) linear var(--marquee-loop-count)",
-          "--animate-marquee-left-rtl": "marquee-left-rtl var(--marquee-duration) linear var(--marquee-loop-count)",
-          "--animate-marquee-right-rtl": "marquee-right-rtl var(--marquee-duration) linear var(--marquee-loop-count)",
-          "--animate-marquee-up": "marquee-up var(--marquee-duration) linear var(--marquee-loop-count)",
-          "--animate-marquee-down": "marquee-down var(--marquee-duration) linear var(--marquee-loop-count)",
-          "@keyframes marquee-left": {
-            "0%": { "transform": "translateX(0%)" },
-            "100%": {
-              "transform": "translateX(calc(-100% - var(--marquee-gap)))"
-            }
-          },
-          "@keyframes marquee-right": {
-            "0%": {
-              "transform": "translateX(calc(-100% - var(--marquee-gap)))"
-            },
-            "100%": { "transform": "translateX(0%)" }
-          },
-          "@keyframes marquee-up": {
-            "0%": { "transform": "translateY(0%)" },
-            "100%": {
-              "transform": "translateY(calc(-100% - var(--marquee-gap)))"
-            }
-          },
-          "@keyframes marquee-down": {
-            "0%": {
-              "transform": "translateY(calc(-100% - var(--marquee-gap)))"
-            },
-            "100%": { "transform": "translateY(0%)" }
-          },
-          "@keyframes marquee-left-rtl": {
-            "0%": { "transform": "translateX(0%)" },
-            "100%": {
-              "transform": "translateX(calc(100% + var(--marquee-gap)))"
-            }
-          },
-          "@keyframes marquee-right-rtl": {
-            "0%": {
-              "transform": "translateX(calc(100% + var(--marquee-gap)))"
-            },
-            "100%": { "transform": "translateX(0%)" }
-          }
-        }
-      }
+      ]
     },
     {
       "name": "trailing-image",

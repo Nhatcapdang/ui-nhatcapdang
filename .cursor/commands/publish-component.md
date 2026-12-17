@@ -16,7 +16,7 @@ From `src/components/ui/{section}/{file}.tsx`:
 - Docs page: `content/docs/{section}/{name}.mdx`.
 - Installed import: `@/components/ui/{name}`.
 - Registry `target` for the component: `components/ui/{name}.tsx` (flat, not the `section` folder).
-- Registry item URL: `{homepage}/r/{name}.json`. Read `homepage` from `registry.json`. It is `http://localhost:3000` until that field changes.
+- Registry item URL: `{homepage}/r/{name}.json`. Read `homepage` from `registry.json`. It is `https://ui.nhatcapdang.com` until that field changes.
 
 ## Registry
 
