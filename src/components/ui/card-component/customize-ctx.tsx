@@ -302,14 +302,18 @@ function SelectRow({
     >
       <SelectTrigger
         aria-label={control.label}
-        className="w-full rounded-lg border-0 bg-foreground/15 px-5 shadow-none"
+        className="w-full rounded-lg border-0 bg-foreground/15 px-5 capitalize shadow-none"
       >
         <span className="text-sm font-medium">{control.label}</span>
         <SelectValue className="justify-end text-sm font-medium" />
       </SelectTrigger>
       <SelectContent>
         {options.map((option) => (
-          <SelectItem key={option.value} value={option.value}>
+          <SelectItem
+            key={option.value}
+            value={option.value}
+            className="capitalize"
+          >
             {option.label}
           </SelectItem>
         ))}

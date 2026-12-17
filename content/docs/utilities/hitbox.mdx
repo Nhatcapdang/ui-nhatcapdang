@@ -1,0 +1,104 @@
+---
+title: Hitbox
+description: Extends the clickable area of its child so a small control is easier to hit.
+---
+
+import { HitboxPreview } from "@/components/ui/hitbox-preview"
+
+<CustomizeProvider
+  name="Hitbox"
+  description="Extends the clickable area of its child so a small control is easier to hit. The extra area belongs to that element, so the click still lands on the control."
+  tags={["Utilities", "Accessibility"]}
+  related={[]}
+  source="src/components/ui/hitbox.tsx"
+>
+  <CardComponent hiddenLink>
+    <HitboxPreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add https://ui.nhatcapdang.com/r/hitbox.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add https://ui.nhatcapdang.com/r/hitbox.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add https://ui.nhatcapdang.com/r/hitbox.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add https://ui.nhatcapdang.com/r/hitbox.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `@base-ui/react`, `class-variance-authority`, and `cn`, and writes the component to `components/ui/hitbox.tsx`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Wrap one interactive element. The extra area is an `::after` on that element, so a click in the padding still activates the control. `debug` draws the area while you check the size. `sm` adds 8px, `default` adds 12px, and `lg` adds 16px. Any other `size` string is used as a CSS length.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox"
+import { Hitbox } from "@/components/ui/hitbox"
+
+export function CloseButton() {
+  return (
+    <Hitbox size="lg" radius="full">
+      <Checkbox className="size-10
+      [&_[data-slot=checkbox-indicator]>svg]:size-5"
+      />
+    </Hitbox>
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/hitbox.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+The ref is forwarded to the rendered element. With one element child, that child receives it. Pass `render` to choose a different element. With neither, Hitbox renders a `div`.
+
+| Prop        | Type                                                                            | Default     | What it does                                                                                                                |
+| ----------- | ------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `size`      | `"default" \| "sm" \| "lg" \| string`                                           | `"default"` | How far the area extends. `sm` is 8px, `default` is 12px, `lg` is 16px. Any other string is a CSS length, such as `"18px"`. |
+| `position`  | `"all" \| "top" \| "bottom" \| "left" \| "right" \| "vertical" \| "horizontal"` | `"all"`     | Which sides grow.                                                                                                           |
+| `radius`    | `"none" \| "sm" \| "md" \| "lg" \| "full"`                                      | `"none"`    | Radius of the extended area.                                                                                                |
+| `debug`     | `boolean`                                                                       | `false`     | Draws the area with a dashed red border and a light red fill.                                                               |
+| `render`    | `ReactElement`                                                                  | —           | Element the hit area merges onto. Omit it to merge onto the single element child.                                           |
+| `className` | `string`                                                                        | —           | Classes merged onto the rendered element.                                                                                   |

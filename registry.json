@@ -180,6 +180,20 @@
           "target": "components/ui/direction.tsx"
         }
       ]
+    },
+    {
+      "name": "hitbox",
+      "type": "registry:ui",
+      "title": "Hitbox",
+      "description": "Extends the clickable area of its child so a small control is easier to hit.",
+      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+      "files": [
+        {
+          "path": "src/components/ui/hitbox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hitbox.tsx"
+        }
+      ]
     }
   ]
 }
