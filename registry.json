@@ -161,6 +161,25 @@
           "target": "hooks/use-mouse-position.ts"
         }
       ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Import the parts, and compose them together.",
+      "dependencies": ["@base-ui/react", "@base-ui/utils", "cn", "lucide-react"],
+      "files": [
+        {
+          "path": "src/components/ui/stepper.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/stepper.tsx"
+        },
+        {
+          "path": "src/components/ui/direction.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/direction.tsx"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,176 @@
+---
+title: Stepper
+description: Import the parts and compose them into a step list, an active panel, and previous and next controls.
+---
+
+import { StepperPreview } from "@/components/ui/stepper-preview"
+
+<CustomizeProvider
+  name="Stepper"
+  description="Import the parts and compose them: a list of steps, a panel for the active step, and previous and next controls."
+  tags={["Steps", "Keyboard"]}
+  related={[]}
+  source="src/components/ui/stepper.tsx"
+>
+  <CardComponent hiddenLink className="p-1">
+    <StepperPreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add https://ui.nhatcapdang.com/r/stepper.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add https://ui.nhatcapdang.com/r/stepper.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add https://ui.nhatcapdang.com/r/stepper.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add https://ui.nhatcapdang.com/r/stepper.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `@base-ui/react`, `@base-ui/utils`, `cn`, and `lucide-react`, and writes `components/ui/stepper.tsx` and `components/ui/direction.tsx`. It needs React 18 or 19 and Tailwind CSS v4. `direction.tsx` supplies `useDirection`, which the stepper reads when `dir` is omitted.
+
+## Usage
+
+Click a step, or press Next, to move forward. Back moves to the previous step and does not run `onValidate`. Arrow keys move focus along the list; in automatic mode, keyboard focus also activates that step. Enter or Space activates the focused step when `activationMode` is `manual`. Home and End jump to the first and last step. A returned `false` from `onValidate` blocks a move forward.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" >
+
+```tsx
+import {
+  Stepper,
+  StepperContent,
+  StepperDescription,
+  StepperIndicator,
+  StepperItem,
+  StepperList,
+  StepperNext,
+  StepperPrev,
+  StepperSeparator,
+  StepperTitle,
+  StepperTrigger,
+} from "@/components/ui/stepper"
+
+const steps = [
+  { value: "account", title: "Account", description: "Name and email" },
+  { value: "profile", title: "Profile", description: "A short bio" },
+  { value: "review", title: "Review", description: "Confirm and create" },
+]
+
+export function AccountStepper() {
+  return (
+    <Stepper defaultValue="account" className="w-full max-w-xl">
+      <StepperList>
+        {steps.map((step) => (
+          <StepperItem key={step.value} value={step.value}>
+            <StepperTrigger>
+              <StepperIndicator />
+              <span className="flex flex-col">
+                <StepperTitle>{step.title}</StepperTitle>
+                <StepperDescription>{step.description}</StepperDescription>
+              </span>
+            </StepperTrigger>
+            <StepperSeparator />
+          </StepperItem>
+        ))}
+      </StepperList>
+      {steps.map((step) => (
+        <StepperContent key={step.value} value={step.value}>
+          {step.title}
+        </StepperContent>
+      ))}
+      <div className="flex justify-between">
+        <StepperPrev>Back</StepperPrev>
+        <StepperNext>Next</StepperNext>
+      </div>
+    </Stepper>
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/stepper.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+`StepperList`, `StepperItem`, `StepperTrigger`, `StepperIndicator`, `StepperSeparator`, `StepperTitle`, `StepperDescription`, and `StepperContent` forward their ref to the element they render. `useStepper` reads `{ steps, value }` from the nearest stepper.
+
+| Prop              | Type                                                                          | Default        | What it does                                                                                     |
+| ----------------- | ----------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------ |
+| `value`           | `string`                                                                      | —              | Active step. Omit it to let the stepper store the value itself.                                  |
+| `defaultValue`    | `string`                                                                      | —              | Step selected on the first render when `value` is omitted.                                       |
+| `onValueChange`   | `(value: string) => void`                                                     | —              | Called when the active step changes.                                                             |
+| `onValueComplete` | `(value: string, completed: boolean) => void`                                 | —              | Called when an item's `completed` flag changes.                                                  |
+| `onValueAdd`      | `(value: string) => void`                                                     | —              | Called when an item mounts.                                                                      |
+| `onValueRemove`   | `(value: string) => void`                                                     | —              | Called when an item unmounts.                                                                    |
+| `onValidate`      | `(value: string, direction: "next" \| "prev") => boolean \| Promise<boolean>` | —              | Gates a move. `false` or a thrown error keeps the current step.                                  |
+| `activationMode`  | `"automatic" \| "manual"`                                                     | `"automatic"`  | `automatic` activates a step when it receives keyboard focus. `manual` waits for Enter or Space. |
+| `dir`             | `"ltr" \| "rtl"`                                                              | —              | Arrow-key direction. Falls back to `useDirection()`.                                             |
+| `orientation`     | `"horizontal" \| "vertical"`                                                  | `"horizontal"` | Lays the list out in a row or a column, and picks which arrow keys move focus.                   |
+| `disabled`        | `boolean`                                                                     | `false`        | Disables every trigger.                                                                          |
+| `loop`            | `boolean`                                                                     | `false`        | Arrow keys wrap from the last step to the first, and the other way around.                       |
+| `nonInteractive`  | `boolean`                                                                     | `false`        | Triggers ignore clicks and keyboard activation. Next and Back still move the step.               |
+| `className`       | `string`                                                                      | —              | Classes merged onto the root.                                                                    |
+
+### StepperItem
+
+| Prop        | Type      | Default | What it does                                                       |
+| ----------- | --------- | ------- | ------------------------------------------------------------------ |
+| `value`     | `string`  | —       | Id of this step. Required.                                         |
+| `completed` | `boolean` | `false` | Marks the step completed. The indicator shows a check.             |
+| `disabled`  | `boolean` | `false` | Removes this step from keyboard navigation and blocks its trigger. |
+
+### StepperIndicator
+
+| Prop       | Type                                                                         | Default | What it does                                                                                                 |
+| ---------- | ---------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------ |
+| `children` | `ReactNode \| ((state: "inactive" \| "active" \| "completed") => ReactNode)` | —       | Replaces the indicator. With no children, a completed step shows a check and the others show their position. |
+
+### StepperSeparator
+
+| Prop         | Type      | Default | What it does                                                                    |
+| ------------ | --------- | ------- | ------------------------------------------------------------------------------- |
+| `forceMount` | `boolean` | `false` | Renders the separator after the last step. Otherwise that separator is omitted. |
+
+### StepperContent
+
+| Prop         | Type      | Default | What it does                                            |
+| ------------ | --------- | ------- | ------------------------------------------------------- |
+| `value`      | `string`  | —       | Step this panel belongs to. Required.                   |
+| `forceMount` | `boolean` | `false` | Keeps the panel mounted when it is not the active step. |
