@@ -1,0 +1,122 @@
+---
+title: Footer marquee
+description: A footer whose giant wordmark speeds up and leans with scroll, scrubs under a drag, and slows to a crawl on hover.
+---
+
+import { FooterMarquee } from "@/components/ui/footer/footer-marquee"
+import { FooterMarqueePreview } from "@/components/ui/footer/footer-marquee-preview"
+
+<CustomizeProvider
+  name="Footer marquee"
+  description="The wordmark loops, speeds up and leans with scroll, scrubs and throws when dragged, and slows to a crawl on hover. Reduced motion shows the word once, still."
+  tags={["Footer", "Motion", "Scroll"]}
+  related={[]}
+  source="src/components/ui/footer/footer-marquee.tsx"
+>
+  <CardComponent hiddenLink>
+    <FooterMarqueePreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add  @nhatcapdang/footer-marquee.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add  @nhatcapdang/footer-marquee.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add  @nhatcapdang/footer-marquee.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add  @nhatcapdang/footer-marquee.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion` and writes the footer to `components/ui/footer-marquee.tsx`, along with the `Marquee` primitive it loops on. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Scroll speeds the wordmark and leans it in the scroll direction. Dragging sideways scrubs it, and letting go throws it with the release speed. Hovering slows it to a crawl. The pause button stops it. Reduced motion shows the word once and removes the pause button.
+
+Keep the wordmark to 5–10 letters. Pass `scrollContainer` when the page scrolls inside an element instead of the window. The track captures horizontal drags only, so vertical scrolling still moves the page.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { FooterMarquee } from "@/components/ui/footer-marquee"
+
+export function SiteFooter() {
+  return (
+    <FooterMarquee
+      wordmark="Nhatcapdang"
+      location={{ city: "Local", timeZone: "Asia/Ho_Chi_Minh" }}
+      onNavigate={(link) => {
+        if (link.href) window.location.assign(link.href)
+      }}
+    />
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/footer/footer-marquee.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop              | Type                         | Default                  | What it does                                                                      |
+| ----------------- | ---------------------------- | ------------------------ | --------------------------------------------------------------------------------- |
+| `wordmark`        | `string`                     | `"Nhatcap"`              | The word in the marquee and beside the brand mark.                                |
+| `tagline`         | `string`                     | component tagline        | One short line under the brand.                                                   |
+| `columns`         | `FooterMarqueeColumn[]`      | Product and Support      | A title and links with `label`, optional `href`, and `external`.                  |
+| `legal`           | `FooterMarqueeLink[]`        | Privacy and Terms        | Small links beside the copyright.                                                 |
+| `company`         | `string`                     | `"nhatcapdang"`          | Company name in the copyright line.                                               |
+| `location`        | `{ city, timeZone } \| null` | `null`                   | Headquarters with a live local time. `null` hides it.                             |
+| `speed`           | `number`                     | `56`                     | Resting speed in pixels per second. Scroll and drag add to it.                    |
+| `scrollContainer` | `RefObject`                  | window                   | Element whose scroll drives the marquee.                                          |
+| `onNavigate`      | `(link) => void`             | —                        | Called for every link. Links without `href` render as buttons and only call this. |
+| `onBackToTop`     | `() => void`                 | smooth scroll to the top | Replaces the default back-to-top.                                                 |
+| `year`            | `number`                     | current year             | Year in the copyright line.                                                       |
+| `className`       | `string`                     | —                        | Classes merged onto the root.                                                     |
+
+## Keyboard
+
+Tab moves through the link columns, the legal links, the pause button, and Back to top. Enter or Space on the pause button pauses or resumes the marquee.
+
+## Accessibility
+
+The moving wordmark is decorative and hidden from assistive technology. The brand name is read from the heading. The pause button sets `aria-pressed` and covers pause, stop, hide for moving content. Links with `external` open in a new tab and show an outward arrow.
+
+With reduced motion, the word is shown once, still, fitted to the width, and the pause button is removed.

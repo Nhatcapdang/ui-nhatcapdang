@@ -5,6 +5,8 @@ import CardComponent from "./ui/card-component"
 import { CustomizeProvider } from "./ui/card-component/customize-ctx"
 import ImageTrail from "./ui/cursors/image-trailing"
 import ImageTrailingPreview from "./ui/cursors/image-trailing-preview"
+import { SwingGrid } from "./ui/scroll/swing-grid"
+import { SwingGridPreview } from "./ui/scroll/swing-grid-preview"
 import { RotatingText } from "./ui/texts/rotating-text"
 
 export default function Test() {
@@ -35,6 +37,19 @@ export default function Test() {
           </div>
         </HoverCardContent>
       </HoverCard> */}
+      <div className="verflow-auto">
+        <SwingGrid
+          columns={4}
+          tilt={0}
+          columnSwing={36}
+          rowSwing={36}
+          className="h-screen"
+        />
+        <div className="h-screen">das</div>
+        <div className="h-screen"></div>
+        <div className="h-screen"></div>
+        <div className="h-screen"></div>
+      </div>
       <CustomizeProvider
         name="Image trail"
         description="Moving the pointer drops see-through images along the path. They stay put, then fade out."

@@ -1,0 +1,166 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "nhatcapdang",
+  "homepage": "https://ui.nhatcapdang.com",
+  "items": [
+    {
+      "name": "slide-commit",
+      "type": "registry:ui",
+      "title": "Slide Commit",
+      "description": "A slide-to-confirm control. Drag the handle past the threshold to commit an action, with a pending state and a success reset.",
+      "dependencies": ["clsx", "tailwind-merge", "motion"],
+      "files": [
+        {
+          "path": "src/components/ui/buttons/slide-commit.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/slide-commit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rotating-text",
+      "type": "registry:ui",
+      "title": "Rotating Text",
+      "description": "Text set on a circle spins slowly around a center badge; hovering speeds the spin up and the arrow in the middle turns to point the way.",
+      "dependencies": ["clsx", "tailwind-merge", "motion"],
+      "files": [
+        {
+          "path": "src/components/ui/texts/rotating-text.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/rotating-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "name-reel",
+      "type": "registry:ui",
+      "title": "Name Reel",
+      "description": "Prints travel down a diagonal while a line of names scrolls across the middle. The name whose print crosses the center turns teal.",
+      "dependencies": ["motion", "@mantine/hooks"],
+      "files": [
+        {
+          "path": "src/components/ui/scroll/name-reel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/name-reel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-reel",
+      "type": "registry:ui",
+      "title": "Scroll Reel",
+      "description": "Scrolling down walks a diagonal of prints and a line of names forward. Scrolling up runs them back.",
+      "dependencies": ["motion", "@mantine/hooks"],
+      "files": [
+        {
+          "path": "src/components/ui/scroll/scroll-reel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-reel.tsx"
+        },
+        {
+          "path": "src/components/ui/scroll/name-reel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/name-reel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "swing-grid",
+      "type": "registry:ui",
+      "title": "Swing Grid",
+      "description": "Columns and rows drift apart as you scroll, and the columns tilt with the scroll, then spring upright.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/scroll/swing-grid.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/swing-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:ui",
+      "title": "Marquee",
+      "description": "A marquee that scrolls text or images horizontally or vertically.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/marquee.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/marquee.tsx"
+        }
+      ],
+      "css": {
+        "@theme inline": "--animate-marquee-left: marquee-left var(--marquee-duration) linear var(--marquee-loop-count); --animate-marquee-right: marquee-right var(--marquee-duration) linear var(--marquee-loop-count); --animate-marquee-left-rtl: marquee-left-rtl var(--marquee-duration) linear var(--marquee-loop-count); --animate-marquee-right-rtl: marquee-right-rtl var(--marquee-duration) linear var(--marquee-loop-count); --animate-marquee-up: marquee-up var(--marquee-duration) linear var(--marquee-loop-count); --animate-marquee-down: marquee-down var(--marquee-duration) linear var(--marquee-loop-count);",
+        "@keyframes marquee-left": {
+          "0%": { "transform": "translateX(0%)" },
+          "100%": {
+            "transform": "translateX(calc(-100% - var(--marquee-gap)))"
+          }
+        },
+        "@keyframes marquee-right": {
+          "0%": { "transform": "translateX(calc(-100% - var(--marquee-gap)))" },
+          "100%": { "transform": "translateX(0%)" }
+        },
+        "@keyframes marquee-up": {
+          "0%": { "transform": "translateY(0%)" },
+          "100%": {
+            "transform": "translateY(calc(-100% - var(--marquee-gap)))"
+          }
+        },
+        "@keyframes marquee-down": {
+          "0%": { "transform": "translateY(calc(-100% - var(--marquee-gap)))" },
+          "100%": { "transform": "translateY(0%)" }
+        },
+        "@keyframes marquee-left-rtl": {
+          "0%": { "transform": "translateX(0%)" },
+          "100%": { "transform": "translateX(calc(100% + var(--marquee-gap)))" }
+        },
+        "@keyframes marquee-right-rtl": {
+          "0%": { "transform": "translateX(calc(100% + var(--marquee-gap)))" },
+          "100%": { "transform": "translateX(0%)" }
+        }
+      }
+    },
+    {
+      "name": "footer-marquee",
+      "type": "registry:ui",
+      "title": "Footer marquee",
+      "description": "A footer whose giant wordmark speeds up and leans with scroll, scrubs under a drag, and slows to a crawl on hover.",
+      "dependencies": ["motion", "@mantine/hooks", "lucide-react"],
+      "registryDependencies": ["https://ui.nhatcapdang.com/r/marquee.json"],
+      "files": [
+        {
+          "path": "src/components/ui/footer/footer-marquee.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/footer-marquee.tsx"
+        },
+        {
+          "path": "src/components/ui/direction.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/direction.tsx"
+        }
+      ]
+    },
+    {
+      "name": "trailing-image",
+      "type": "registry:ui",
+      "title": "Trailing Image",
+      "description": "Moving the pointer drops a trail of images that glide toward the cursor and fade out.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/cursors/trailing-image.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/trailing-image.tsx"
+        },
+        {
+          "path": "src/hooks/use-mouse-position.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-mouse-position.ts"
+        }
+      ]
+    }
+  ]
+}

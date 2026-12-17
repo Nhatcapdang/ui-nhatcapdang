@@ -73,10 +73,11 @@ export default function CardComponent({
         <div
           className={`${smooth} @container relative z-1 flex flex-col overflow-hidden pb-13 [grid-area:tile]`}
         >
-          <div className="grid max-h-[min(125cqw,20rem)] min-h-[min(125cqw,20rem)] w-full flex-1 place-items-center max-sm:place-items-center-safe max-sm:px-5">
+          {/* max-h-[min(125cqw,20rem)] */}
+          <div className="grid min-h-[min(125cqw,20rem)] w-full flex-1 place-items-center max-sm:place-items-center-safe max-sm:px-5">
             <div
               key={replayKey}
-              className="flex h-full w-full max-w-full min-w-0 items-center justify-center overflow-hidden"
+              className="not-prose flex h-full w-full max-w-full min-w-0 items-center justify-center overflow-hidden"
             >
               {children}
             </div>
