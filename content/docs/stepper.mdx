@@ -174,3 +174,26 @@ export function AccountStepper() {
 | ------------ | --------- | ------- | ------------------------------------------------------- |
 | `value`      | `string`  | —       | Step this panel belongs to. Required.                   |
 | `forceMount` | `boolean` | `false` | Keeps the panel mounted when it is not the active step. |
+
+## Accessibility
+
+#### Keyboard Interactions
+
+The stepper component provides keyboard navigation for the steps. The following keys are supported:
+
+| Key          | Description                                                   |
+| ------------ | ------------------------------------------------------------- |
+| `ArrowLeft`  | Navigates to the previous step.                               |
+| `ArrowRight` | Navigates to the next step.                                   |
+| `Home`       | Navigates to the first step.                                  |
+| `End`        | Navigates to the last step.                                   |
+| `Enter`      | Activates the focused step when `activationMode` is `manual`. |
+| `Space`      | Activates the focused step when `activationMode` is `manual`. |
+
+<span className="text-sm text-gray-500">
+  <b>💡 Keep in mind:</b>
+  Some components on this site are inspired by or recreated from existing work
+  across the web. I'm not here to take credit; just to learn, experiment, and
+  sometimes push things a bit further. If something looks familiar and I forgot
+  to mention you, reach out and I'll fix that right away.
+</span>

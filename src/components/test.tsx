@@ -1,6 +1,7 @@
 "use client"
 
 import { StepperFormDemo } from "@/blocks/auth/multi-step-form"
+import { NhatcapdangShader } from "@/nhatcapdang"
 import { SlideCommitPreview } from "./ui/buttons/slide-commit-preview"
 import CardComponent from "./ui/card-component"
 import { CustomizeProvider } from "./ui/card-component/customize-ctx"
@@ -13,6 +14,7 @@ import { RotatingText } from "./ui/texts/rotating-text"
 export default function Test() {
   return (
     <div>
+      <NhatcapdangShader />
       <StepperFormDemo />
       {/* <LinkPreview url="https://motion-brew.com/">Slide commit</LinkPreview>
       <HoverCard>

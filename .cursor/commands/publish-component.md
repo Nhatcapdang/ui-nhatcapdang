@@ -2,7 +2,7 @@
 description: Register a UI component in registry.json and write its docs page
 ---
 
-Register the attached component and write its docs page. Follow `content/docs/buttons/slide-commit.mdx` and the existing `registry.json` item for `slide-commit`. Do not invent files the component does not import.
+Register the attached component and write its docs page. Follow `content/docs/stepper.mdx` and the existing `registry.json` item for `slide-commit`. Do not invent files the component does not import.
 
 The user attaches one component file under `src/components/ui/`, for example `src/components/ui/texts/rotating-text.tsx`.
 
@@ -29,6 +29,7 @@ Read the component. Add one item to `registry.json`, or update the item when `na
   "title": "{title}",
   "description": "One sentence from the component's own doc comment.",
   "dependencies": ["package-a", "package-b"],
+  "registryDependencies": ["https://ui.nhatcapdang.com/r/{name}.json"],
   "files": [
     {
       "path": "src/components/ui/{section}/{name}.tsx",
@@ -45,6 +46,7 @@ Also add a `files` entry for each local CSS file or hook the component imports. 
 
 - CSS (`.css`, `.module.css`): `type` is `registry:file`. `target` is `components/ui/{css-filename}`. `registry:file` must include `target`.
 - Hook (`use-*.ts` or `use-*.tsx`, including `@/hooks/...`): `type` is `registry:hook`. `target` is `hooks/{hook-filename}`.
+- Registry Dependencies
 
 ## Docs path
 
@@ -54,7 +56,7 @@ When `content/docs/{section}/index.mdx` does not exist, add it with a title and 
 
 ## MDX page
 
-Match the slide-commit page. Sections, in order: preview, Installation, Usage, Props.
+Match the setpper page. Sections, in order: preview, Installation, Usage, Props and include accessibility keyboard interactions if there are any.
 
 Preview, at the top, inside `CustomizeProvider` and `CardComp`:
 
@@ -63,7 +65,7 @@ Preview, at the top, inside `CustomizeProvider` and `CardComp`:
 - `tags` come from the section and what the file actually uses (for example `Motion` when it imports `motion/react`).
 - `related` is the titles of other components in the same section. Use `[]` when there are none.
 - `source` is the repo path, `src/components/ui/{section}/{name}.tsx`.
-- Render `{Name}Demo` when `src/components/ui/card-component/{name}-demo.tsx` exists. Otherwise render the component with its default props.
+- Render `{Name}Preview` when `src/components/ui/card-component/{name}-preview.tsx` exists. Otherwise render the component with its default props.
 
 Register every component the page renders in `src/components/mdx.tsx`.
 

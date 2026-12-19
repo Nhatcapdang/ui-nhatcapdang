@@ -1,16 +1,23 @@
-import { source } from '@/lib/source';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
-import { notFound } from 'next/navigation';
-import { getMDXComponents } from '@/components/mdx';
-import type { Metadata } from 'next';
-import { createRelativeLink } from 'fumadocs-ui/mdx';
+import { getMDXComponents } from "@/components/mdx"
+import { source } from "@/lib/source"
+import {
+  DocsBody,
+  DocsDescription,
+  DocsPage,
+  DocsTitle,
+} from "fumadocs-ui/layouts/docs/page"
+import { createRelativeLink } from "fumadocs-ui/mdx"
+import type { Metadata } from "next"
+import { notFound } from "next/navigation"
 
-export default async function Page(props: PageProps<'/[lang]/docs/[[...slug]]'>) {
-  const params = await props.params;
-  const page = source.getPage(params.slug, params.lang);
-  if (!page) notFound();
+export default async function Page(
+  props: PageProps<"/[lang]/docs/[[...slug]]">
+) {
+  const params = await props.params
+  const page = source.getPage(params.slug, params.lang)
+  if (!page) notFound()
 
-  const { body: MDX, toc } = await page.data.load();
+  const { body: MDX, toc } = await page.data.load()
 
   return (
     <DocsPage toc={toc} full={page.data.full}>
@@ -23,22 +30,32 @@ export default async function Page(props: PageProps<'/[lang]/docs/[[...slug]]'>)
             a: createRelativeLink(source, page),
           })}
         />
+        <span className="text-sm text-foreground/40">
+          <b>💡 Keep in mind:</b>
+          Some components on this site are inspired by or recreated from
+          existing work across the web. I&apos;m not here to take credit; just
+          to learn, experiment, and sometimes push things a bit further. If
+          something looks familiar and I forgot to mention you, reach out and
+          I&apos;ll fix that right away.
+        </span>
       </DocsBody>
     </DocsPage>
-  );
+  )
 }
 
 export async function generateStaticParams() {
-  return source.generateParams();
+  return source.generateParams()
 }
 
-export async function generateMetadata(props: PageProps<'/[lang]/docs/[[...slug]]'>): Promise<Metadata> {
-  const params = await props.params;
-  const page = source.getPage(params.slug, params.lang);
-  if (!page) notFound();
+export async function generateMetadata(
+  props: PageProps<"/[lang]/docs/[[...slug]]">
+): Promise<Metadata> {
+  const params = await props.params
+  const page = source.getPage(params.slug, params.lang)
+  if (!page) notFound()
 
   return {
     title: page.data.title,
     description: page.data.description,
-  };
+  }
 }
