@@ -40,3 +40,5 @@ next-env.d.ts
 .source
 
 __pycache__
+# cursor debug logs
+.cursor/debug-*.log

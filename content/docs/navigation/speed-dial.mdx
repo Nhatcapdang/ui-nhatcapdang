@@ -1,0 +1,134 @@
+---
+title: Speed Dial
+description: A round plus button opens a line of icon actions, then closes after a choice, an outside click, or Escape.
+---
+
+import { SpeedDialPreview } from "@/components/ui/navigation/speed-dial-preview"
+
+<CustomizeProvider
+  name="Speed Dial"
+  description="A round plus button opens a line of icon actions, then closes after a choice, an outside click, or Escape."
+  tags={["Navigation", "Keyboard"]}
+  related={["Flower Menu", "Fluid Tabs"]}
+  source="src/components/ui/navigation/speed-dial.tsx"
+>
+  <CardComponent hiddenLink>
+    <SpeedDialPreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add https://ui.nhatcapdang.com/r/speed-dial.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add https://ui.nhatcapdang.com/r/speed-dial.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add https://ui.nhatcapdang.com/r/speed-dial.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add https://ui.nhatcapdang.com/r/speed-dial.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `lucide-react` and writes `components/ui/speed-dial.tsx` and `components/ui/speed-dial.css`. The component imports that stylesheet and reads `cn` from `@/lib/utils`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Click the plus button to open the actions. Each action runs its callback and closes the menu. Click outside the menu, press Escape, or press Tab to close it. Arrow keys move between the actions; the arrow that counts as next follows `direction`. Home and End move to the first and last action. With reduced motion, the actions appear without the entrance animation and the plus icon does not rotate.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { Copy, Pencil, Share2 } from "lucide-react"
+import SpeedDial from "@/components/ui/speed-dial"
+
+export function NoteActions() {
+  return (
+    <SpeedDial
+      actionButtons={[
+        {
+          icon: <Pencil />,
+          label: "Edit",
+          key: "edit",
+          action: () => {},
+        },
+        {
+          icon: <Copy />,
+          label: "Copy",
+          key: "copy",
+          action: () => {},
+        },
+        {
+          icon: <Share2 />,
+          label: "Share",
+          key: "share",
+          action: () => {},
+        },
+      ]}
+    />
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/navigation/speed-dial.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `actionButtons` | `{ icon: ReactNode; label: string; key: string; action: () => void }[]` | — | Actions shown when the menu is open. `label` is the accessible name. `key` identifies the item. |
+| `direction` | `"up" \| "down" \| "left" \| "right"` | `"right"` | Side the actions open toward, and which arrow keys move to the previous and next action. |
+| `triggerLabel` | `string` | `"Open actions menu"` | Accessible name of the toggle while the menu is closed. When open, the name is `Close actions menu`. |
+| `className` | `string` | — | Classes merged onto the root. |
+
+## Accessibility
+
+#### Keyboard Interactions
+
+| Key | Description |
+| --- | --- |
+| `Enter` | Opens or closes the menu when the toggle is focused. Activates the focused action. |
+| `Space` | Opens or closes the menu when the toggle is focused. Activates the focused action. |
+| `Escape` | Closes the menu and returns focus to the toggle. |
+| `Tab` | Closes the menu and moves focus onward. |
+| `ArrowRight` | Next action when `direction` is `right`. Previous action when `direction` is `left`. Wraps around. |
+| `ArrowLeft` | Previous action when `direction` is `right`. Next action when `direction` is `left`. Wraps around. |
+| `ArrowUp` | Next action when `direction` is `up`. Previous action when `direction` is `down`. Wraps around. |
+| `ArrowDown` | Previous action when `direction` is `up`. Next action when `direction` is `down`. Wraps around. |
+| `Home` | Moves focus to the first action. |
+| `End` | Moves focus to the last action. |

@@ -71,7 +71,7 @@ export default function CardComponent({
           transition={transition}
         />
         <div
-          className={`${smooth} @container relative z-1 flex flex-col overflow-hidden pb-13 [grid-area:tile]`}
+          className={`${smooth} @container z-1 flex flex-col overflow-hidden pb-13 [grid-area:tile]`}
         >
           {/* max-h-[min(125cqw,20rem)] */}
           <div className="grid min-h-[min(125cqw,20rem)] w-full flex-1 place-items-center max-sm:place-items-center-safe max-sm:px-5">

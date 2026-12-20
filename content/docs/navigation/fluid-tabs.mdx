@@ -1,0 +1,137 @@
+---
+title: Fluid Tabs
+description: A pill tab list whose selected indicator springs from tab to tab.
+---
+
+import { FluidTabsPreview } from "@/components/ui/navigation/fluid-tabs-preview"
+
+<CustomizeProvider
+  name="Fluid Tabs"
+  description="A pill tab list whose selected indicator springs from tab to tab."
+  tags={["Navigation", "Keyboard", "Motion"]}
+  related={["Flower Menu"]}
+  source="src/components/ui/navigation/fluid-tabs.tsx"
+>
+  <CardComponent hiddenLink>
+    <FluidTabsPreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add https://ui.nhatcapdang.com/r/fluid-tabs.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add https://ui.nhatcapdang.com/r/fluid-tabs.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add https://ui.nhatcapdang.com/r/fluid-tabs.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add https://ui.nhatcapdang.com/r/fluid-tabs.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion` and writes `components/ui/fluid-tabs.tsx` and `components/ui/shared.ts`. The component imports `./shared` and reads `cn` from `@/lib/utils`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Click a tab to select it. The indicator springs to the selected tab. Arrow keys move focus without selecting; Enter or Space selects the focused tab. Home and End move focus to the first and last tab. With reduced motion, the indicator still moves and the label scale change is skipped.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import FluidTabs from "@/components/ui/fluid-tabs"
+
+export function SectionTabs() {
+  return (
+    <FluidTabs defaultActiveIndex={0}>
+      <FluidTabs.List aria-label="Sections">
+        <FluidTabs.Tab>
+          <FluidTabs.Label>Overview</FluidTabs.Label>
+        </FluidTabs.Tab>
+        <FluidTabs.Tab>
+          <FluidTabs.Label>Activity</FluidTabs.Label>
+        </FluidTabs.Tab>
+        <FluidTabs.Tab>
+          <FluidTabs.Label>Settings</FluidTabs.Label>
+        </FluidTabs.Tab>
+      </FluidTabs.List>
+    </FluidTabs>
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/navigation/fluid-tabs.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `defaultActiveIndex` | `number` | `0` | Tab selected on the first render when `activeIndex` is omitted. |
+| `activeIndex` | `number` | — | Selected tab. Omit it to let the tabs store the index. |
+| `onActiveIndexChange` | `(index: number) => void` | — | Called when a tab is selected. |
+| `className` | `string` | — | Classes merged onto the root. |
+| `children` | `ReactNode` | — | The tab list. |
+
+### FluidTabs.List
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `aria-label` | `string` | `"Tabs"` | Accessible name of the tab list. |
+
+### FluidTabs.Tab
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `label` | `string` | — | Accessible name when the tab has no visible text, such as an icon-only tab. |
+
+## Accessibility
+
+#### Keyboard Interactions
+
+Arrows move focus. The selection changes when the focused tab is activated.
+
+| Key | Description |
+| --- | --- |
+| `ArrowRight` | Moves focus to the next tab, wrapping to the first. |
+| `ArrowDown` | Moves focus to the next tab, wrapping to the first. |
+| `ArrowLeft` | Moves focus to the previous tab, wrapping to the last. |
+| `ArrowUp` | Moves focus to the previous tab, wrapping to the last. |
+| `Home` | Moves focus to the first tab. |
+| `End` | Moves focus to the last tab. |
+| `Enter` | Selects the focused tab. |
+| `Space` | Selects the focused tab. |

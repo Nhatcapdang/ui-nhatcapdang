@@ -1,0 +1,33 @@
+import CardComponent from "../card-component"
+import { CustomizeProvider } from "../card-component/customize-ctx"
+import { CircularTextPreview } from "./circular-text-preview"
+import { RotatingTextPreview } from "./rotating-text-preview"
+
+export default function Texts() {
+  return (
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <CustomizeProvider
+        name="Circular Text"
+        description="Letters sit on a circle and the ring spins at a constant speed."
+        tags={["Texts", "Motion"]}
+        related={["Rotating Text"]}
+        source="src/components/ui/texts/circular-text.tsx"
+      >
+        <CardComponent>
+          <CircularTextPreview />
+        </CardComponent>
+      </CustomizeProvider>
+      <CustomizeProvider
+        name="Rotating Text"
+        description="Letters rotate around a center point."
+        tags={["Texts", "Motion"]}
+        related={["Circular Text"]}
+        source="src/components/ui/texts/rotating-text.tsx"
+      >
+        <CardComponent>
+          <RotatingTextPreview />
+        </CardComponent>
+      </CustomizeProvider>
+    </div>
+  )
+}

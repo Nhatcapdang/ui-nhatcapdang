@@ -5,13 +5,13 @@ import {
   ArrowUpRight,
   Bug,
   Copy,
-  Download,
   MessageSquare,
   Smartphone,
   XIcon,
 } from "lucide-react"
+import { useRouter } from "next/navigation"
 import { Button } from "../button"
-import TrailingImage from "../cursors/trailing-image"
+import ButtonCopy from "../button-copy"
 import {
   Dialog,
   DialogClose,
@@ -22,15 +22,65 @@ import {
 } from "../dialog"
 import { Iphone } from "../iphone"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../tabs"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "../tooltip"
 import { CustomizeFields, useCustomizeContext } from "./customize-ctx"
 import { FileSource } from "./file-source"
 
+const TOOLS = [
+  [MessageSquare, "Feedback"],
+  [Copy, "Copy"],
+  [Bug, "Report a bug"],
+] as const
+
+const Tools = () => {
+  return (
+    <TooltipProvider delay={100}>
+      <div className="flex items-center gap-1">
+        {TOOLS.map(([Icon, label]) => (
+          <Tooltip key={label}>
+            <TooltipTrigger
+              render={
+                <Button
+                  key={label}
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={label}
+                  className="shrink-0 rounded-full"
+                >
+                  <Icon />
+                </Button>
+              }
+            />
+            <TooltipContent className="rounded-md bg-foreground px-3 py-1.5 text-xs text-background">
+              {label}
+            </TooltipContent>
+          </Tooltip>
+        ))}
+        <Tooltip>
+          <TooltipTrigger
+            render={<ButtonCopy value={window.location.href} />}
+          />
+          <TooltipContent className="rounded-md bg-foreground px-3 py-1.5 text-xs text-background">
+            Copy link
+          </TooltipContent>
+        </Tooltip>
+      </div>
+    </TooltipProvider>
+  )
+}
 export default function CardPreviewDialog({
   children,
 }: {
   children: React.ReactNode
 }) {
   const { name, description, tags, related, source } = useCustomizeContext()
+  const router = useRouter()
 
   return (
     <Dialog>
@@ -89,6 +139,9 @@ export default function CardPreviewDialog({
                       size="sm"
                       className="text-[13px]"
                       aria-label="See all"
+                      onClick={() => {
+                        router.push(".")
+                      }}
                     >
                       See all
                     </Button>
@@ -100,6 +153,9 @@ export default function CardPreviewDialog({
                         type="button"
                         variant="ghost"
                         size="sm"
+                        onClick={() => {
+                          router.push(`${item.toLowerCase().replace(" ", "-")}`)
+                        }}
                       >
                         {item}
                         <ArrowUpRight data-icon="inline-end" />
@@ -178,25 +234,7 @@ export default function CardPreviewDialog({
                     </TabsTrigger>
                   </TabsList>
                   <span className="mx-1 h-4 w-px shrink-0 bg-border" />
-                  {(
-                    [
-                      [MessageSquare, "Feedback"],
-                      [Copy, "Copy"],
-                      [Download, "Download"],
-                      [Bug, "Report a bug"],
-                    ] as const
-                  ).map(([Icon, label]) => (
-                    <Button
-                      key={label}
-                      type="button"
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={label}
-                      className="shrink-0 rounded-full"
-                    >
-                      <Icon />
-                    </Button>
-                  ))}
+                  <Tools />
                   <Button
                     type="button"
                     size="sm"

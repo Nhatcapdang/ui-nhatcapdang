@@ -7,6 +7,8 @@ import CardComponent from "./ui/card-component"
 import { CustomizeProvider } from "./ui/card-component/customize-ctx"
 import ImageTrail from "./ui/cursors/image-trailing"
 import ImageTrailingPreview from "./ui/cursors/image-trailing-preview"
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "./ui/hover-card"
+import LinkPreview from "./ui/link-preview"
 import { SwingGrid } from "./ui/scroll/swing-grid"
 import { SwingGridPreview } from "./ui/scroll/swing-grid-preview"
 import { RotatingText } from "./ui/texts/rotating-text"
@@ -16,31 +18,27 @@ export default function Test() {
     <div>
       <NhatcapdangShader />
       <StepperFormDemo />
-      {/* <LinkPreview url="https://motion-brew.com/">Slide commit</LinkPreview>
+      <LinkPreview url="https://motion-brew.com/">Slide commit</LinkPreview>
       <HoverCard>
-        <HoverCardTrigger href={slideCommit.href}>
-          {slideCommit.name}
-        </HoverCardTrigger>
+        <HoverCardTrigger>Slide commit</HoverCardTrigger>
         <HoverCardContent className="w-80 overflow-hidden p-0">
           <div className="flex min-h-36 items-center justify-center bg-background px-4 py-8">
             <CustomizeProvider
-              name={slideCommit.name}
-              description={slideCommit.description}
-              tags={slideCommit.tags}
-              related={slideCommit.related}
-              source={slideCommit.source}
+              name="Slide commit"
+              description="A slide commit button."
+              tags={["Buttons", "Drag", "Motion"]}
+              related={["Download", "Receipt", "Fuse", "Magnetic"]}
+              source="src/components/ui/buttons/slide-commit.tsx"
             >
-              <SlideCommitDemo />
+              <SlideCommitPreview />
             </CustomizeProvider>
           </div>
           <div className="border-t px-3 py-2.5">
-            <p className="font-medium">{slideCommit.name}</p>
-            <p className="mt-1 text-muted-foreground">
-              {slideCommit.description}
-            </p>
+            <p className="font-medium">Slide commit</p>
+            <p className="mt-1 text-muted-foreground">A slide commit button.</p>
           </div>
         </HoverCardContent>
-      </HoverCard> */}
+      </HoverCard>
       <div className="verflow-auto">
         <SwingGrid
           columns={4}

@@ -2,7 +2,7 @@
 description: Register a UI component in registry.json and write its docs page
 ---
 
-Register the attached component and write its docs page. Follow `content/docs/stepper.mdx` and the existing `registry.json` item for `slide-commit`. Do not invent files the component does not import.
+Register the attached component and write its docs page. Follow `content/docs/navigation/fluid-tabs.mdx` and the existing `registry.json` item for `slide-commit`. Do not invent files the component does not import.
 
 The user attaches one component file under `src/components/ui/`, for example `src/components/ui/texts/rotating-text.tsx`.
 
@@ -54,18 +54,31 @@ Create `content/docs/{section}/{name}.mdx`.
 
 When `content/docs/{section}/index.mdx` does not exist, add it with a title and a one-line description for that section. Do not copy the Buttons `<Test />` grid onto a new section.
 
+## Preview component
+
+The docs preview lives next to the component, not in `card-component`.
+
+- Section component: `src/components/ui/{section}/{name}-preview.tsx`
+- Root component (`src/components/ui/{name}.tsx`): `src/components/ui/{name}-preview.tsx`
+
+If that file is missing, create it. Export `{Name}Preview`. Add `"use client"`. Import the component from its repo path, for example `@/components/ui/navigation/fluid-tabs`. Render a realistic example with the real props. MDX cannot render dotted parts such as `FluidTabs.List`, and it cannot pass functions or icon components into a client component, so those examples belong in the preview file.
+
+When the preview exposes customize controls, read them with `useControls` from `@/components/ui/card-component/customize-ctx`. Follow `src/components/ui/navigation/fluid-tabs-preview.tsx` and `src/components/ui/navigation/speed-dial-preview.tsx`.
+
+Do not add the preview file to `registry.json`.
+
 ## MDX page
 
-Match the setpper page. Sections, in order: preview, Installation, Usage, Props and include accessibility keyboard interactions if there are any.
+Match `content/docs/navigation/fluid-tabs.mdx`. Sections, in order: preview, Installation, Usage, Props and include accessibility keyboard interactions if there are any.
 
-Preview, at the top, inside `CustomizeProvider` and `CardComp`:
+Preview, at the top, inside `CustomizeProvider` and `CardComponent`:
 
 - `name` is the title.
 - `description` is the behavior paragraph from the component comment.
 - `tags` come from the section and what the file actually uses (for example `Motion` when it imports `motion/react`).
 - `related` is the titles of other components in the same section. Use `[]` when there are none.
 - `source` is the repo path, `src/components/ui/{section}/{name}.tsx`.
-- Render `{Name}Preview` when `src/components/ui/card-component/{name}-preview.tsx` exists. Otherwise render the component with its default props.
+- Import `{Name}Preview` from the preview path above and render `<{Name}Preview />`.
 
 Register every component the page renders in `src/components/mdx.tsx`.
 
@@ -101,3 +114,5 @@ Usage is a short paragraph of how the control is actually triggered, taken from 
 `keepMounted` is required. Without it the tab unmounts `FileSource` on every visit, the source is fetched again, and the panel jumps back to the spinner.
 
 Props is a table with the columns `Prop`, `Type`, `Default`, and `What it does`. Read the exported props interface and the default parameter values. Use `—` when a prop has no default. Escape `|` inside types. When the component forwards a ref, say which element receives it in the sentence above the table.
+
+When the component has subcomponents, add a `###` section and the same props table for each part that has its own props. Use the public name: `### FluidTabs.List` for a compound part, or `### StepperItem` for a named export. Skip a part that only forwards `children` or `className`. Follow the Fluid Tabs tables in `content/docs/navigation/fluid-tabs.mdx`.

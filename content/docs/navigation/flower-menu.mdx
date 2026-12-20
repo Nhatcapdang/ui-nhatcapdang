@@ -1,0 +1,122 @@
+---
+title: Flower Menu
+description: A round toggle blooms a ring of icon links, then folds them back when the menu closes.
+---
+
+import { FlowerMenuPreview } from "@/components/ui/navigation/flower-menu-preview"
+
+<CustomizeProvider
+  name="Flower Menu"
+  description="A round toggle blooms a ring of icon links, then folds them back when the menu closes."
+  tags={["Navigation", "Keyboard"]}
+  related={[]}
+  source="src/components/ui/navigation/flower-menu.tsx"
+>
+  <CardComponent hiddenLink>
+    <FlowerMenuPreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add https://ui.nhatcapdang.com/r/flower-menu.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add https://ui.nhatcapdang.com/r/flower-menu.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add https://ui.nhatcapdang.com/r/flower-menu.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add https://ui.nhatcapdang.com/r/flower-menu.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI writes `components/ui/flower-menu.tsx` and `components/ui/flower-menu.css`. The component imports that stylesheet, and it reads `cn` from `@/lib/utils`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Click the center button to bloom the links. Each petal is a link that opens in a new tab and closes the menu. Click outside the menu, press Escape, or press Tab to close it. Arrow keys move between the petals. With reduced motion, the petals appear and disappear without the bloom transition.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { Globe, Link, Mail } from "lucide-react"
+import FlowerMenu from "@/components/ui/flower-menu"
+
+const menuItems = [
+  { icon: Link, href: "https://github.com", label: "GitHub" },
+  { icon: Globe, href: "https://example.com", label: "Website" },
+  { icon: Mail, href: "mailto:hello@example.com", label: "Email" },
+]
+
+export function LinkMenu() {
+  return <FlowerMenu menuItems={menuItems} />
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/navigation/flower-menu.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop                | Type                                                                                            | Default                            | What it does                                                                                           |
+| ------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `menuItems`         | `{ icon: ComponentType<SVGProps<SVGSVGElement>>; href: string; label: string; key?: string }[]` | —                                  | Links around the toggle. `label` is the accessible name. `key` is used when two links share an `href`. |
+| `iconColor`         | `string`                                                                                        | `"hsl(var(--primary-foreground))"` | Color of the toggle lines and the petal icons.                                                         |
+| `backgroundColor`   | `string`                                                                                        | `"hsl(var(--foreground))"`         | Fill of the toggle and the petals.                                                                     |
+| `animationDuration` | `number`                                                                                        | `220`                              | Petal bloom duration, in milliseconds. The toggle lines use the same value, capped at 180.             |
+| `togglerSize`       | `number`                                                                                        | `48`                               | Diameter of the center button, in pixels. Values below 44 are raised to 44.                            |
+| `petalGap`          | `number`                                                                                        | `28`                               | Gap between the toggle and the petal orbit, in pixels.                                                 |
+| `triggerLabel`      | `string`                                                                                        | `"Open links menu"`                | Accessible name of the toggle while the menu is closed. When open, the name is `Close menu`.           |
+| `menuLabel`         | `string`                                                                                        | `"Menu"`                           | Accessible name of the `nav` landmark.                                                                 |
+| `className`         | `string`                                                                                        | —                                  | Classes merged onto the `nav`.                                                                         |
+
+## Accessibility
+
+#### Keyboard Interactions
+
+| Key          | Description                                              |
+| ------------ | -------------------------------------------------------- |
+| `Enter`      | Opens or closes the menu when the toggle is focused.     |
+| `Space`      | Opens or closes the menu when the toggle is focused.     |
+| `Escape`     | Closes the menu and returns focus to the toggle.         |
+| `Tab`        | Closes the menu and moves focus onward.                  |
+| `ArrowRight` | Moves focus to the next petal, wrapping to the first.    |
+| `ArrowDown`  | Moves focus to the next petal, wrapping to the first.    |
+| `ArrowLeft`  | Moves focus to the previous petal, wrapping to the last. |
+| `ArrowUp`    | Moves focus to the previous petal, wrapping to the last. |
+| `Home`       | Moves focus to the first petal.                          |
+| `End`        | Moves focus to the last petal.                           |
