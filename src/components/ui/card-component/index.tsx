@@ -15,7 +15,7 @@ const EASE = [0.22, 1, 0.36, 1] as const
 const REVEAL = 52
 
 const smooth =
-  "[--r:32px] rounded-[var(--r)] supports-[corner-shape:squircle]:[corner-shape:squircle] supports-[corner-shape:squircle]:rounded-[calc(var(--r)*2)]"
+  "[--r:16px] rounded-[var(--r)] supports-[corner-shape:squircle]:[corner-shape:squircle] supports-[corner-shape:squircle]:rounded-[calc(var(--r)*2)]"
 
 function subscribeHoverNone(onStoreChange: () => void) {
   const query = window.matchMedia("(hover: none)")

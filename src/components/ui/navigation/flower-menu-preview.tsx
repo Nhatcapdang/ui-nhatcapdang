@@ -11,8 +11,14 @@ import {
   User,
 } from "lucide-react"
 
-import FlowerMenu from "@/components/ui/navigation/flower-menu"
+import dynamic from "next/dynamic"
 import { useControls } from "../card-component/customize-ctx"
+import { Skeleton } from "../skeleton"
+const FlowerMenu = dynamic(() => import("./flower-menu"), {
+  loading: () => (
+    <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
+  ),
+})
 
 const menuItems = [
   {

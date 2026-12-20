@@ -12,8 +12,13 @@ import {
 } from "lucide-react"
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
-import SpeedDial from "@/components/ui/navigation/speed-dial"
-
+import dynamic from "next/dynamic"
+import { Skeleton } from "../skeleton"
+const SpeedDial = dynamic(() => import("./speed-dial"), {
+  loading: () => (
+    <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
+  ),
+})
 const actionButtons = [
   {
     icon: <Pencil />,

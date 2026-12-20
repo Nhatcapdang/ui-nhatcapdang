@@ -1,8 +1,14 @@
 "use client"
 
-import SmoothTab, { SwipeTabItem } from "@/components/ui/navigation/smooth-tab"
+import { SwipeTabItem } from "@/components/ui/navigation/smooth-tab"
 import { cn } from "@/lib/utils"
-
+import dynamic from "next/dynamic"
+import { Skeleton } from "../skeleton"
+const SmoothTab = dynamic(() => import("./smooth-tab"), {
+  loading: () => (
+    <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
+  ),
+})
 /**
  * A Notionists face by Zoish (CC0), drawn by DiceBear from the name. It sits
  * over the initials, so they still show if the image can't load.
