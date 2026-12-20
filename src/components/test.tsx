@@ -9,13 +9,14 @@ import ImageTrail from "./ui/cursors/image-trailing"
 import ImageTrailingPreview from "./ui/cursors/image-trailing-preview"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "./ui/hover-card"
 import LinkPreview from "./ui/link-preview"
+import { SidebarPreview } from "./ui/navigation/sidebar-preview"
 import { SwingGrid } from "./ui/scroll/swing-grid"
-import { SwingGridPreview } from "./ui/scroll/swing-grid-preview"
 import { RotatingText } from "./ui/texts/rotating-text"
 
 export default function Test() {
   return (
     <div>
+      <SidebarPreview />
       <NhatcapdangShader />
       <StepperFormDemo />
       <LinkPreview url="https://motion-brew.com/">Slide commit</LinkPreview>
