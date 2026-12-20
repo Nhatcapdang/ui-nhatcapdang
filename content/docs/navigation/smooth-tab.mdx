@@ -1,0 +1,142 @@
+---
+title: Smooth Tab
+description: A pill tab list whose indicator and panels follow a click, an arrow key, or a horizontal swipe.
+---
+
+import { SmoothTabPreview } from "@/components/ui/navigation/smooth-tab-preview"
+
+<CustomizeProvider
+  name="Smooth Tab"
+  description="A pill tab list whose indicator and panels follow a click, an arrow key, or a horizontal swipe."
+  tags={["Keyboard", "Motion"]}
+  related={[]}
+  source="src/components/ui/navigation/smooth-tab.tsx"
+>
+  <CardComponent hiddenLink>
+    <SmoothTabPreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add https://ui.nhatcapdang.com/r/smooth-tab.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add https://ui.nhatcapdang.com/r/smooth-tab.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add https://ui.nhatcapdang.com/r/smooth-tab.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add https://ui.nhatcapdang.com/r/smooth-tab.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `lucide-react` and `motion`, and writes `components/ui/smooth-tab.tsx`. The component reads `cn` from `@/lib/utils`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Click a tab to select it. Arrow keys, Home, and End move focus and select that tab. Drag the panel sideways to swipe to the next or previous tab. With reduced motion, the indicator and panels ease into place instead of springing.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import SmoothTab from "@/components/ui/smooth-tab"
+
+export function ProjectTabs() {
+  return (
+    <SmoothTab
+      defaultTabId="overview"
+      items={[
+        {
+          id: "overview",
+          title: "Overview",
+          content: <p>Requests, errors, and p95.</p>,
+        },
+        {
+          id: "activity",
+          title: "Activity",
+          content: <p>Recent deploys.</p>,
+        },
+        {
+          id: "members",
+          title: "Members",
+          content: <p>People on this project.</p>,
+        },
+      ]}
+    />
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/smooth-tab.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop              | Type                      | Default                                                | What it does                                              |
+| ----------------- | ------------------------- | ------------------------------------------------------ | --------------------------------------------------------- |
+| `items`           | `SwipeTabItem[]`          | Built-in Overview, Activity, Members, and Billing tabs | Tabs and their panels.                                    |
+| `defaultTabId`    | `string`                  | —                                                      | Tab selected on the first render when `value` is omitted. |
+| `value`           | `string`                  | —                                                      | Selected tab id. Omit it to let the tabs store the id.    |
+| `onChange`        | `(tabId: string) => void` | —                                                      | Called when the selected tab changes.                     |
+| `className`       | `string`                  | —                                                      | Classes merged onto the root.                             |
+| `activeColor`     | `string`                  | `"bg-zinc-900 dark:bg-zinc-100"`                       | Background classes for the indicator.                     |
+| `activeTextColor` | `string`                  | `"text-white dark:text-zinc-900"`                      | Text color classes for the label on the indicator.        |
+| `label`           | `string`                  | `"Sections"`                                           | Accessible name of the tab list.                          |
+
+### SwipeTabItem
+
+| Prop      | Type         | Default | What it does                 |
+| --------- | ------------ | ------- | ---------------------------- |
+| `id`      | `string`     | —       | Id of this tab. Required.    |
+| `title`   | `string`     | —       | Visible tab label. Required. |
+| `icon`    | `LucideIcon` | —       | Icon shown before the title. |
+| `content` | `ReactNode`  | —       | Panel shown for this tab.    |
+
+## Accessibility
+
+#### Keyboard Interactions
+
+Arrow keys select the tab they move to. A held arrow jumps instead of springing.
+
+| Key          | Description                                     |
+| ------------ | ----------------------------------------------- |
+| `ArrowRight` | Selects the next tab, wrapping to the first.    |
+| `ArrowLeft`  | Selects the previous tab, wrapping to the last. |
+| `Home`       | Selects the first tab.                          |
+| `End`        | Selects the last tab.                           |
+| `Enter`      | Selects the focused tab.                        |
+| `Space`      | Selects the focused tab.                        |

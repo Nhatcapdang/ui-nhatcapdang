@@ -264,6 +264,20 @@
           "target": "components/ui/circular-text.tsx"
         }
       ]
+    },
+    {
+      "name": "smooth-tab",
+      "type": "registry:ui",
+      "title": "Smooth Tab",
+      "description": "A pill tab list whose indicator and panels follow a click, an arrow key, or a horizontal swipe.",
+      "dependencies": ["lucide-react", "motion"],
+      "files": [
+        {
+          "path": "src/components/ui/smooth-tab.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/smooth-tab.tsx"
+        }
+      ]
     }
   ]
 }
