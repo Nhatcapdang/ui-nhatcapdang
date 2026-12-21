@@ -251,7 +251,8 @@ export const RotatingText = React.forwardRef<HTMLDivElement, RotatingTextProps>(
     const circumference = 2 * Math.PI * r
 
     return (
-      <div
+      <motion.div
+        layoutId="rotating-text"
         ref={ref}
         role="img"
         aria-label={label ?? text.replace(/[•·]/g, "").trim()}
@@ -290,7 +291,7 @@ export const RotatingText = React.forwardRef<HTMLDivElement, RotatingTextProps>(
         >
           <ArrowUpRightIcon className="size-[45%]" strokeWidth={2.25} />
         </motion.span>
-      </div>
+      </motion.div>
     )
   }
 )

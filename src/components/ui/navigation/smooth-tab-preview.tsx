@@ -2,6 +2,7 @@
 
 import { SwipeTabItem } from "@/components/ui/navigation/smooth-tab"
 import { cn } from "@/lib/utils"
+import { motion } from "motion/react"
 import dynamic from "next/dynamic"
 import { Skeleton } from "../skeleton"
 const SmoothTab = dynamic(() => import("./smooth-tab"), {
@@ -148,5 +149,9 @@ const DEFAULT_TABS: SwipeTabItem[] = [
   },
 ]
 export function SmoothTabPreview() {
-  return <SmoothTab items={DEFAULT_TABS} />
+  return (
+    <motion.div layoutId="smooth-tab">
+      <SmoothTab items={DEFAULT_TABS} />
+    </motion.div>
+  )
 }

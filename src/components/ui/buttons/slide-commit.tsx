@@ -359,6 +359,7 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
 
     return (
       <motion.div
+        layoutId="slide-commit"
         ref={track}
         role="button"
         tabIndex={0}

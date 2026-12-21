@@ -30,9 +30,11 @@ function hoverNone() {
 export default function CardComponent({
   children,
   hiddenLink = false,
+  className,
 }: {
   children: React.ReactNode
   hiddenLink?: boolean
+  className?: string
 }) {
   const { name, store } = useCustomizeContext()
   const pathname = usePathname()
@@ -51,7 +53,7 @@ export default function CardComponent({
     : { duration: 0.3, ease: EASE }
 
   return (
-    <div>
+    <div className={cn(className)}>
       <motion.article
         className="relative grid h-full [grid-template-areas:'tile']"
         onHoverStart={() => setHovered(true)}
@@ -78,6 +80,7 @@ export default function CardComponent({
             <div
               key={replayKey}
               className="not-prose flex h-full w-full max-w-full min-w-0 items-center justify-center overflow-hidden"
+              data-slot="preview"
             >
               {children}
             </div>

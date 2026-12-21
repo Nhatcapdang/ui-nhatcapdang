@@ -10,7 +10,7 @@ import {
   Trash,
   User,
 } from "lucide-react"
-
+import { motion } from "motion/react"
 import dynamic from "next/dynamic"
 import { useControls } from "../card-component/customize-ctx"
 import { Skeleton } from "../skeleton"
@@ -141,15 +141,17 @@ export function FlowerMenuPreview() {
     numberOfItems,
   } = useControls(controls)
   return (
-    <FlowerMenu
-      iconColor={iconColor}
-      menuItems={menuItems.slice(0, numberOfItems)}
-      backgroundColor={backgroundColor}
-      animationDuration={animationDuration}
-      togglerSize={togglerSize}
-      petalGap={petalGap}
-      triggerLabel={triggerLabel}
-      menuLabel={menuLabel}
-    />
+    <motion.div layoutId="flower-menu">
+      <FlowerMenu
+        iconColor={iconColor}
+        menuItems={menuItems.slice(0, numberOfItems)}
+        backgroundColor={backgroundColor}
+        animationDuration={animationDuration}
+        togglerSize={togglerSize}
+        petalGap={petalGap}
+        triggerLabel={triggerLabel}
+        menuLabel={menuLabel}
+      />
+    </motion.div>
   )
 }

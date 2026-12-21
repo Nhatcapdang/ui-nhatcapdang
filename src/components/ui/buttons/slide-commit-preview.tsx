@@ -58,7 +58,7 @@ export function SlideCommitPreview() {
       threshold={threshold}
       resetAfter={resetAfter}
       color={accent}
-      className="w-full max-w-sm"
+      className="w-full max-w-xs"
     />
   )
 }

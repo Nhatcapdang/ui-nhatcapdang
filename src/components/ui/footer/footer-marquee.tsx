@@ -443,7 +443,8 @@ export function FooterMarquee({
   }
 
   return (
-    <footer
+    <motion.footer
+      layoutId="footer-marquee"
       className={cn(
         "@container flex flex-col gap-6 border-t px-4 py-6 text-foreground sm:px-6",
         className
@@ -526,6 +527,6 @@ export function FooterMarquee({
           </Button>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   )
 }

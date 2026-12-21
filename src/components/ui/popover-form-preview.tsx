@@ -1,6 +1,6 @@
 "use client"
 
-import { Mail, Monitor, Moon, Sun } from "lucide-react"
+import { Monitor, Moon, Sun } from "lucide-react"
 import { useEffect, useState } from "react"
 
 import {
@@ -13,96 +13,6 @@ import {
 } from "@/components/ui/popover-form"
 
 type FormState = "idle" | "loading" | "success"
-
-export function NewsletterSignupExample() {
-  const [formState, setFormState] = useState<FormState>("idle")
-  const [open, setOpen] = useState(false)
-  const [email, setEmail] = useState("")
-
-  function submit() {
-    setFormState("loading")
-    setTimeout(() => {
-      setFormState("success")
-    }, 1500)
-
-    setTimeout(() => {
-      setOpen(false)
-      setFormState("idle")
-      setEmail("")
-    }, 3300)
-  }
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false)
-      }
-    }
-
-    window.addEventListener("keydown", handleKeyDown)
-    return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [])
-
-  return (
-    <div className="flex w-full items-center justify-center">
-      <PopoverForm
-        title="Newsletter Signup"
-        open={open}
-        setOpen={setOpen}
-        width="320px"
-        showCloseButton={formState !== "success"}
-        showSuccess={formState === "success"}
-        openChild={
-          <form
-            onSubmit={(e) => {
-              e.preventDefault()
-              if (!email) return
-              submit()
-            }}
-            className="p-4"
-          >
-            <div className="mb-4 space-y-2">
-              <label
-                htmlFor="email"
-                className="mb-1 block text-sm font-medium text-muted-foreground"
-              >
-                Email address
-              </label>
-              <div className="relative">
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-md border px-3 py-2 placeholder-muted-foreground shadow-sm focus:border-primary focus:ring-primary focus:outline-none"
-                  required
-                />
-                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
-                  <Mail className="size-4 text-muted-foreground" />
-                </div>
-              </div>
-              <p className="text-xs tracking-tight text-muted-foreground">
-                Sick content to your mailbox every week!
-              </p>
-            </div>
-            <PopoverFormButton
-              loading={formState === "loading"}
-              text="Subscribe"
-            />
-          </form>
-        }
-        successChild={
-          <PopoverFormSuccess
-            title="Successfully subscribed!"
-            description="Thank you for joining our newsletter."
-          />
-        }
-      />
-    </div>
-  )
-}
 
 type Theme = "light" | "dark" | "system"
 
@@ -144,7 +54,7 @@ export function ColorThemeSwitcherExample() {
         open={open}
         setOpen={setOpen}
         width="200px"
-        height="175px"
+        height="205px"
         showCloseButton={true}
         openChild={
           <div className="p-2">
@@ -185,99 +95,6 @@ export function ColorThemeSwitcherExample() {
   )
 }
 
-export function FeedbackFormExample() {
-  const [formState, setFormState] = useState<FormState>("idle")
-  const [open, setOpen] = useState(false)
-  const [feedback, setFeedback] = useState("")
-
-  function submit() {
-    setFormState("loading")
-    setTimeout(() => {
-      setFormState("success")
-    }, 1500)
-
-    setTimeout(() => {
-      setOpen(false)
-      setFormState("idle")
-      setFeedback("")
-    }, 3300)
-  }
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false)
-      }
-
-      if (
-        (event.ctrlKey || event.metaKey) &&
-        event.key === "Enter" &&
-        open &&
-        formState === "idle"
-      ) {
-        submit()
-      }
-    }
-
-    window.addEventListener("keydown", handleKeyDown)
-    return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [open, formState])
-
-  return (
-    <div className="flex w-full items-center justify-center">
-      <PopoverForm
-        title="Feedback"
-        open={open}
-        setOpen={setOpen}
-        width="364px"
-        height="192px"
-        showCloseButton={formState !== "success"}
-        showSuccess={formState === "success"}
-        openChild={
-          <form
-            onSubmit={(e) => {
-              e.preventDefault()
-              if (!feedback) return
-              submit()
-            }}
-            className=""
-          >
-            <div className="relative">
-              <textarea
-                autoFocus
-                placeholder="Feedback"
-                value={feedback}
-                onChange={(e) => setFeedback(e.target.value)}
-                className="h-32 w-full resize-none rounded-t-lg p-3 text-sm outline-none"
-                required
-              />
-            </div>
-            <div className="relative flex h-12 items-center px-[10px]">
-              <PopoverFormSeparator />
-              <div className="absolute top-0 left-0 -translate-x-[1.5px] -translate-y-1/2">
-                <PopoverFormCutOutLeftIcon />
-              </div>
-              <div className="absolute top-0 right-0 translate-x-[1.5px] -translate-y-1/2 rotate-180">
-                <PopoverFormCutOutRightIcon />
-              </div>
-              <PopoverFormButton
-                loading={formState === "loading"}
-                text="Submit"
-              />
-            </div>
-          </form>
-        }
-        successChild={
-          <PopoverFormSuccess
-            title="Feedback Received"
-            description="Thank you for supporting our project!"
-          />
-        }
-      />
-    </div>
-  )
-}
-
 export function ContactFormExample() {
   const [formState, setFormState] = useState<FormState>("idle")
   const [open, setOpen] = useState(false)
@@ -307,7 +124,7 @@ export function ContactFormExample() {
         open={open}
         setOpen={setOpen}
         width="364px"
-        height="372px"
+        height="390px"
         showCloseButton={formState !== "success"}
         showSuccess={formState === "success"}
         openChild={
@@ -395,7 +212,7 @@ export function ContactFormExample() {
 
 export default function PopoverFormPreview() {
   return (
-    <div className="grid grid-cols-1 space-y-8">
+    <div className="grid grid-cols-1 grid-rows-2 gap-4">
       <ContactFormExample />
       <ColorThemeSwitcherExample />
     </div>

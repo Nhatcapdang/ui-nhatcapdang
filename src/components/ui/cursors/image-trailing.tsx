@@ -349,7 +349,8 @@ export default function ImageTrail({
   }, [])
 
   return (
-    <div
+    <motion.div
+      layoutId="image-trailing"
       ref={setNode}
       onPointerEnter={releasePointer}
       onPointerLeave={releasePointer}
@@ -375,6 +376,6 @@ export default function ImageTrail({
           {children}
         </div>
       ) : null}
-    </div>
+    </motion.div>
   )
 }

@@ -31,10 +31,7 @@ export function PopoverForm({
   useClickOutside(ref, () => setOpen(false))
 
   return (
-    <div
-      key={title}
-      className="flex min-h-[300px] w-full items-center justify-center"
-    >
+    <div key={title} className="flex w-full items-center justify-center">
       <motion.button
         layoutId={`${title}-wrapper`}
         onClick={() => setOpen(true)}

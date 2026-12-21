@@ -17,33 +17,35 @@ export default function CircularText({
 }) {
   const characters = useMemo(() => [...text], [text])
   return (
-    <motion.div
-      key={spinDuration}
-      className={cn(
-        "relative mx-auto flex aspect-square h-48 origin-center cursor-pointer items-center justify-center rounded-full text-center font-bold text-foreground",
-        className
-      )}
-      initial={{ rotate: 0 }}
-      animate={{ rotate: 360 }}
-      transition={{
-        ease: "linear",
-        duration: spinDuration,
-        repeat: Infinity,
-      }}
-    >
-      {characters.map((char, index) => {
-        const angle = (360 / characters.length) * index
-        const transform = `rotate(${angle}deg) translateY(-${radius}px)`
-        return (
-          <span
-            key={`${char}-${index}`}
-            style={{ transform, WebkitTransform: transform }}
-            className="absolute inset-0 inline-block font-medium"
-          >
-            {char}
-          </span>
-        )
-      })}
+    <motion.div layoutId="circular-text">
+      <motion.div
+        key={spinDuration}
+        className={cn(
+          "relative mx-auto flex aspect-square h-48 origin-center cursor-pointer items-center justify-center rounded-full text-center font-bold text-foreground",
+          className
+        )}
+        initial={{ rotate: 0 }}
+        animate={{ rotate: 360 }}
+        transition={{
+          ease: "linear",
+          duration: spinDuration,
+          repeat: Infinity,
+        }}
+      >
+        {characters.map((char, index) => {
+          const angle = (360 / characters.length) * index
+          const transform = `rotate(${angle}deg) translateY(-${radius}px)`
+          return (
+            <span
+              key={`${char}-${index}`}
+              style={{ transform, WebkitTransform: transform }}
+              className="absolute inset-0 inline-block font-medium"
+            >
+              {char}
+            </span>
+          )
+        })}
+      </motion.div>
     </motion.div>
   )
 }
