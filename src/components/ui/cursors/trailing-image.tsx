@@ -1,7 +1,3 @@
-// Run: npm install motion
-// Uses cn() from @/lib/utils: https://animata.design/docs/setup#create-utilsts-file
-
-// components/animata/cursor/trailing-image.tsx
 "use client"
 
 import { useMousePosition } from "@/hooks/use-mouse-position"
@@ -133,8 +129,8 @@ const AnimatedImage = forwardRef<AnimatedImageRef, AnimatedImageProps>(
 )
 
 const DEFAULT_IMAGES = [
-  "https://assets.lummi.ai/assets/Qma1aBRXFsApFohRJrpJczE5QXGY6HhHKz24ybuw1khbou?auto=format&w=500",
-  "https://assets.lummi.ai/assets/QmZBpAeh18DHxVNEEcJErt1UXGjZYCedSidJ6cybrDZdeS?auto=format&w=500",
+  "https://kenh14cdn.com/203336854389633024/2026/12/2/photo2026-12-0210-14-52-17961813745132017917973-1796201129949-17962011306132085855616.jpg",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5JeUC1PT9IZrLNDM5HfaCK7jqRNtwoHMwh2oeGs9M_eSCpfgXu0OmyGEM&s=10",
   "https://assets.lummi.ai/assets/QmbMZFEfk2qwQkkmXYncpvHapkNQF5HuTrcascJC7edpfW?auto=format&w=500",
   "https://assets.lummi.ai/assets/QmXm6HVi3wwGy3jaCmECfoL8AULPerjQQh6abKTVhFMewK?auto=format&w=500",
   "https://assets.lummi.ai/assets/QmRy3tpFDCbgA3CQgRpySTGN6tNdomQE96rMpV31HeBUUd?auto=format&w=500",

@@ -1,0 +1,168 @@
+---
+title: Popover Form
+description: A trigger button expands into a form popover, then shows a success state after submit.
+---
+
+import PopoverFormPreview from "@/components/ui/popover-form-preview"
+
+<CustomizeProvider
+  name="Popover Form"
+  description="A trigger button expands into a form popover, then shows a success state after submit."
+  tags={["Motion"]}
+  related={[]}
+  source="src/components/ui/popover-form.tsx"
+>
+  <CardComponent hiddenLink>
+    <PopoverFormPreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add https://ui.nhatcapdang.com/r/popover-form.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add https://ui.nhatcapdang.com/r/popover-form.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add https://ui.nhatcapdang.com/r/popover-form.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add https://ui.nhatcapdang.com/r/popover-form.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `lucide-react` and `motion`, and writes `components/ui/popover-form.tsx`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Click the trigger to open the popover. Submit the form, then set `showSuccess` to swap the form for the success state. Click outside the popover, or the close button when `showCloseButton` is on, to close it.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+"use client"
+
+import { useState } from "react"
+import PopoverForm, {
+  PopoverFormButton,
+} from "@/components/ui/popover-form"
+
+export function FeedbackForm() {
+  const [open, setOpen] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [showSuccess, setShowSuccess] = useState(false)
+
+  return (
+    <PopoverForm
+      title="Feedback"
+      open={open}
+      setOpen={setOpen}
+      showSuccess={showSuccess}
+      showCloseButton
+      openChild={
+        <form
+          className="flex h-full flex-col"
+          onSubmit={(event) => {
+            event.preventDefault()
+            setLoading(true)
+            window.setTimeout(() => {
+              setLoading(false)
+              setShowSuccess(true)
+            }, 800)
+          }}
+        >
+          <textarea
+            aria-label="Feedback"
+            className="h-full w-full resize-none bg-transparent p-4 pt-10 text-sm outline-none"
+            placeholder="What should we improve?"
+            required
+          />
+          <div className="flex justify-end px-3 pb-3">
+            <PopoverFormButton loading={loading} text="Send" />
+          </div>
+        </form>
+      }
+    />
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/popover-form.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop              | Type                      | Default      | What it does                                                    |
+| ----------------- | ------------------------- | ------------ | --------------------------------------------------------------- |
+| `open`            | `boolean`                 | —            | Whether the popover is open. Required.                          |
+| `setOpen`         | `(open: boolean) => void` | —            | Called to open or close the popover. Required.                  |
+| `title`           | `string`                  | `"Feedback"` | Label on the trigger and the popover. Required in the type.     |
+| `showSuccess`     | `boolean`                 | —            | When true, the form is replaced by the success state. Required. |
+| `openChild`       | `ReactNode`               | —            | Form content shown while the popover is open.                   |
+| `successChild`    | `ReactNode`               | —            | Replaces the default success state.                             |
+| `width`           | `string`                  | `"364px"`    | Popover width.                                                  |
+| `height`          | `string`                  | `"192px"`    | Popover height.                                                 |
+| `showCloseButton` | `boolean`                 | `false`      | Shows a close control on the top edge of the popover.           |
+
+### PopoverFormButton
+
+| Prop      | Type      | Default    | What it does                                     |
+| --------- | --------- | ---------- | ------------------------------------------------ |
+| `loading` | `boolean` | —          | Shows a spinner in place of the label. Required. |
+| `text`    | `string`  | `"submit"` | Submit label. Required in the type.              |
+
+### PopoverFormSuccess
+
+| Prop          | Type     | Default                           | What it does                  |
+| ------------- | -------- | --------------------------------- | ----------------------------- |
+| `title`       | `string` | `"Success"`                       | Heading of the success state. |
+| `description` | `string` | `"Thank you for your submission"` | Line under the heading.       |
+
+### PopoverFormSeparator
+
+| Prop     | Type               | Default | What it does               |
+| -------- | ------------------ | ------- | -------------------------- |
+| `width`  | `number \| string` | `352`   | Width of the dashed rule.  |
+| `height` | `number`           | `2`     | Height of the dashed rule. |
+
+## Accessibility
+
+#### Keyboard Interactions
+
+| Key     | Description                                                                             |
+| ------- | --------------------------------------------------------------------------------------- |
+| `Enter` | Opens the popover when the trigger is focused. Submits the form from the submit button. |
+| `Space` | Opens the popover when the trigger is focused. Activates the close button.              |

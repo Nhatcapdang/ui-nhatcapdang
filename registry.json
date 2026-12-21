@@ -278,6 +278,20 @@
           "target": "components/ui/smooth-tab.tsx"
         }
       ]
+    },
+    {
+      "name": "popover-form",
+      "type": "registry:ui",
+      "title": "Popover Form",
+      "description": "A trigger button expands into a form popover, then shows a success state after submit.",
+      "dependencies": ["lucide-react", "motion"],
+      "files": [
+        {
+          "path": "src/components/ui/popover-form.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/popover-form.tsx"
+        }
+      ]
     }
   ]
 }

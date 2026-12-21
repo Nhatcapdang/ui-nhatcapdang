@@ -76,11 +76,11 @@ const opacityTransition = {
 }
 
 const DEFAULT_IMAGES = [
-  "https://assets.lummi.ai/assets/Qma1aBRXFsApFohRJrpJczE5QXGY6HhHKz24ybuw1khbou?auto=format&w=500",
-  "https://assets.lummi.ai/assets/QmZBpAeh18DHxVNEEcJErt1UXGjZYCedSidJ6cybrDZdeS?auto=format&w=500",
-  "https://assets.lummi.ai/assets/QmbMZFEfk2qwQkkmXYncpvHapkNQF5HuTrcascJC7edpfW?auto=format&w=500",
-  "https://assets.lummi.ai/assets/QmXm6HVi3wwGy3jaCmECfoL8AULPerjQQh6abKTVhFMewK?auto=format&w=500",
-  "https://assets.lummi.ai/assets/QmRy3tpFDCbgA3CQgRpySTGN6tNdomQE96rMpV31HeBUUd?auto=format&w=500",
+  "https://kenh14cdn.com/203336854389633024/2026/12/2/photo2026-12-0210-14-52-17961813745132017917973-1796201129949-17962011306132085855616.jpg",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5JeUC1PT9IZrLNDM5HfaCK7jqRNtwoHMwh2oeGs9M_eSCpfgXu0OmyGEM&s=10",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9NXc331N1CpFWvTFAyI_G8NrLKmYgOFrMKM8gH8379VbMcpS7nBOS2CU&s=10",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0228owSqDK-qlQm0ibjsIcnYqwi_rp5ByiCcYSjzcvjRJWooK5vvTluk&s=10",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiHhQLj1ZV991B_o7j9GynCt2dfTvLQF5_ODIwyp6jxaSfFg5PEca0wHZ4&s=10",
 ]
 
 interface TrailImageHandle {
