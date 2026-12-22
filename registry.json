@@ -273,7 +273,7 @@
       "dependencies": ["lucide-react", "motion"],
       "files": [
         {
-          "path": "src/components/ui/smooth-tab.tsx",
+          "path": "src/components/ui/navigation/smooth-tab.tsx",
           "type": "registry:ui",
           "target": "components/ui/smooth-tab.tsx"
         }
@@ -290,6 +290,34 @@
           "path": "src/components/ui/popover-form.tsx",
           "type": "registry:ui",
           "target": "components/ui/popover-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "highlighter",
+      "type": "registry:ui",
+      "title": "Highlighter",
+      "description": "Draws a rough-notation mark around its children, such as a highlight, underline, or circle.",
+      "dependencies": ["motion", "rough-notation"],
+      "files": [
+        {
+          "path": "src/components/ui/texts/highlighter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/highlighter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-based-velocity",
+      "type": "registry:ui",
+      "title": "Scroll Based Velocity",
+      "description": "Rows of repeated text scroll sideways, then speed up and can reverse with the page scroll velocity.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/scroll/scroll-based-velocity.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-based-velocity.tsx"
         }
       ]
     }

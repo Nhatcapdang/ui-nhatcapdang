@@ -31,7 +31,7 @@ export default async function Page(
           })}
         />
         <span className="text-sm text-foreground/40">
-          <b>💡 Keep in mind:</b>
+          <b>💡Keep in mind: </b>
           Some components on this site are inspired by or recreated from
           existing work across the web. I&apos;m not here to take credit; just
           to learn, experiment, and sometimes push things a bit further. If

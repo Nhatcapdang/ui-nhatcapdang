@@ -1,6 +1,7 @@
 import CardComponent from "../card-component"
 import { CustomizeProvider } from "../card-component/customize-ctx"
 import { CircularTextPreview } from "./circular-text-preview"
+import { HighlighterPreview } from "./highlighter-preview"
 import { RotatingTextPreview } from "./rotating-text-preview"
 
 export default function Texts() {
@@ -15,6 +16,17 @@ export default function Texts() {
       >
         <CardComponent>
           <CircularTextPreview />
+        </CardComponent>
+      </CustomizeProvider>
+      <CustomizeProvider
+        name="Hight Text"
+        description="Draws a rough-notation mark around its children, such as a highlight, underline, or circle."
+        tags={["Texts", "Motion"]}
+        related={["Circular Text"]}
+        source="src/components/ui/texts/highlighter-preview.tsx"
+      >
+        <CardComponent>
+          <HighlighterPreview />
         </CardComponent>
       </CustomizeProvider>
       <CustomizeProvider

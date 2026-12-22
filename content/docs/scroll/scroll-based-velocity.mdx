@@ -1,0 +1,110 @@
+---
+title: Scroll Based Velocity
+description: Rows of repeated text scroll sideways, then speed up and can reverse with the page scroll velocity.
+---
+
+import { ScrollBasedVelocityPreview } from "@/components/ui/scroll/scroll-based-velocity-preview"
+
+<CustomizeProvider
+  name="Scroll Based Velocity"
+  description="Rows of repeated text scroll sideways, then speed up and can reverse with the page scroll velocity."
+  tags={["Scroll", "Motion"]}
+  related={["Name Reel", "Scroll Reel", "Swing Grid"]}
+  source="src/components/ui/scroll/scroll-based-velocity.tsx"
+>
+  <CardComponent hiddenLink>
+    <ScrollBasedVelocityPreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add https://ui.nhatcapdang.com/r/scroll-based-velocity.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add https://ui.nhatcapdang.com/r/scroll-based-velocity.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add https://ui.nhatcapdang.com/r/scroll-based-velocity.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add https://ui.nhatcapdang.com/r/scroll-based-velocity.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion` and writes `components/ui/scroll-based-velocity.tsx`. The component reads `cn` from `@/lib/utils`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+The row scrolls on its own. Scrolling the page speeds the row up, and a fast scroll can reverse its direction. Wrap rows in `ScrollVelocityContainer` so they share one scroll velocity. With reduced motion, the row keeps its base speed and ignores the scroll boost. The row pauses while it is off screen or the tab is hidden.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import {
+  ScrollVelocityContainer,
+  ScrollVelocityRow,
+} from "@/components/ui/scroll-based-velocity"
+
+export function VelocityMarquee() {
+  return (
+    <ScrollVelocityContainer>
+      <ScrollVelocityRow baseVelocity={5} direction={1}>
+        Scroll velocity
+      </ScrollVelocityRow>
+      <ScrollVelocityRow baseVelocity={5} direction={-1}>
+        Scroll velocity
+      </ScrollVelocityRow>
+    </ScrollVelocityContainer>
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/scroll/scroll-based-velocity.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+`ScrollVelocityContainer` shares one scroll velocity with the rows inside it. It accepts `children`, `className`, and the usual `div` attributes.
+
+### ScrollVelocityRow
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | — | Content duplicated across the row. Required. |
+| `baseVelocity` | `number` | `5` | Base speed, as a percentage of the content width per second. |
+| `direction` | `1 \| -1` | `1` | `1` scrolls left to right. `-1` reverses the row. |
+| `scrollReactivity` | `boolean` | `true` | Speeds the row up and can reverse it from page scroll velocity. |
+| `className` | `string` | — | Classes merged onto the row. |

@@ -1,0 +1,106 @@
+---
+title: Highlighter
+description: Draws a rough-notation mark around its children, such as a highlight, underline, or circle.
+---
+
+import { HighlighterPreview } from "@/components/ui/texts/highlighter-preview"
+
+<CustomizeProvider
+  name="Highlighter"
+  description="Draws a rough-notation mark around its children, such as a highlight, underline, or circle."
+  tags={["Motion"]}
+  related={[]}
+  source="src/components/ui/texts/highlighter.tsx"
+>
+  <CardComponent hiddenLink>
+    <HighlighterPreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add https://ui.nhatcapdang.com/r/highlighter.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add https://ui.nhatcapdang.com/r/highlighter.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add https://ui.nhatcapdang.com/r/highlighter.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add https://ui.nhatcapdang.com/r/highlighter.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion` and `rough-notation`, and writes `components/ui/highlighter.tsx`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Wrap the text to mark. The annotation draws on mount. Set `isView` to wait until the element enters the viewport. Resize redraws the mark.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { Highlighter } from "@/components/ui/highlighter"
+
+export function MarkedPhrase() {
+  return (
+    <p>
+      Mark the{" "}
+      <Highlighter action="highlight" color="#ffd1dc">
+        important phrase
+      </Highlighter>{" "}
+      in a sentence.
+    </p>
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/texts/highlighter.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop                | Type                                                                                                | Default       | What it does                                                                    |
+| ------------------- | --------------------------------------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------- |
+| `children`          | `ReactNode`                                                                                         | —             | Content the annotation wraps. Required.                                         |
+| `action`            | `"highlight" \| "underline" \| "box" \| "circle" \| "strike-through" \| "crossed-off" \| "bracket"` | `"highlight"` | Kind of mark to draw.                                                           |
+| `color`             | `string`                                                                                            | `"#ffd1dc"`   | Color of the mark.                                                              |
+| `strokeWidth`       | `number`                                                                                            | `1.5`         | Width of the annotation stroke.                                                 |
+| `animationDuration` | `number`                                                                                            | `600`         | Draw duration, in milliseconds.                                                 |
+| `iterations`        | `number`                                                                                            | `2`           | How many times the mark is drawn. Values above 1 add a sketchy stroke.          |
+| `padding`           | `number`                                                                                            | `2`           | Space between the content and the mark.                                         |
+| `multiline`         | `boolean`                                                                                           | `true`        | Annotates across wrapped lines. When false, the content is treated as one line. |
+| `isView`            | `boolean`                                                                                           | `false`       | When true, the mark waits until the element enters the viewport.                |

@@ -19,9 +19,11 @@ const face = (name: string) =>
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg bg-zinc-100 px-3 py-2.5 dark:bg-zinc-900">
-      <p className="text-[11px] text-zinc-500 dark:text-zinc-400">{label}</p>
-      <p className="mt-0.5 text-sm font-medium text-zinc-900 tabular-nums dark:text-zinc-100">
+    <div className="min-w-0 rounded-lg bg-zinc-100 px-1.5 py-2 @min-[22rem]:px-3 @min-[22rem]:py-2.5 dark:bg-zinc-900">
+      <p className="truncate text-[10px] text-zinc-500 @min-[22rem]:text-[11px] dark:text-zinc-400">
+        {label}
+      </p>
+      <p className="mt-0.5 truncate text-xs font-medium text-zinc-900 tabular-nums @min-[22rem]:text-sm dark:text-zinc-100">
         {value}
       </p>
     </div>
@@ -49,8 +51,8 @@ const DEFAULT_TABS: SwipeTabItem[] = [
     id: "overview",
     title: "Overview",
     content: (
-      <div className="flex h-full flex-col gap-4">
-        <div className="grid grid-cols-3 gap-2">
+      <div className="@container flex h-full min-w-0 flex-col gap-3 @min-[22rem]:gap-4">
+        <div className="grid min-w-0 grid-cols-3 gap-1 @min-[22rem]:gap-2">
           <Stat label="Requests" value="24.1k" />
           <Stat label="Errors" value="0.12%" />
           <Stat label="p95" value="182 ms" />
@@ -150,7 +152,10 @@ const DEFAULT_TABS: SwipeTabItem[] = [
 ]
 export function SmoothTabPreview() {
   return (
-    <motion.div layoutId="smooth-tab">
+    <motion.div
+      className="@container w-full min-w-0 max-w-md"
+      layoutId="smooth-tab"
+    >
       <SmoothTab items={DEFAULT_TABS} />
     </motion.div>
   )

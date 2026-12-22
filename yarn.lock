@@ -6301,6 +6301,7 @@ __metadata:
     remark-parse: "npm:^11.0.0"
     remark-rehype: "npm:^11.1.2"
     remend: "npm:^1.5.1"
+    rough-notation: "npm:^0.5.1"
     shadcn: "npm:^4.24.1"
     sonner: "npm:^2.0.8"
     tailwind-merge: "npm:^3.7.3"
@@ -7257,6 +7258,13 @@ __metadata:
   version: 1.1.0
   resolution: "reusify@npm:1.1.0"
   checksum: 10c0/4eff0d4a5f9383566c7d7ec437b671cc51b25963bd61bf127c3f3d3f68e44a026d99b8d2f1ad344afff8d278a8fe70a8ea092650a716d22287e8bef7126bb2fa
+  languageName: node
+  linkType: hard
+
+"rough-notation@npm:^0.5.1":
+  version: 0.5.1
+  resolution: "rough-notation@npm:0.5.1"
+  checksum: 10c0/ca1de80e62c330a76618e8ede384ed0683643f87741c7c5a38b9e8ffc2f196efb80abf845a660c81d56a7d4dc8d789e6a12c35be6422efef3683d6b710df73b8
   languageName: node
   linkType: hard
 

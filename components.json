@@ -28,6 +28,7 @@
     "@beui": "https://beui.dev/r/{name}.json",
     "@diceui": "https://diceui.com/r/{style}/{name}.json",
     "@uiarc": "https://uiarc.dev/r/{name}.json",
-    "@kokonutui": "https://kokonutui.com/r/{name}.json"
+    "@kokonutui": "https://kokonutui.com/r/{name}.json",
+    "@magicui": "https://magicui.design/r/{name}"
   }
 }

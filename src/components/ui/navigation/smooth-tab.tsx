@@ -394,11 +394,16 @@ export default function SmoothTab({
   const panelId = (i: number) => `${baseId}-panel-${i}`
 
   return (
-    <div className={cn("flex w-full max-w-md flex-col gap-3", className)}>
-      <div className="flex justify-center">
+    <div
+      className={cn(
+        "@container flex w-full min-w-0 max-w-md flex-col gap-3",
+        className
+      )}
+    >
+      <div className="flex min-w-0 justify-center">
         <div
           aria-label={label}
-          className="relative inline-flex max-w-full rounded-full bg-zinc-100 p-1 dark:bg-zinc-900"
+          className="relative inline-flex max-w-full overflow-x-auto rounded-full bg-zinc-100 p-1 [scrollbar-width:none] @max-[22rem]:flex @max-[22rem]:w-full dark:bg-zinc-900 [&::-webkit-scrollbar]:hidden"
           ref={tablistRef}
           role="tablist"
         >
@@ -410,7 +415,7 @@ export default function SmoothTab({
                 aria-controls={panelId(i)}
                 aria-selected={isSelected}
                 className={cn(
-                  "relative flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium",
+                  "relative flex shrink-0 items-center gap-1 rounded-full px-2 py-1.5 text-xs font-medium @max-[22rem]:min-w-0 @max-[22rem]:flex-1 @max-[22rem]:justify-center @max-[22rem]:px-1 @min-[22rem]:gap-1.5 @min-[22rem]:px-3.5 @min-[22rem]:text-sm",
                   "text-zinc-500 transition-colors duration-150 ease-out hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100",
                   "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400"
                 )}
@@ -426,7 +431,7 @@ export default function SmoothTab({
                 type="button"
               >
                 {Icon && <Icon aria-hidden="true" className="size-4" />}
-                <span className="whitespace-nowrap">{item.title}</span>
+                <span className="truncate whitespace-nowrap">{item.title}</span>
               </button>
             )
           })}
@@ -447,13 +452,13 @@ export default function SmoothTab({
               return (
                 <span
                   className={cn(
-                    "flex shrink-0 items-center gap-1.5 px-3.5 py-1.5 text-sm font-medium",
+                    "flex shrink-0 items-center gap-1 px-2 py-1.5 text-xs font-medium @max-[22rem]:min-w-0 @max-[22rem]:flex-1 @max-[22rem]:justify-center @max-[22rem]:px-1 @min-[22rem]:gap-1.5 @min-[22rem]:px-3.5 @min-[22rem]:text-sm",
                     activeTextColor
                   )}
                   key={item.id}
                 >
                   {Icon && <Icon className="size-4" />}
-                  <span className="whitespace-nowrap">{item.title}</span>
+                  <span className="truncate whitespace-nowrap">{item.title}</span>
                 </span>
               )
             })}
@@ -462,7 +467,7 @@ export default function SmoothTab({
       </div>
 
       <div
-        className="relative touch-pan-y overflow-hidden rounded-2xl border border-zinc-200 bg-white select-none data-dragging:cursor-grabbing dark:border-zinc-800 dark:bg-zinc-950"
+        className="relative min-w-0 w-full touch-pan-y overflow-hidden rounded-2xl border border-zinc-200 bg-white select-none data-dragging:cursor-grabbing dark:border-zinc-800 dark:bg-zinc-950"
         onClickCapture={(e) => {
           if (suppressClick.current) {
             suppressClick.current = false
@@ -487,7 +492,7 @@ export default function SmoothTab({
           {items.map((item, i) => (
             <div
               aria-labelledby={tabId(i)}
-              className="min-h-55 p-5 outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-inset"
+              className="min-h-55 min-w-0 shrink-0 p-3 outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-inset @min-[22rem]:p-5"
               id={panelId(i)}
               inert={i !== selected}
               key={item.id}
