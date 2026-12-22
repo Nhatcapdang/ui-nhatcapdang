@@ -1,8 +1,9 @@
-import { ArrowRightIcon, BlocksIcon, CoffeeIcon, PlusIcon } from "lucide-react"
+import { ArrowRightIcon, BlocksIcon, CoffeeIcon } from "lucide-react"
 import type { Metadata } from "next"
 import Link from "next/link"
 
 import { FAQ } from "@/components/ui/faq"
+import Image from "next/image"
 import { buttonVariants } from "../components/ui/button"
 import { cn } from "../lib/utils"
 
@@ -107,9 +108,12 @@ const presets = [
 ]
 
 export const metadata: Metadata = {
-  title: "Building blocks for the web",
+  title: "Nhat Cap Dang",
   description:
-    "Copy-paste React components built with shadcn/ui and Tailwind CSS. Open source, accessible, production-ready.",
+    "Nhat Cap Dang is a web developer and designer. He is the founder of Nhat Cap Dang.",
+  icons: {
+    icon: "/svgs/nhat-cap-dang.ico",
+  },
 }
 
 export default function Page() {
@@ -132,8 +136,12 @@ export default function Page() {
                 href="/"
                 className="inline-flex items-center gap-2 text-sm font-medium whitespace-nowrap"
               >
-                <BlocksIcon aria-hidden="true" className="size-4" />
-                Building blocks
+                <Image
+                  src="/svgs/nhat-cap-dang-text.svg"
+                  alt="Logo Nhat Cap Dang"
+                  width={200}
+                  height={50}
+                />
               </Link>
               <nav aria-label="Primary" className="flex items-center gap-4">
                 <Link
@@ -456,12 +464,18 @@ export function Example() {
           <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
             <div>
               <p className="inline-flex items-center gap-2 text-sm font-medium">
-                <BlocksIcon aria-hidden="true" className="size-4" />
-                Building blocks
+                <Image
+                  src="/svgs/nhat-cap-dang-text.svg"
+                  alt="Logo Nhat Cap Dang"
+                  width={200}
+                  height={50}
+                />
               </p>
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
                 Copy-paste React components built with shadcn/ui and Tailwind
-                CSS. Open source, accessible, production-ready.
+                CSS. Open source, accessible, production-ready. Nhat Cap Dang is
+                a web developer and designer. He is the founder of Nhat Cap
+                Dang.
               </p>
             </div>
             <nav aria-label="Product" className="grid content-start gap-2">

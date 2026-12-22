@@ -29,28 +29,28 @@ import { FluidTabsPreview } from "@/components/ui/navigation/fluid-tabs-preview"
   <CodeBlockTab value="npm">
 
 ```bash
-npx shadcn@latest add https://ui.nhatcapdang.com/r/fluid-tabs.json
+npx shadcn@latest add @nhatcapdang/fluid-tabs.json
 ```
 
   </CodeBlockTab>
   <CodeBlockTab value="pnpm">
 
 ```bash
-pnpm dlx shadcn@latest add https://ui.nhatcapdang.com/r/fluid-tabs.json
+pnpm dlx shadcn@latest add @nhatcapdang/fluid-tabs.json
 ```
 
   </CodeBlockTab>
   <CodeBlockTab value="yarn">
 
 ```bash
-yarn dlx shadcn@latest add https://ui.nhatcapdang.com/r/fluid-tabs.json
+yarn dlx shadcn@latest add @nhatcapdang/fluid-tabs.json
 ```
 
   </CodeBlockTab>
   <CodeBlockTab value="bun">
 
 ```bash
-bunx --bun shadcn@latest add https://ui.nhatcapdang.com/r/fluid-tabs.json
+bunx --bun shadcn@latest add @nhatcapdang/fluid-tabs.json
 ```
 
   </CodeBlockTab>
@@ -99,25 +99,25 @@ export function SectionTabs() {
 
 ## Props
 
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `defaultActiveIndex` | `number` | `0` | Tab selected on the first render when `activeIndex` is omitted. |
-| `activeIndex` | `number` | — | Selected tab. Omit it to let the tabs store the index. |
-| `onActiveIndexChange` | `(index: number) => void` | — | Called when a tab is selected. |
-| `className` | `string` | — | Classes merged onto the root. |
-| `children` | `ReactNode` | — | The tab list. |
+| Prop                  | Type                      | Default | What it does                                                    |
+| --------------------- | ------------------------- | ------- | --------------------------------------------------------------- |
+| `defaultActiveIndex`  | `number`                  | `0`     | Tab selected on the first render when `activeIndex` is omitted. |
+| `activeIndex`         | `number`                  | —       | Selected tab. Omit it to let the tabs store the index.          |
+| `onActiveIndexChange` | `(index: number) => void` | —       | Called when a tab is selected.                                  |
+| `className`           | `string`                  | —       | Classes merged onto the root.                                   |
+| `children`            | `ReactNode`               | —       | The tab list.                                                   |
 
 ### FluidTabs.List
 
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
+| Prop         | Type     | Default  | What it does                     |
+| ------------ | -------- | -------- | -------------------------------- |
 | `aria-label` | `string` | `"Tabs"` | Accessible name of the tab list. |
 
 ### FluidTabs.Tab
 
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `label` | `string` | — | Accessible name when the tab has no visible text, such as an icon-only tab. |
+| Prop    | Type     | Default | What it does                                                                |
+| ------- | -------- | ------- | --------------------------------------------------------------------------- |
+| `label` | `string` | —       | Accessible name when the tab has no visible text, such as an icon-only tab. |
 
 ## Accessibility
 
@@ -125,13 +125,13 @@ export function SectionTabs() {
 
 Arrows move focus. The selection changes when the focused tab is activated.
 
-| Key | Description |
-| --- | --- |
-| `ArrowRight` | Moves focus to the next tab, wrapping to the first. |
-| `ArrowDown` | Moves focus to the next tab, wrapping to the first. |
-| `ArrowLeft` | Moves focus to the previous tab, wrapping to the last. |
-| `ArrowUp` | Moves focus to the previous tab, wrapping to the last. |
-| `Home` | Moves focus to the first tab. |
-| `End` | Moves focus to the last tab. |
-| `Enter` | Selects the focused tab. |
-| `Space` | Selects the focused tab. |
+| Key          | Description                                            |
+| ------------ | ------------------------------------------------------ |
+| `ArrowRight` | Moves focus to the next tab, wrapping to the first.    |
+| `ArrowDown`  | Moves focus to the next tab, wrapping to the first.    |
+| `ArrowLeft`  | Moves focus to the previous tab, wrapping to the last. |
+| `ArrowUp`    | Moves focus to the previous tab, wrapping to the last. |
+| `Home`       | Moves focus to the first tab.                          |
+| `End`        | Moves focus to the last tab.                           |
+| `Enter`      | Selects the focused tab.                               |
+| `Space`      | Selects the focused tab.                               |

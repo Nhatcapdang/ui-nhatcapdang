@@ -3,17 +3,17 @@ title: Trailing Image
 description: Moving the pointer drops a trail of images that glide toward the cursor and fade out.
 ---
 
-import ImageTrailingPreview from "@/components/ui/cursors/image-trailing-preview.tsx"
+import TrailingImagePreview from "@/components/ui/cursors/trailing-image-preview.tsx"
 
 <CustomizeProvider
   name="Trailing Image"
   description="Moving the pointer drops a trail of images that glide toward the cursor and fade out."
   tags={["Cursors", "Images", "Motion"]}
   related={[]}
-  source="src/components/ui/cursors/image-trailing.tsx"
+  source="src/components/ui/cursors/trailing-image.tsx"
 >
   <CardComponent hiddenLink>
-    <ImageTrailingPreview/>
+    <TrailingImagePreview />
   </CardComponent>
 </CustomizeProvider>
 
@@ -95,15 +95,15 @@ export function GalleryTrail() {
 
 ## Props
 
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `images` | `string[]` | sample photos | Image URLs cycled along the trail. An empty array falls back to the samples. |
-| `className` | `string` | — | Classes on the trail container. |
-| `children` | `ReactNode` | — | Content rendered above the trail. |
-| `threshold` | `number` | `50` | Distance in px between trail spawns. |
-| `edgeToEdge` | `boolean` | `false` | Full-viewport trail layer. Tracks the pointer on `window` so the UI stays clickable. |
-| `layerOnly` | `boolean` | `false` | Render only the trail layer, with no children wrapper. |
-| `contained` | `boolean` | `false` | Pin the layer to `absolute inset-0` inside a positioned parent instead of `fixed`. |
-| `contentClassName` | `string` | — | Wrapper classes for interactive content when `edgeToEdge` is set. |
-| `excludeRefs` | `RefObject<HTMLElement \| null>[]` | — | Pointer regions, in viewport coordinates, where trail spawns are suppressed. |
-| `maxTrailZIndex` | `number` | — | Cap the trail's inline z-index so images stay under foreground UI. |
+| Prop               | Type                               | Default       | What it does                                                                         |
+| ------------------ | ---------------------------------- | ------------- | ------------------------------------------------------------------------------------ |
+| `images`           | `string[]`                         | sample photos | Image URLs cycled along the trail. An empty array falls back to the samples.         |
+| `className`        | `string`                           | —             | Classes on the trail container.                                                      |
+| `children`         | `ReactNode`                        | —             | Content rendered above the trail.                                                    |
+| `threshold`        | `number`                           | `50`          | Distance in px between trail spawns.                                                 |
+| `edgeToEdge`       | `boolean`                          | `false`       | Full-viewport trail layer. Tracks the pointer on `window` so the UI stays clickable. |
+| `layerOnly`        | `boolean`                          | `false`       | Render only the trail layer, with no children wrapper.                               |
+| `contained`        | `boolean`                          | `false`       | Pin the layer to `absolute inset-0` inside a positioned parent instead of `fixed`.   |
+| `contentClassName` | `string`                           | —             | Wrapper classes for interactive content when `edgeToEdge` is set.                    |
+| `excludeRefs`      | `RefObject<HTMLElement \| null>[]` | —             | Pointer regions, in viewport coordinates, where trail spawns are suppressed.         |
+| `maxTrailZIndex`   | `number`                           | —             | Cap the trail's inline z-index so images stay under foreground UI.                   |

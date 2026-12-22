@@ -29,28 +29,28 @@ import { CircularTextPreview } from "@/components/ui/texts/circular-text-preview
   <CodeBlockTab value="npm">
 
 ```bash
-npx shadcn@latest add https://ui.nhatcapdang.com/r/circular-text.json
+npx shadcn@latest add @nhatcapdang/r/circular-text.json
 ```
 
   </CodeBlockTab>
   <CodeBlockTab value="pnpm">
 
 ```bash
-pnpm dlx shadcn@latest add https://ui.nhatcapdang.com/r/circular-text.json
+pnpm dlx shadcn@latest add @nhatcapdang/r/circular-text.json
 ```
 
   </CodeBlockTab>
   <CodeBlockTab value="yarn">
 
 ```bash
-yarn dlx shadcn@latest add https://ui.nhatcapdang.com/r/circular-text.json
+yarn dlx shadcn@latest add @nhatcapdang/r/circular-text.json
 ```
 
   </CodeBlockTab>
   <CodeBlockTab value="bun">
 
 ```bash
-bunx --bun shadcn@latest add https://ui.nhatcapdang.com/r/circular-text.json
+bunx --bun shadcn@latest add @nhatcapdang/r/circular-text.json
 ```
 
   </CodeBlockTab>
@@ -91,9 +91,9 @@ export function BadgeRing() {
 
 ## Props
 
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `text` | `string` | — | Letters placed around the circle. Required. |
-| `spinDuration` | `number` | `30` | Seconds for one full turn. |
-| `radius` | `number` | `5` | Distance of each letter from the center, in pixels. |
-| `className` | `string` | `""` | Classes merged onto the spinning root. |
+| Prop           | Type     | Default | What it does                                        |
+| -------------- | -------- | ------- | --------------------------------------------------- |
+| `text`         | `string` | —       | Letters placed around the circle. Required.         |
+| `spinDuration` | `number` | `30`    | Seconds for one full turn.                          |
+| `radius`       | `number` | `5`     | Distance of each letter from the center, in pixels. |
+| `className`    | `string` | `""`    | Classes merged onto the spinning root.              |

@@ -29,28 +29,28 @@ import { SpeedDialPreview } from "@/components/ui/navigation/speed-dial-preview"
   <CodeBlockTab value="npm">
 
 ```bash
-npx shadcn@latest add https://ui.nhatcapdang.com/r/speed-dial.json
+npx shadcn@latest add @nhatcapdang/speed-dial.json
 ```
 
   </CodeBlockTab>
   <CodeBlockTab value="pnpm">
 
 ```bash
-pnpm dlx shadcn@latest add https://ui.nhatcapdang.com/r/speed-dial.json
+pnpm dlx shadcn@latest add @nhatcapdang/speed-dial.json
 ```
 
   </CodeBlockTab>
   <CodeBlockTab value="yarn">
 
 ```bash
-yarn dlx shadcn@latest add https://ui.nhatcapdang.com/r/speed-dial.json
+yarn dlx shadcn@latest add @nhatcapdang/speed-dial.json
 ```
 
   </CodeBlockTab>
   <CodeBlockTab value="bun">
 
 ```bash
-bunx --bun shadcn@latest add https://ui.nhatcapdang.com/r/speed-dial.json
+bunx --bun shadcn@latest add @nhatcapdang/speed-dial.json
 ```
 
   </CodeBlockTab>
@@ -109,26 +109,26 @@ export function NoteActions() {
 
 ## Props
 
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `actionButtons` | `{ icon: ReactNode; label: string; key: string; action: () => void }[]` | — | Actions shown when the menu is open. `label` is the accessible name. `key` identifies the item. |
-| `direction` | `"up" \| "down" \| "left" \| "right"` | `"right"` | Side the actions open toward, and which arrow keys move to the previous and next action. |
-| `triggerLabel` | `string` | `"Open actions menu"` | Accessible name of the toggle while the menu is closed. When open, the name is `Close actions menu`. |
-| `className` | `string` | — | Classes merged onto the root. |
+| Prop            | Type                                                                    | Default               | What it does                                                                                         |
+| --------------- | ----------------------------------------------------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------- |
+| `actionButtons` | `{ icon: ReactNode; label: string; key: string; action: () => void }[]` | —                     | Actions shown when the menu is open. `label` is the accessible name. `key` identifies the item.      |
+| `direction`     | `"up" \| "down" \| "left" \| "right"`                                   | `"right"`             | Side the actions open toward, and which arrow keys move to the previous and next action.             |
+| `triggerLabel`  | `string`                                                                | `"Open actions menu"` | Accessible name of the toggle while the menu is closed. When open, the name is `Close actions menu`. |
+| `className`     | `string`                                                                | —                     | Classes merged onto the root.                                                                        |
 
 ## Accessibility
 
 #### Keyboard Interactions
 
-| Key | Description |
-| --- | --- |
-| `Enter` | Opens or closes the menu when the toggle is focused. Activates the focused action. |
-| `Space` | Opens or closes the menu when the toggle is focused. Activates the focused action. |
-| `Escape` | Closes the menu and returns focus to the toggle. |
-| `Tab` | Closes the menu and moves focus onward. |
+| Key          | Description                                                                                        |
+| ------------ | -------------------------------------------------------------------------------------------------- |
+| `Enter`      | Opens or closes the menu when the toggle is focused. Activates the focused action.                 |
+| `Space`      | Opens or closes the menu when the toggle is focused. Activates the focused action.                 |
+| `Escape`     | Closes the menu and returns focus to the toggle.                                                   |
+| `Tab`        | Closes the menu and moves focus onward.                                                            |
 | `ArrowRight` | Next action when `direction` is `right`. Previous action when `direction` is `left`. Wraps around. |
-| `ArrowLeft` | Previous action when `direction` is `right`. Next action when `direction` is `left`. Wraps around. |
-| `ArrowUp` | Next action when `direction` is `up`. Previous action when `direction` is `down`. Wraps around. |
-| `ArrowDown` | Previous action when `direction` is `up`. Next action when `direction` is `down`. Wraps around. |
-| `Home` | Moves focus to the first action. |
-| `End` | Moves focus to the last action. |
+| `ArrowLeft`  | Previous action when `direction` is `right`. Next action when `direction` is `left`. Wraps around. |
+| `ArrowUp`    | Next action when `direction` is `up`. Previous action when `direction` is `down`. Wraps around.    |
+| `ArrowDown`  | Previous action when `direction` is `up`. Next action when `direction` is `down`. Wraps around.    |
+| `Home`       | Moves focus to the first action.                                                                   |
+| `End`        | Moves focus to the last action.                                                                    |

@@ -1,0 +1,122 @@
+---
+title: Cursor Cards
+description: Cards light a radial glow and a colored border that follow the pointer when it comes near.
+---
+
+import { CursorCardsPreview } from "@/components/ui/cursors/cursor-cards-preview"
+
+<CustomizeProvider
+  name="Cursor Cards"
+  description="Cards light a radial glow and a colored border that follow the pointer when it comes near."
+  tags={["Cursors", "Motion"]}
+  related={["Trailing Image"]}
+  source="src/components/ui/cursors/cursor-cards.tsx"
+>
+  <CardComponent hiddenLink>
+    <CursorCardsPreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add @nhatcapdang/cursor-cards.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add @nhatcapdang/cursor-cards.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add @nhatcapdang/cursor-cards.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add @nhatcapdang/cursor-cards.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion` and writes `components/ui/cursor-cards.tsx`. The component reads `cn` from `@/lib/utils`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Move the pointer near the cards. The border gradient and the inner glow follow the pointer while it stays within `proximityRange` of the container and within 100px of a card. Wrap `CursorCard` items in `CursorCardsContainer` so they share one pointer position.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import {
+  CursorCard,
+  CursorCardsContainer,
+} from "@/components/ui/cursor-cards"
+
+export function GlowCards() {
+  return (
+    <CursorCardsContainer className="grid gap-3 sm:grid-cols-3">
+      <CursorCard className="rounded-2xl">
+        <div className="p-4">Design</div>
+      </CursorCard>
+      <CursorCard className="rounded-2xl">
+        <div className="p-4">Motion</div>
+      </CursorCard>
+      <CursorCard className="rounded-2xl">
+        <div className="p-4">Ship</div>
+      </CursorCard>
+    </CursorCardsContainer>
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/cursors/cursor-cards.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+### CursorCardsContainer
+
+| Prop             | Type        | Default | What it does                                                           |
+| ---------------- | ----------- | ------- | ---------------------------------------------------------------------- |
+| `children`       | `ReactNode` | —       | `CursorCard` items that share the pointer position. Required.          |
+| `proximityRange` | `number`    | `400`   | Extra pixels around the container where pointer tracking stays active. |
+| `className`      | `string`    | —       | Classes merged onto the container.                                     |
+
+### CursorCard
+
+| Prop                  | Type        | Default       | What it does                                                              |
+| --------------------- | ----------- | ------------- | ------------------------------------------------------------------------- |
+| `children`            | `ReactNode` | —             | Card content.                                                             |
+| `illuminationRadius`  | `number`    | `200`         | Radius of the pointer glow and border gradient, in pixels.                |
+| `illuminationColor`   | `string`    | `"#FFFFFF10"` | Color of the inner glow.                                                  |
+| `illuminationOpacity` | `number`    | `0.8`         | Opacity of the inner glow while the card is active.                       |
+| `primaryHue`          | `string`    | `"#93C5FD"`   | Inner color of the border gradient.                                       |
+| `secondaryHue`        | `string`    | `"#2563EB"`   | Middle color of the border gradient.                                      |
+| `borderColor`         | `string`    | `"#E5E5E5"`   | Outer color of the border gradient.                                       |
+| `className`           | `string`    | —             | Classes merged onto the card. Use a radius class so the glow inherits it. |

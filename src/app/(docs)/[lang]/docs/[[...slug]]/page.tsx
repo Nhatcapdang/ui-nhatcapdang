@@ -30,15 +30,15 @@ export default async function Page(
             a: createRelativeLink(source, page),
           })}
         />
-        <span className="text-sm text-foreground/40">
-          <b>💡Keep in mind: </b>
-          Some components on this site are inspired by or recreated from
-          existing work across the web. I&apos;m not here to take credit; just
-          to learn, experiment, and sometimes push things a bit further. If
-          something looks familiar and I forgot to mention you, reach out and
-          I&apos;ll fix that right away.
-        </span>
       </DocsBody>
+      <span className="text-sm text-foreground/40">
+        <b>💡Keep in mind: </b>
+        Some components on this site are inspired by or recreated from existing
+        work across the web. I&apos;m not here to take credit; just to learn,
+        experiment, and sometimes push things a bit further. If something looks
+        familiar and I forgot to mention you, reach out and I&apos;ll fix that
+        right away.
+      </span>
     </DocsPage>
   )
 }

@@ -1,0 +1,99 @@
+---
+title: Infinite Ribbon
+description: A strip of repeated content scrolls sideways in a loop, and can reverse or tilt.
+---
+
+import { InfiniteRibbonPreview } from "@/components/ui/texts/infinite-ribbon-preview"
+
+<CustomizeProvider
+  name="Infinite Ribbon"
+  description="A strip of repeated content scrolls sideways in a loop, and can reverse or tilt."
+  tags={["Ribbon"]}
+  related={[]}
+  source="src/components/ui/texts/infinite-ribbon.tsx"
+>
+  <CardComponent hiddenLink>
+    <InfiniteRibbonPreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add @nhatcapdang/r/infinite-ribbon.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add @nhatcapdang/r/infinite-ribbon.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add @nhatcapdang/r/infinite-ribbon.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add @nhatcapdang/r/infinite-ribbon.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI writes `components/ui/infinite-ribbon.tsx` and adds the `infinite-ribbon` keyframes. The component reads `cn` from `@/lib/utils`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+The ribbon scrolls on its own. `duration` is the seconds for one loop, `reverse` flips the direction, and `rotation` tilts the strip. `children` are repeated `repeat` times so the strip stays filled while it moves.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { InfiniteRibbon } from "@/components/ui/infinite-ribbon"
+
+export function BannerRibbon() {
+  return (
+    <InfiniteRibbon duration={10} repeat={5} rotation={-8}>
+      Design tokens · Motion · Layout · Type ·
+    </InfiniteRibbon>
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/infinite-ribbon.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop        | Type        | Default | What it does                                 |
+| ----------- | ----------- | ------- | -------------------------------------------- |
+| `children`  | `ReactNode` | —       | Content repeated along the strip. Required.  |
+| `repeat`    | `number`    | `5`     | How many copies of `children` to render.     |
+| `duration`  | `number`    | `10`    | Seconds for one loop.                        |
+| `reverse`   | `boolean`   | `false` | Scrolls the strip in the opposite direction. |
+| `rotation`  | `number`    | `0`     | Tilts the strip, in degrees.                 |
+| `className` | `string`    | —       | Classes merged onto the outer strip.         |

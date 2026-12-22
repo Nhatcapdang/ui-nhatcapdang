@@ -2,6 +2,7 @@ import CardComponent from "../card-component"
 import { CustomizeProvider } from "../card-component/customize-ctx"
 import { CircularTextPreview } from "./circular-text-preview"
 import { HighlighterPreview } from "./highlighter-preview"
+import { InfiniteRibbonPreview } from "./infinite-ribbon-preview"
 import { RotatingTextPreview } from "./rotating-text-preview"
 
 export default function Texts() {
@@ -27,6 +28,17 @@ export default function Texts() {
       >
         <CardComponent>
           <HighlighterPreview />
+        </CardComponent>
+      </CustomizeProvider>
+      <CustomizeProvider
+        name="Infinite Ribbon"
+        description="A strip of repeated content scrolls sideways in a loop, and can reverse or tilt."
+        tags={["Texts", "Motion"]}
+        related={["Circular Text"]}
+        source="src/components/ui/texts/infinite-ribbon.tsx"
+      >
+        <CardComponent>
+          <InfiniteRibbonPreview />
         </CardComponent>
       </CustomizeProvider>
       <CustomizeProvider

@@ -29,28 +29,28 @@ import { ScrollBasedVelocityPreview } from "@/components/ui/scroll/scroll-based-
   <CodeBlockTab value="npm">
 
 ```bash
-npx shadcn@latest add https://ui.nhatcapdang.com/r/scroll-based-velocity.json
+npx shadcn@latest add @nhatcapdang/scroll-based-velocity.json
 ```
 
   </CodeBlockTab>
   <CodeBlockTab value="pnpm">
 
 ```bash
-pnpm dlx shadcn@latest add https://ui.nhatcapdang.com/r/scroll-based-velocity.json
+pnpm dlx shadcn@latest add @nhatcapdang/scroll-based-velocity.json
 ```
 
   </CodeBlockTab>
   <CodeBlockTab value="yarn">
 
 ```bash
-yarn dlx shadcn@latest add https://ui.nhatcapdang.com/r/scroll-based-velocity.json
+yarn dlx shadcn@latest add @nhatcapdang/scroll-based-velocity.json
 ```
 
   </CodeBlockTab>
   <CodeBlockTab value="bun">
 
 ```bash
-bunx --bun shadcn@latest add https://ui.nhatcapdang.com/r/scroll-based-velocity.json
+bunx --bun shadcn@latest add @nhatcapdang/scroll-based-velocity.json
 ```
 
   </CodeBlockTab>
@@ -101,10 +101,10 @@ export function VelocityMarquee() {
 
 ### ScrollVelocityRow
 
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `children` | `ReactNode` | — | Content duplicated across the row. Required. |
-| `baseVelocity` | `number` | `5` | Base speed, as a percentage of the content width per second. |
-| `direction` | `1 \| -1` | `1` | `1` scrolls left to right. `-1` reverses the row. |
-| `scrollReactivity` | `boolean` | `true` | Speeds the row up and can reverse it from page scroll velocity. |
-| `className` | `string` | — | Classes merged onto the row. |
+| Prop               | Type        | Default | What it does                                                    |
+| ------------------ | ----------- | ------- | --------------------------------------------------------------- |
+| `children`         | `ReactNode` | —       | Content duplicated across the row. Required.                    |
+| `baseVelocity`     | `number`    | `5`     | Base speed, as a percentage of the content width per second.    |
+| `direction`        | `1 \| -1`   | `1`     | `1` scrolls left to right. `-1` reverses the row.               |
+| `scrollReactivity` | `boolean`   | `true`  | Speeds the row up and can reverse it from page scroll velocity. |
+| `className`        | `string`    | —       | Classes merged onto the row.                                    |

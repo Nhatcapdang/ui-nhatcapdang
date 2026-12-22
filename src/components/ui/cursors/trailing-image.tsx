@@ -1,380 +1,344 @@
 "use client"
 
-import { useMousePosition } from "@/hooks/use-mouse-position"
+/**
+ * ImageTrailing, from https://ui.nhatcapdang.com/docs/cursors/image-trailing
+ *
+ * Moving the pointer drops a trail of images that glide toward the cursor and fade out.
+ *
+ * Engine: motion/react useEventListener. Pointer events trigger a frame.
+ */
 import { cn } from "@/lib/utils"
-import { motion, useAnimation } from "motion/react"
+import {
+  useEventListener,
+  useReducedMotion,
+  useWindowEvent,
+} from "@mantine/hooks"
+import {
+  animate,
+  motion,
+  useMotionValue,
+  type AnimationPlaybackControls,
+} from "motion/react"
 import {
   createRef,
   forwardRef,
   useCallback,
   useEffect,
   useImperativeHandle,
-  useLayoutEffect,
   useMemo,
   useRef,
   type ReactNode,
-  type RefObject,
 } from "react"
 
-/** Linear interpolation from a to b by n (0–1). */
-function lerp(a: number, b: number, n: number) {
-  return (1 - n) * a + n * b
+const LIFE = 1.2
+const POOL = 36
+const MAX_SPAWNS_PER_FRAME = 10
+const PASSIVE_LISTENER: AddEventListenerOptions = { passive: true }
+
+export type ImageTrailExit = "scale-fade" | "fade" | "shrink" | "ghost"
+
+type ExitKeyframes = [number, number, number, number]
+
+interface ExitMotion {
+  scale: ExitKeyframes
+  opacity: ExitKeyframes
 }
 
-function getDistance(x1: number, y1: number, x2: number, y2: number) {
-  return Math.hypot(x2 - x1, y2 - y1)
+const EXITS: Record<ImageTrailExit, ExitMotion> = {
+  "scale-fade": {
+    scale: [0.16, 1, 1, 0.14] as ExitKeyframes,
+    opacity: [0.9, 1, 1, 0] as ExitKeyframes,
+  },
+  fade: {
+    scale: [0.16, 1, 1, 1] as ExitKeyframes,
+    opacity: [0.9, 1, 1, 0] as ExitKeyframes,
+  },
+  shrink: {
+    scale: [0.16, 1, 1, 0] as ExitKeyframes,
+    opacity: [1, 1, 1, 1] as ExitKeyframes,
+  },
+  ghost: {
+    scale: [0.86, 1, 1, 1] as ExitKeyframes,
+    opacity: [0.4, 0.78, 0.78, 0] as ExitKeyframes,
+  },
 }
 
-interface AnimatedImageRef {
-  show: ({
-    x,
-    y,
-    newX,
-    newY,
-    zIndex,
-  }: {
-    x: number
-    y: number
-    zIndex: number
-    newX: number
-    newY: number
-  }) => void
-  isActive: () => boolean
+const scaleTransition = {
+  duration: LIFE,
+  times: [0, 0.34, 0.5, 1],
+  ease: ["circOut", "linear", "easeIn"] as ["circOut", "linear", "easeIn"],
 }
 
-interface AnimatedImageProps {
+const opacityTransition = {
+  duration: LIFE,
+  times: [0, 0.1, 0.62, 1],
+  ease: ["easeOut", "linear", "easeIn"] as ["easeOut", "linear", "easeIn"],
+}
+
+const DEFAULT_IMAGES = [
+  "https://kenh14cdn.com/203336854389633024/2026/12/2/photo2026-12-0210-14-52-17961813745132017917973-1796201129949-17962011306132085855616.jpg",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5JeUC1PT9IZrLNDM5HfaCK7jqRNtwoHMwh2oeGs9M_eSCpfgXu0OmyGEM&s=10",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9NXc331N1CpFWvTFAyI_G8NrLKmYgOFrMKM8gH8379VbMcpS7nBOS2CU&s=10",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0228owSqDK-qlQm0ibjsIcnYqwi_rp5ByiCcYSjzcvjRJWooK5vvTluk&s=10",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiHhQLj1ZV991B_o7j9GynCt2dfTvLQF5_ODIwyp6jxaSfFg5PEca0wHZ4&s=10",
+]
+
+interface TrailImageHandle {
+  show: (x: number, y: number, zIndex: number, angle: number) => void
+  hide: () => void
+}
+
+interface TrailImageProps {
   src: string
-  onActivityChange?: (delta: number) => void
+  className?: string
+  exit: ImageTrailExit
 }
 
-const AnimatedImage = forwardRef<AnimatedImageRef, AnimatedImageProps>(
-  function AnimatedImage({ src, onActivityChange }, ref) {
-    const controls = useAnimation()
-    const isRunning = useRef(false)
+const TrailImage = forwardRef<TrailImageHandle, TrailImageProps>(
+  function TrailImage({ src, className, exit }, ref) {
+    const x = useMotionValue(0)
+    const y = useMotionValue(0)
+    const scale = useMotionValue(0)
+    const opacity = useMotionValue(0)
+    const rotate = useMotionValue(0)
+    const zIndex = useMotionValue(0)
+    const imageRef = useRef<HTMLImageElement>(null)
+    const scaleAnimation = useRef<AnimationPlaybackControls | null>(null)
+    const opacityAnimation = useRef<AnimationPlaybackControls | null>(null)
     const runId = useRef(0)
-    const onActivityChangeRef = useRef(onActivityChange)
+    const exitRef = useRef(exit)
 
-    useImperativeHandle(ref, () => ({
-      isActive: () => isRunning.current,
-      show: async ({
-        x,
-        y,
-        newX,
-        newY,
-        zIndex,
-      }: {
-        x: number
-        y: number
-        zIndex: number
-        newX: number
-        newY: number
-      }) => {
-        const id = ++runId.current
-        const wasRunning = isRunning.current
+    useEffect(() => {
+      exitRef.current = exit
+    }, [exit])
 
-        controls.stop()
-        controls.set({
-          opacity: wasRunning ? 1 : 0.75,
-          zIndex,
-          x,
-          y,
-          scale: 1,
-        })
+    useImperativeHandle(
+      ref,
+      () => ({
+        show: (nextX, nextY, nextZ, angle) => {
+          const id = ++runId.current
+          const exitMotion = EXITS[exitRef.current] ?? EXITS["scale-fade"]
+          scaleAnimation.current?.stop()
+          opacityAnimation.current?.stop()
+          x.set(nextX)
+          y.set(nextY)
+          zIndex.set(nextZ)
+          rotate.set(angle)
+          scale.set(exitMotion.scale[0])
+          opacity.set(exitMotion.opacity[0])
+          if (imageRef.current) {
+            imageRef.current.style.willChange = "transform, opacity"
+          }
 
-        isRunning.current = true
-        if (!wasRunning) onActivityChangeRef.current?.(1)
-
-        try {
-          await controls.start({
-            opacity: 1,
-            x: newX,
-            y: newY,
-            scale: 1,
-            transition: { duration: 0.9, ease: "circOut" },
+          scaleAnimation.current = animate(
+            scale,
+            exitMotion.scale,
+            scaleTransition
+          )
+          opacityAnimation.current = animate(opacity, exitMotion.opacity, {
+            ...opacityTransition,
+            onComplete: () => {
+              if (id !== runId.current) return
+              if (imageRef.current) {
+                imageRef.current.style.willChange = "auto"
+              }
+            },
           })
-          if (id !== runId.current) return
+        },
+        hide: () => {
+          runId.current += 1
+          scaleAnimation.current?.stop()
+          opacityAnimation.current?.stop()
+          scale.set(0)
+          opacity.set(0)
+          rotate.set(0)
+          if (imageRef.current) {
+            imageRef.current.style.willChange = "auto"
+          }
+        },
+      }),
+      [opacity, rotate, scale, x, y, zIndex]
+    )
 
-          await Promise.all([
-            controls.start({
-              x: newX,
-              y: newY,
-              scale: 0.1,
-              transition: { duration: 1, ease: "easeInOut" },
-            }),
-            controls.start({
-              opacity: 0,
-              transition: { duration: 1.1, ease: "easeOut" },
-            }),
-          ])
-        } finally {
-          if (id !== runId.current) return
-          isRunning.current = false
-          onActivityChangeRef.current?.(-1)
-        }
-      },
-    }))
+    useEffect(() => {
+      return () => {
+        scaleAnimation.current?.stop()
+        opacityAnimation.current?.stop()
+      }
+    }, [])
 
     return (
       <motion.img
-        initial={{ opacity: 0, scale: 1 }}
-        animate={controls}
+        ref={imageRef}
         src={src}
         alt=""
         aria-hidden
         draggable={false}
-        className="pointer-events-none absolute aspect-[11/14] h-auto w-[min(11rem,70%)] max-w-none -translate-x-1/2 -translate-y-1/2 rounded-xl object-cover select-none"
+        style={{
+          x,
+          y,
+          scale,
+          rotate,
+          opacity,
+          zIndex,
+          translateX: "-50%",
+          translateY: "-50%",
+        }}
+        className={cn(
+          "pointer-events-none absolute top-0 left-0 h-56 w-44 rounded-xl object-cover select-none",
+          className
+        )}
       />
     )
   }
 )
 
-const DEFAULT_IMAGES = [
-  "https://kenh14cdn.com/203336854389633024/2026/12/2/photo2026-12-0210-14-52-17961813745132017917973-1796201129949-17962011306132085855616.jpg",
-  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5JeUC1PT9IZrLNDM5HfaCK7jqRNtwoHMwh2oeGs9M_eSCpfgXu0OmyGEM&s=10",
-  "https://assets.lummi.ai/assets/QmbMZFEfk2qwQkkmXYncpvHapkNQF5HuTrcascJC7edpfW?auto=format&w=500",
-  "https://assets.lummi.ai/assets/QmXm6HVi3wwGy3jaCmECfoL8AULPerjQQh6abKTVhFMewK?auto=format&w=500",
-  "https://assets.lummi.ai/assets/QmRy3tpFDCbgA3CQgRpySTGN6tNdomQE96rMpV31HeBUUd?auto=format&w=500",
-]
+function createTrailRefs(count: number) {
+  return Array.from({ length: count }, () => createRef<TrailImageHandle>())
+}
 
-export interface TrailingImageProps {
+export interface ImageTrailProps {
   images?: string[]
   className?: string
+  imageClassName?: string
   children?: ReactNode
-  /** Distance in px between trail spawns. Default 50. */
+  /** Pixels of pointer travel between spawns. Default 56. */
   threshold?: number
-  /** Full-viewport trail layer; tracks pointer on `window` so UI stays clickable. */
-  edgeToEdge?: boolean
-  /** Render only the trail layer (no children wrapper). */
-  layerOnly?: boolean
-  /** Pin to `absolute inset-0` inside a positioned parent instead of `fixed`. */
-  contained?: boolean
-  /** Wrapper classes for interactive content when `edgeToEdge` is set. */
-  contentClassName?: string
-  /** Pointer regions where trail spawns are suppressed (viewport/client coordinates). */
-  excludeRefs?: RefObject<HTMLElement | null>[]
-  /** Cap inline z-index so trails stay under foreground UI (e.g. z-20 content). */
-  maxTrailZIndex?: number
-}
-
-function isPointInRect(clientX: number, clientY: number, rect: DOMRect) {
-  return (
-    clientX >= rect.left &&
-    clientX <= rect.right &&
-    clientY >= rect.top &&
-    clientY <= rect.bottom
-  )
-}
-
-/** Fast exclusion: DOM contains first, then cached viewport rects (no layout reads per move). */
-function isPointerOverExcludeZones(
-  clientX: number,
-  clientY: number,
-  target: EventTarget | null,
-  excludeRefs: RefObject<HTMLElement | null>[],
-  excludeRects: DOMRect[]
-) {
-  if (target instanceof Node) {
-    for (const ref of excludeRefs) {
-      if (ref.current?.contains(target)) {
-        return true
-      }
-    }
-  }
-
-  for (const rect of excludeRects) {
-    if (isPointInRect(clientX, clientY, rect)) {
-      return true
-    }
-  }
-
-  return false
-}
-
-function useExcludeZoneRects(
-  excludeRefs: RefObject<HTMLElement | null>[],
-  enabled: boolean
-) {
-  const excludeRectsRef = useRef<DOMRect[]>([])
-  const excludeRefsRef = useRef(excludeRefs)
-
-  const measureExcludeRects = useCallback(() => {
-    excludeRectsRef.current = excludeRefsRef.current.flatMap((ref) => {
-      const rect = ref.current?.getBoundingClientRect()
-      return rect ? [rect] : []
-    })
-  }, [])
-
-  useLayoutEffect(() => {
-    if (!enabled || excludeRefsRef.current.length === 0) {
-      excludeRectsRef.current = []
-      return
-    }
-
-    measureExcludeRects()
-
-    const observers: ResizeObserver[] = []
-    for (const ref of excludeRefsRef.current) {
-      if (!ref.current) continue
-      const observer = new ResizeObserver(measureExcludeRects)
-      observer.observe(ref.current)
-      observers.push(observer)
-    }
-
-    window.addEventListener("scroll", measureExcludeRects, {
-      passive: true,
-      capture: true,
-    })
-    window.addEventListener("resize", measureExcludeRects, { passive: true })
-
-    return () => {
-      for (const observer of observers) {
-        observer.disconnect()
-      }
-      window.removeEventListener("scroll", measureExcludeRects, {
-        capture: true,
-      })
-      window.removeEventListener("resize", measureExcludeRects)
-    }
-  }, [enabled, measureExcludeRects])
-
-  return { excludeRectsRef, measureExcludeRects }
-}
-
-const EMPTY_EXCLUDE_REFS: RefObject<HTMLElement | null>[] = []
-
-function createTrailRefs(count: number) {
-  return Array.from(
-    { length: count },
-    () => createRef<AnimatedImageRef>() as RefObject<AnimatedImageRef>
-  )
+  /**
+   * How a placed image disappears. It stays where it spawned.
+   *
+   * - `"scale-fade"` (default): scales up, holds, then shrinks and
+   *   fades. The trail is gone about a second after the pointer stops.
+   * - `"fade"`: scales up, then fades out at full size.
+   * - `"shrink"`: scales up, then shrinks away without fading.
+   * - `"ghost"`: stays large and see-through, then fades out. No shrink.
+   */
+  exit?: ImageTrailExit
+  /**
+   * Maximum random rotation in degrees. Each image picks an angle
+   * between `-tilt` and `tilt` and keeps it. Default 0 (upright).
+   * Reduced motion does not tilt.
+   */
+  tilt?: number
 }
 
 export default function TrailingImage({
   images = DEFAULT_IMAGES,
   className,
+  imageClassName,
   children,
-  threshold = 50,
-  edgeToEdge = false,
-  layerOnly = false,
-  contained = false,
-  contentClassName,
-  excludeRefs,
-  maxTrailZIndex,
-}: TrailingImageProps) {
-  const resolvedImages = images.length > 0 ? images : DEFAULT_IMAGES
-  const resolvedExcludeRefs = excludeRefs ?? EMPTY_EXCLUDE_REFS
-  const containerRef = useRef<HTMLDivElement>(null)
-  const trailCount = Math.max(20, resolvedImages.length)
-  const trails = useMemo(() => createTrailRefs(trailCount), [trailCount])
+  threshold = 56,
+  exit = "scale-fade",
+  tilt = 0,
+}: ImageTrailProps) {
+  const sources = images.length > 0 ? images : DEFAULT_IMAGES
+  const pool = Math.max(POOL, sources.length)
+  const trails = useMemo(() => createTrailRefs(pool), [pool])
   const trailsRef = useRef(trails)
-
-  const lastPosition = useRef({ x: 0, y: 0 })
-  const cachedPosition = useRef({ x: 0, y: 0 })
-  const imageIndex = useRef(0)
-  const zIndex = useRef(1)
-  const activeTrailCountRef = useRef(0)
-  const excludeRefsRef = useRef(resolvedExcludeRefs)
-  const maxTrailZIndexRef = useRef(maxTrailZIndex)
-  const hasExcludeZones = resolvedExcludeRefs.length > 0
-  const { excludeRectsRef } = useExcludeZoneRects(
-    resolvedExcludeRefs,
-    hasExcludeZones
-  )
-
-  const pendingPointerRef = useRef<{
-    x: number
-    y: number
-    target: EventTarget | null
-  } | null>(null)
+  const nodeRef = useRef<HTMLDivElement | null>(null)
+  const pendingRef = useRef({ x: 0, y: 0 })
+  const lastRef = useRef({ x: 0, y: 0 })
+  const hasPointerRef = useRef(false)
+  const imageIndexRef = useRef(0)
+  const zIndexRef = useRef(1)
   const frameRef = useRef<number | null>(null)
+  const thresholdRef = useRef(Math.max(threshold, 1))
+  const tiltRef = useRef(Math.max(tilt, 0))
+  const reduceMotion = useReducedMotion()
+  const reduceMotionRef = useRef(reduceMotion)
 
-  const handleTrailActivity = useCallback((delta: number) => {
-    activeTrailCountRef.current += delta
+  useEffect(() => {
+    trailsRef.current = trails
+    thresholdRef.current = Math.max(threshold, 1)
+    tiltRef.current = Math.max(tilt, 0)
+    reduceMotionRef.current = reduceMotion
+    if (!reduceMotion) return
+    for (const trail of trails) {
+      trail.current?.hide()
+    }
+  }, [trails, threshold, tilt, reduceMotion])
+
+  const releasePointer = useCallback(() => {
+    hasPointerRef.current = false
   }, [])
 
-  const runUpdate = useCallback(
-    (
-      cursor: { x: number; y: number },
-      eventTarget: EventTarget | null = null,
-      client: { x: number; y: number } = cursor
-    ) => {
-      if (
-        hasExcludeZones &&
-        isPointerOverExcludeZones(
-          client.x,
-          client.y,
-          eventTarget,
-          excludeRefsRef.current,
-          excludeRectsRef.current
-        )
-      ) {
-        lastPosition.current = cursor
-        cachedPosition.current = cursor
-        return
-      }
+  const flushPointer = useCallback(() => {
+    frameRef.current = null
+    if (reduceMotionRef.current) return
 
-      if (activeTrailCountRef.current === 0) {
-        zIndex.current = 1
-      }
+    const node = nodeRef.current
+    if (!node) return
 
-      const distance = getDistance(
-        cursor.x,
-        cursor.y,
-        lastPosition.current.x,
-        lastPosition.current.y
+    const rect = node.getBoundingClientRect()
+    const scale = node.offsetWidth > 0 ? rect.width / node.offsetWidth : 1
+    const localScale = scale || 1
+    const x = (pendingRef.current.x - rect.left) / localScale
+    const y = (pendingRef.current.y - rect.top) / localScale
+
+    if (!hasPointerRef.current) {
+      hasPointerRef.current = true
+      lastRef.current.x = x
+      lastRef.current.y = y
+      return
+    }
+
+    const step = thresholdRef.current
+    const stepSq = step * step
+    let dx = x - lastRef.current.x
+    let dy = y - lastRef.current.y
+    let distSq = dx * dx + dy * dy
+    let spawned = 0
+    const slots = trailsRef.current
+
+    while (distSq > stepSq && spawned < MAX_SPAWNS_PER_FRAME) {
+      const dist = Math.sqrt(distSq)
+      const t = step / dist
+      lastRef.current.x += dx * t
+      lastRef.current.y += dy * t
+      const index = imageIndexRef.current
+      imageIndexRef.current = (index + 1) % slots.length
+      zIndexRef.current += 1
+      const spread = reduceMotionRef.current ? 0 : tiltRef.current
+      const angle = spread > 0 ? (Math.random() * 2 - 1) * spread : 0
+      slots[index]?.current?.show(
+        lastRef.current.x,
+        lastRef.current.y,
+        zIndexRef.current,
+        angle
       )
+      spawned += 1
+      dx = x - lastRef.current.x
+      dy = y - lastRef.current.y
+      distSq = dx * dx + dy * dy
+    }
+  }, [])
 
-      const newCachePosition = {
-        x: lerp(cachedPosition.current.x || cursor.x, cursor.x, 0.1),
-        y: lerp(cachedPosition.current.y || cursor.y, cursor.y, 0.1),
-      }
-      cachedPosition.current = newCachePosition
-
-      if (distance > threshold) {
-        imageIndex.current = (imageIndex.current + 1) % trailsRef.current.length
-        const nextZ = zIndex.current + 1
-        zIndex.current =
-          maxTrailZIndexRef.current !== undefined
-            ? Math.min(nextZ, maxTrailZIndexRef.current)
-            : nextZ
-        lastPosition.current = cursor
-        trailsRef.current[imageIndex.current]?.current?.show?.({
-          x: newCachePosition.x,
-          y: newCachePosition.y,
-          zIndex: zIndex.current,
-          newX: cursor.x,
-          newY: cursor.y,
-        })
-      }
+  const handlePointerMove = useCallback(
+    (event: PointerEvent) => {
+      if (reduceMotionRef.current) return
+      pendingRef.current.x = event.clientX
+      pendingRef.current.y = event.clientY
+      if (frameRef.current !== null) return
+      frameRef.current = requestAnimationFrame(flushPointer)
     },
-    [hasExcludeZones, excludeRectsRef, threshold]
+    [flushPointer]
   )
 
-  const scheduleUpdate = useCallback(
-    (
-      cursor: { x: number; y: number },
-      eventTarget: EventTarget | null = null
-    ) => {
-      pendingPointerRef.current = {
-        x: cursor.x,
-        y: cursor.y,
-        target: eventTarget,
-      }
-      if (frameRef.current !== null) {
-        return
-      }
-
-      frameRef.current = requestAnimationFrame(() => {
-        frameRef.current = null
-        const pending = pendingPointerRef.current
-        if (!pending) {
-          return
-        }
-        runUpdate({ x: pending.x, y: pending.y }, pending.target)
-      })
-    },
-    [runUpdate]
+  const moveRef = useEventListener(
+    "pointermove",
+    handlePointerMove,
+    PASSIVE_LISTENER
   )
+
+  const setNode = useCallback(
+    (node: HTMLDivElement | null) => {
+      nodeRef.current = node
+      return moveRef(node)
+    },
+    [moveRef]
+  )
+
+  useWindowEvent("blur", releasePointer)
 
   useEffect(() => {
     return () => {
@@ -384,120 +348,34 @@ export default function TrailingImage({
     }
   }, [])
 
-  // The hook reports screen pixels from the container's corner. Inside a scaled-down container
-  // (a preview frame, a zoomed stage), the trail is placed in the container's own pixels, so
-  // divide by its scale to keep each image under the cursor.
-  const runLocalUpdate = useCallback(
-    (point: { x: number; y: number; clientX: number; clientY: number }) => {
-      const element = containerRef.current
-      const rect = element?.getBoundingClientRect()
-      const scale =
-        element?.offsetWidth && rect ? rect.width / element.offsetWidth : 1
-      // Exclusion zones are measured in viewport pixels, so they get the pointer's own position.
-      const client = { x: point.clientX, y: point.clientY }
-      runUpdate(
-        scale && scale !== 1
-          ? { x: point.x / scale, y: point.y / scale }
-          : point,
-        null,
-        client
-      )
-    },
-    [runUpdate]
-  )
-
-  useMousePosition(containerRef, edgeToEdge ? undefined : runLocalUpdate)
-
-  useEffect(() => {
-    if (!edgeToEdge) {
-      return
-    }
-
-    const handleMouseMove = (event: MouseEvent) => {
-      scheduleUpdate({ x: event.clientX, y: event.clientY }, event.target)
-    }
-
-    const handleTouchMove = (event: TouchEvent) => {
-      const touch = event.touches[0]
-      if (!touch) {
-        return
-      }
-
-      scheduleUpdate({ x: touch.clientX, y: touch.clientY }, event.target)
-    }
-
-    window.addEventListener("mousemove", handleMouseMove, { passive: true })
-    window.addEventListener("touchmove", handleTouchMove, { passive: true })
-
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove)
-      window.removeEventListener("touchmove", handleTouchMove)
-    }
-  }, [edgeToEdge, scheduleUpdate])
-
-  const trailLayer = (
-    <div
-      className="pointer-events-none absolute inset-0 overflow-hidden"
-      aria-hidden
-    >
-      {trails.map((ref, index) => (
-        <AnimatedImage
-          key={index}
-          ref={ref}
-          src={resolvedImages[index % resolvedImages.length]!}
-          onActivityChange={handleTrailActivity}
-        />
-      ))}
-    </div>
-  )
-
-  if (edgeToEdge && layerOnly) {
-    return (
-      <div
-        ref={containerRef}
-        className={cn(
-          "pointer-events-none overflow-hidden",
-          contained ? "absolute inset-0" : "fixed inset-0",
-          className
-        )}
-        aria-hidden
-      >
-        {trailLayer}
-      </div>
-    )
-  }
-
-  if (edgeToEdge) {
-    return (
-      <>
-        <div
-          ref={containerRef}
-          className={cn(
-            "pointer-events-none overflow-hidden",
-            contained ? "absolute inset-0" : "fixed inset-0",
-            className
-          )}
-          aria-hidden
-        >
-          {trailLayer}
-        </div>
-        {children ? (
-          <div className={cn("relative z-10", contentClassName)}>
-            {children}
-          </div>
-        ) : null}
-      </>
-    )
-  }
-
   return (
-    <div ref={containerRef} className={cn("relative h-full w-full", className)}>
-      {trailLayer}
+    <motion.div
+      layoutId="image-trailing"
+      ref={setNode}
+      onPointerEnter={releasePointer}
+      onPointerLeave={releasePointer}
+      onPointerCancel={releasePointer}
+      className={cn(
+        "relative isolate min-h-80 w-full overflow-hidden select-none",
+        className
+      )}
+    >
+      <div className="pointer-events-none absolute inset-0" aria-hidden>
+        {trails.map((trailRef, index) => (
+          <TrailImage
+            key={index}
+            ref={trailRef}
+            src={sources[index % sources.length] ?? sources[0]!}
+            className={imageClassName}
+            exit={exit}
+          />
+        ))}
+      </div>
       {children ? (
-        <div className="relative z-10 h-full w-full">{children}</div>
+        <div className="pointer-events-none relative z-10 h-full w-full">
+          {children}
+        </div>
       ) : null}
-    </div>
+    </motion.div>
   )
 }
-
-export { DEFAULT_IMAGES as TRAILING_IMAGE_DEFAULTS }

@@ -3,28 +3,6 @@ title: Cursors
 description: Pointer trails and cursor effects.
 ---
 
-import ImageTrailingPreview from "@/components/ui/cursors/image-trailing-preview"
+import Cursors from "@/components/ui/cursors"
 
-<CustomizeProvider
-  name="Trailing image"
-  description="A trailing effect where the images move with the mouse."
-  tags={["Cursors", "Images", "Motion"]}
-  related={["Download", "Receipt", "Fuse", "Magnetic"]}
-  source="src/components/ui/cursors/image-trailing.tsx"
->
-  <CardComponent>
-    <ImageTrailingPreview/>
-  </CardComponent>
-</CustomizeProvider>
-
-{/* <CustomizeProvider
-  name="Image trail"
-  description="Moving the pointer drops see-through images along the path. They stay put, then fade out."
-  tags={["Cursors", "Images", "Motion"]}
-  related={["Trailing image"]}
-  source="src/components/ui/image-trail.tsx"
->
-  <CardComponent hiddenLink>
-    <TrailingImage/>
-  </CardComponent>
-</CustomizeProvider> */}
+<Cursors />

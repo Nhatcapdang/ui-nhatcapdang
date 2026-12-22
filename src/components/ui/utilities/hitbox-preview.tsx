@@ -1,11 +1,18 @@
 "use client"
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
-import { Hitbox } from "@/components/ui/hitbox"
+import { motion } from "motion/react"
+import dynamic from "next/dynamic"
 import { ComponentProps } from "react"
-import { Checkbox } from "./checkbox"
+import { Checkbox } from "../checkbox"
+import { Skeleton } from "../skeleton"
+
+const Hitbox = dynamic(() => import("./hitbox").then((mod) => mod.Hitbox), {
+  loading: () => <Skeleton className="size-10" />,
+})
 
 type HitboxType = ComponentProps<typeof Hitbox>
+
 const controls = {
   size: {
     type: "select" as const,
@@ -43,13 +50,15 @@ const controls = {
 export function HitboxPreview() {
   const { size, position, radius, debug } = useControls(controls)
   return (
-    <Hitbox
-      debug={debug}
-      position={position as HitboxType["position"]}
-      radius={radius as HitboxType["radius"]}
-      size={size as HitboxType["size"]}
-    >
-      <Checkbox className="size-10 [&_[data-slot=checkbox-indicator]>svg]:size-5" />
-    </Hitbox>
+    <motion.div layoutId="hitbox">
+      <Hitbox
+        debug={debug}
+        position={position as HitboxType["position"]}
+        radius={radius as HitboxType["radius"]}
+        size={size as HitboxType["size"]}
+      >
+        <Checkbox className="size-10 [&_[data-slot=checkbox-indicator]>svg]:size-5" />
+      </Hitbox>
+    </motion.div>
   )
 }

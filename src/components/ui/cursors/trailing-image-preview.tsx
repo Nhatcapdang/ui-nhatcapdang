@@ -1,7 +1,7 @@
 "use client"
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
-import ImageTrail, { ImageTrailExit } from "./image-trailing"
+import TrailingImage, { ImageTrailExit } from "./trailing-image"
 
 const controls = {
   threshold: {
@@ -28,11 +28,11 @@ const controls = {
   },
 }
 
-export default function ImageTrailingPreview() {
+export default function TrailingImagePreview() {
   const { threshold, exit, tilt } = useControls(controls)
 
   return (
-    <ImageTrail
+    <TrailingImage
       className="flex h-full w-full"
       exit={exit as ImageTrailExit}
       tilt={tilt}
@@ -41,6 +41,6 @@ export default function ImageTrailingPreview() {
       <p className="absolute top-1/2 left-1/2 w-full -translate-x-1/2 -translate-y-1/2 px-1 text-center text-2xl font-bold text-foreground">
         Move the pointer to leave a trail of images.
       </p>
-    </ImageTrail>
+    </TrailingImage>
   )
 }

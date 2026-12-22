@@ -1,0 +1,135 @@
+---
+title: Cloud Orbit
+description: A center image cycles through a set while smaller images orbit around it and cycle on the same timer.
+---
+
+import { CloudOrbitPreview } from "@/components/ui/cloud-orbit-preview"
+
+<CustomizeProvider
+  name="Cloud Orbit"
+  description="A center image cycles through a set while smaller images orbit around it and cycle on the same timer."
+  tags={["Motion"]}
+  related={[]}
+  source="src/components/ui/cloud-orbit.tsx"
+>
+  <CardComponent hiddenLink>
+    <CloudOrbitPreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add @nhatcapdang/cloud-orbit.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add @nhatcapdang/cloud-orbit.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add @nhatcapdang/cloud-orbit.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add @nhatcapdang/cloud-orbit.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion` and writes `components/ui/cloud-orbit.tsx`. The component reads `cn` from `@/lib/utils`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+The orbit runs on its own. Images swap every `duration` seconds. Place `OrbitingImage` items inside `CloudOrbit` and give each one a `startAt` offset so they sit apart on the ring.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { CloudOrbit, OrbitingImage } from "@/components/ui/cloud-orbit"
+
+const icon = (id: string) =>
+  `https://assets.coincap.io/assets/icons/${id}@2x.png`
+
+export function CryptoOrbit() {
+  return (
+    <div className="relative size-[280px]">
+      <CloudOrbit
+        duration={2}
+        size={96}
+        images={[
+          { name: "Bitcoin", url: icon("btc") },
+          { name: "Ethereum", url: icon("eth") },
+        ]}
+      >
+        <OrbitingImage
+          startAt={0}
+          images={[
+            { name: "BNB", url: icon("bnb") },
+            { name: "Solana", url: icon("sol") },
+          ]}
+        />
+        <OrbitingImage
+          startAt={0.5}
+          images={[
+            { name: "Tether", url: icon("usdt") },
+            { name: "XRP", url: icon("xrp") },
+          ]}
+        />
+      </CloudOrbit>
+    </div>
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/cloud-orbit.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop        | Type                              | Default | What it does                                                |
+| ----------- | --------------------------------- | ------- | ----------------------------------------------------------- |
+| `images`    | `{ url: string; name: string }[]` | `[]`    | Images the center cycles through. `name` is the `alt` text. |
+| `duration`  | `number`                          | `2`     | Seconds each center image stays visible.                    |
+| `size`      | `number`                          | `160`   | Width and height of the center image, in pixels.            |
+| `children`  | `ReactNode`                       | —       | Orbiting images placed around the center.                   |
+| `className` | `string`                          | —       | Classes merged onto the root and the center image.          |
+
+### OrbitingImage
+
+| Prop        | Type                              | Default | What it does                                                                   |
+| ----------- | --------------------------------- | ------- | ------------------------------------------------------------------------------ |
+| `images`    | `{ url: string; name: string }[]` | `[]`    | Images this orbit item cycles through. `name` is the `alt` text.               |
+| `duration`  | `number`                          | `2`     | Seconds each orbit image stays visible.                                        |
+| `speed`     | `number`                          | `20`    | Seconds for one full orbit.                                                    |
+| `radius`    | `number`                          | `100`   | Distance from the center, in pixels.                                           |
+| `startAt`   | `number`                          | `0`     | Start position on the ring, as a fraction of a turn. `0.25` is a quarter turn. |
+| `size`      | `number`                          | `80`    | Width and height of the orbit item, in pixels.                                 |
+| `className` | `string`                          | —       | Classes merged onto the orbit item.                                            |

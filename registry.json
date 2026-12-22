@@ -320,6 +320,58 @@
           "target": "components/ui/scroll-based-velocity.tsx"
         }
       ]
+    },
+    {
+      "name": "cloud-orbit",
+      "type": "registry:ui",
+      "title": "Cloud Orbit",
+      "description": "A center image cycles through a set while smaller images orbit around it and cycle on the same timer.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/cloud-orbit.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/cloud-orbit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cursor-cards",
+      "type": "registry:ui",
+      "title": "Cursor Cards",
+      "description": "Cards light a radial glow and a colored border that follow the pointer when it comes near.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/cursors/cursor-cards.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/cursor-cards.tsx"
+        }
+      ]
+    },
+    {
+      "name": "infinite-ribbon",
+      "type": "registry:ui",
+      "title": "Infinite Ribbon",
+      "description": "A strip of repeated content scrolls sideways in a loop, and can reverse or tilt.",
+      "files": [
+        {
+          "path": "src/components/ui/infinite-ribbon.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/infinite-ribbon.tsx"
+        }
+      ],
+      "css": {
+        "@theme inline": "--animate-infinite-ribbon: infinite-ribbon var(--ribbon-duration) linear infinite; --animate-infinite-ribbon-reverse: infinite-ribbon-reverse var(--ribbon-duration) linear infinite;",
+        "@keyframes infinite-ribbon": {
+          "0%": { "transform": "translateX(0)" },
+          "100%": { "transform": "translateX(-100%)" }
+        },
+        "@keyframes infinite-ribbon-reverse": {
+          "0%": { "transform": "translateX(-100%)" },
+          "100%": { "transform": "translateX(0)" }
+        }
+      }
     }
   ]
 }
