@@ -132,9 +132,9 @@
       "registryDependencies": ["https://ui.nhatcapdang.com/r/marquee.json"],
       "files": [
         {
-          "path": "src/components/ui/footer/footer-marquee.tsx",
+          "path": "src/components/ui/footers/footer-marquee.tsx",
           "type": "registry:ui",
-          "target": "components/ui/footer-marquee.tsx"
+          "target": "components/ui/footers/footer-marquee.tsx"
         },
         {
           "path": "src/components/ui/direction.tsx",
@@ -167,7 +167,12 @@
       "type": "registry:ui",
       "title": "Stepper",
       "description": "Import the parts, and compose them together.",
-      "dependencies": ["@base-ui/react", "@base-ui/utils", "cn", "lucide-react"],
+      "dependencies": [
+        "@base-ui/react",
+        "@base-ui/utils",
+        "cn",
+        "lucide-react"
+      ],
       "files": [
         {
           "path": "src/components/ui/stepper.tsx",

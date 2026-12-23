@@ -3,15 +3,15 @@ title: Footer marquee
 description: A footer whose giant wordmark speeds up and leans with scroll, scrubs under a drag, and slows to a crawl on hover.
 ---
 
-import { FooterMarquee } from "@/components/ui/footer/footer-marquee"
-import { FooterMarqueePreview } from "@/components/ui/footer/footer-marquee-preview"
+import { FooterMarquee } from "@/components/ui/footers/footer-marquee"
+import { FooterMarqueePreview } from "@/components/ui/footers/footer-marquee-preview"
 
 <CustomizeProvider
   name="Footer marquee"
   description="The wordmark loops, speeds up and leans with scroll, scrubs and throws when dragged, and slows to a crawl on hover. Reduced motion shows the word once, still."
   tags={["Footer", "Motion", "Scroll"]}
   related={[]}
-  source="src/components/ui/footer/footer-marquee.tsx"
+  source="src/components/ui/footers/footer-marquee.tsx"
 >
   <CardComponent hiddenLink>
     <FooterMarqueePreview />
@@ -73,7 +73,7 @@ Keep the wordmark to 5–10 letters. Pass `scrollContainer` when the page scroll
   <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
 
 ```tsx
-import { FooterMarquee } from "@/components/ui/footer-marquee"
+import { FooterMarquee } from "@/components/ui/footers/footer-marquee"
 
 export function SiteFooter() {
   return (
@@ -90,7 +90,7 @@ export function SiteFooter() {
 
   </CodeBlockTab>
   <CodeBlockTab value="Code" className="h-125" keepMounted>
-    <FileSource path="src/components/ui/footer/footer-marquee.tsx" />
+    <FileSource path="src/components/ui/footers/footer-marquee.tsx" />
   </CodeBlockTab>
 </CodeBlockTabs>
 
