@@ -19,15 +19,17 @@ export function baseOptions(
         <Image
           src="/svgs/nhat-cap-dang-text.svg"
           alt="Logo Nhat Cap Dang"
-          width={200}
-          height={50}
+          width={100}
+          height={100}
+          className="h-auto max-h-15 w-auto max-w-45"
+          loading="eager"
         />
       ),
       url: locale === i18n.defaultLanguage ? "/" : `/${locale}`,
       transparentMode: "always",
     },
     slots: {
-      languageSelect: false,
+      // languageSelect: false,
     },
     githubUrl: myProfile.github,
   }
