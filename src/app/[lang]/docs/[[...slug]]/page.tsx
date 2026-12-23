@@ -1,4 +1,6 @@
+import { Feedback } from "@/components/feedback/client"
 import { getMDXComponents } from "@/components/mdx"
+import { onPageFeedbackAction } from "@/lib/github"
 import { source } from "@/lib/source"
 import {
   DocsBody,
@@ -39,6 +41,7 @@ export default async function Page(
         familiar and I forgot to mention you, reach out and I&apos;ll fix that
         right away.
       </span>
+      <Feedback onSendAction={onPageFeedbackAction} />
     </DocsPage>
   )
 }
