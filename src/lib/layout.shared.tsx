@@ -29,7 +29,7 @@ export function baseOptions(
       transparentMode: "always",
     },
     slots: {
-      // languageSelect: false,
+      languageSelect: false,
     },
     githubUrl: myProfile.github,
   }
