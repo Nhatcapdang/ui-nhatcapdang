@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "circular-text",
+  "title": "Circular Text",
+  "description": "Letters sit on a circle and the ring spins at a constant speed.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/texts/circular-text.tsx",
+      "content": "\"use client\"\r\n\r\nimport { cn } from \"@/lib/utils\"\r\nimport { motion } from \"motion/react\"\r\nimport { useMemo } from \"react\"\r\n\r\nexport default function CircularText({\r\n  text,\r\n  spinDuration = 30,\r\n  radius = 5,\r\n  className = \"\",\r\n}: {\r\n  text: string\r\n  spinDuration?: number\r\n  radius?: number\r\n  className?: string\r\n}) {\r\n  const characters = useMemo(() => [...text], [text])\r\n  return (\r\n    <motion.div layoutId=\"circular-text\">\r\n      <motion.div\r\n        key={spinDuration}\r\n        className={cn(\r\n          \"relative mx-auto flex aspect-square h-48 origin-center cursor-pointer items-center justify-center rounded-full text-center font-bold text-foreground\",\r\n          className\r\n        )}\r\n        initial={{ rotate: 0 }}\r\n        animate={{ rotate: 360 }}\r\n        transition={{\r\n          ease: \"linear\",\r\n          duration: spinDuration,\r\n          repeat: Infinity,\r\n        }}\r\n      >\r\n        {characters.map((char, index) => {\r\n          const angle = (360 / characters.length) * index\r\n          const transform = `rotate(${angle}deg) translateY(-${radius}px)`\r\n          return (\r\n            <span\r\n              key={`${char}-${index}`}\r\n              style={{ transform, WebkitTransform: transform }}\r\n              className=\"absolute inset-0 inline-block font-medium\"\r\n            >\r\n              {char}\r\n            </span>\r\n          )\r\n        })}\r\n      </motion.div>\r\n    </motion.div>\r\n  )\r\n}\r\n",
+      "type": "registry:ui",
+      "target": "components/ui/circular-text.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hitbox",
+  "title": "Hitbox",
+  "description": "Extends the clickable area of its child so a small control is easier to hit.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/utilities/hitbox.tsx",
+      "content": "\"use client\"\n\nimport { useRender } from \"@base-ui/react/use-render\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"cn\";\nimport * as React from \"react\";\n\ntype Size = \"default\" | \"sm\" | \"lg\";\ntype DynamicSize = Size | (string & {});\n\nconst sizes: DynamicSize[] = [\"default\", \"sm\", \"lg\"];\n\nconst hitboxVariants = cva(\n  \"relative [--size-default:12px] [--size-lg:16px] [--size-sm:8px] after:absolute after:content-['']\",\n  {\n    variants: {\n      size: {\n        default: \"[--size:var(--size-default)]\",\n        sm: \"[--size:var(--size-sm)]\",\n        lg: \"[--size:var(--size-lg)]\",\n        dynamic: \"[--size:var(--size)]\",\n      },\n      position: {\n        all: \"after:inset-[calc(-1*var(--size))]\",\n        top: \"after:inset-[calc(-1*var(--size))_0_100%]\",\n        bottom: \"after:inset-[100%_0_calc(-1*var(--size))]\",\n        left: \"after:inset-[0_100%_0_calc(-1*var(--size))]\",\n        right: \"after:inset-[0_calc(-1*var(--size))_0_100%]\",\n        vertical: \"after:inset-[calc(-1*var(--size))_0]\",\n        horizontal: \"after:inset-[0_calc(-1*var(--size))]\",\n      },\n      radius: {\n        none: \"\",\n        sm: \"after:rounded-sm\",\n        md: \"after:rounded-md\",\n        lg: \"after:rounded-lg\",\n        full: \"after:rounded-full\",\n      },\n      debug: {\n        true: \"after:border after:border-dashed after:border-red-500 after:bg-red-500/20\",\n        false: \"\",\n      },\n    },\n    defaultVariants: {\n      size: \"default\",\n      position: \"all\",\n      radius: \"none\",\n      debug: false,\n    },\n  },\n);\n\ninterface HitboxProps\n  extends\n    useRender.ComponentProps<\"div\">,\n    Omit<VariantProps<typeof hitboxVariants>, \"size\"> {\n  size?: DynamicSize;\n}\n\nfunction Hitbox({\n  className,\n  style,\n  size,\n  position,\n  radius,\n  debug = false,\n  render,\n  children,\n  ...props\n}: HitboxProps) {\n  const isDynamicSize = size && !sizes.includes(size);\n\n  // Merge onto a single element child (like Radix Slot) so the ::after\n  // hit area belongs to the interactive element instead of a wrapper div\n  // that would intercept its clicks.\n  const childAsRender =\n    !render && React.isValidElement(children) ? children : undefined;\n  const renderElement = render ?? childAsRender;\n\n  return useRender({\n    props: {\n      ...props,\n      ...(childAsRender ? {} : { children }),\n      className: cn(\n        hitboxVariants({\n          size: isDynamicSize ? \"dynamic\" : (size as Size),\n          position,\n          radius,\n          debug,\n        }),\n        className,\n      ),\n      style: {\n        ...(isDynamicSize && { \"--size\": size }),\n        ...style,\n      },\n    },\n    render: renderElement,\n    state: renderElement ? {} : { slot: \"hitbox\" },\n  });\n}\n\nexport { Hitbox };\n",
+      "type": "registry:ui",
+      "target": "components/ui/hitbox.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

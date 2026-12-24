@@ -1,63 +1,75 @@
-"use client";
+"use client"
 
+import { useSound } from "@/lib/sound"
+import { tickSound } from "@/lib/sounds/tick"
+import { capturePointer, releasePointer } from "@/lib/touch"
 import {
-  type KeyboardEvent,
-  type PointerEvent,
   useCallback,
   useLayoutEffect,
   useRef,
   useState,
-} from "react";
-import { useSound } from "@/lib/sound";
-import { tickSound } from "@/lib/sounds/tick";
-import { capturePointer, releasePointer } from "@/lib/touch";
+  type KeyboardEvent,
+  type PointerEvent,
+} from "react"
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+const clamp = (v: number, lo: number, hi: number) =>
+  Math.min(hi, Math.max(lo, v))
 
 /** Nearest legal value on [min, max] for the given step. max counts as a
  * candidate when the step does not divide the range, so a pointer near the end
  * does not snap back onto the last whole step. */
-export function snapSliderValue(next: number, min: number, max: number, step: number): number {
+export function snapSliderValue(
+  next: number,
+  min: number,
+  max: number,
+  step: number
+): number {
   // Neither case has a grid to walk. An empty range has exactly one legal
   // point, and a non-positive step only needs a clamp, which also keeps the
   // division below away from zero.
-  if (!(max > min)) return min;
-  if (!(step > 0)) return clamp(next, min, max);
-  const whole = Math.floor(Number(((max - min) / step).toFixed(6)));
-  const lastWhole = Number((min + whole * step).toFixed(6));
-  const toGrid = clamp(Math.round((next - min) / step) * step + min, min, lastWhole);
+  if (!(max > min)) return min
+  if (!(step > 0)) return clamp(next, min, max)
+  const whole = Math.floor(Number(((max - min) / step).toFixed(6)))
+  const lastWhole = Number((min + whole * step).toFixed(6))
+  const toGrid = clamp(
+    Math.round((next - min) / step) * step + min,
+    min,
+    lastWhole
+  )
   const snapped =
-    lastWhole < max && Math.abs(next - max) <= Math.abs(next - toGrid) ? max : toGrid;
-  return Number(snapped.toFixed(6));
+    lastWhole < max && Math.abs(next - max) <= Math.abs(next - toGrid)
+      ? max
+      : toGrid
+  return Number(snapped.toFixed(6))
 }
 
 export interface SliderOptions {
   /** The current value, for controlled use. */
-  value?: number;
+  value?: number
   /** The initial value when uncontrolled. Default: 0 */
-  defaultValue?: number;
+  defaultValue?: number
   /** Called with the snapped value whenever a drag or key press changes it. */
-  onValueChange?: (value: number) => void;
+  onValueChange?: (value: number) => void
   /** Lowest value on the track. Default: 0 */
-  min?: number;
+  min?: number
   /** Highest value on the track. Default: 100 */
-  max?: number;
+  max?: number
   /** Increment values snap to when dragging or using arrow keys. Default: 1 */
-  step?: number;
+  step?: number
   /** Ignores pointer and keyboard input. Default: false */
-  disabled?: boolean;
+  disabled?: boolean
   /** Accessible name for the slider handle. */
-  "aria-label"?: string;
+  "aria-label"?: string
   /** Announced instead of the raw number - pass one when the value carries a
    * unit or a suffix ("72.5 kg", "35%"); a bare number needs no valueText. */
-  formatValueText?: (value: number) => string;
+  formatValueText?: (value: number) => string
   /** Play a tiny tick per step, higher toward the max. Off by default; a `SoundProvider` can mute it app-wide. */
-  sound?: boolean;
+  sound?: boolean
 }
 
 // A fast drag crosses many steps per frame; one tick per this many ms keeps
 // it a texture rather than a buzz.
-const TICK_GAP_MS = 35;
+const TICK_GAP_MS = 35
 
 /**
  * Shared value + input plumbing for slider designs: controlled/uncontrolled
@@ -76,90 +88,92 @@ export function useSlider({
   formatValueText,
   sound = false,
 }: SliderOptions) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const sliderEl = useRef<HTMLElement | null>(null);
+  const trackRef = useRef<HTMLDivElement>(null)
+  const sliderEl = useRef<HTMLElement | null>(null)
   // The state drives visuals. Move reads this ref instead, so the first
   // pointermove after pointerdown does not have to wait on a re-render.
-  const draggingRef = useRef(false);
-  const [internal, setInternal] = useState(defaultValue);
-  const [dragging, setDragging] = useState(false);
-  const controlled = value !== undefined;
+  const draggingRef = useRef(false)
+  const [internal, setInternal] = useState(defaultValue)
+  const [dragging, setDragging] = useState(false)
+  const controlled = value !== undefined
   // Collapse inverted or empty ranges and non-positive steps here, so that
   // percent, ticks and the keyboard maths never divide by zero or walk a
   // NaN grid.
-  const lo = min;
-  const hi = max > min ? max : min;
-  const stride = step > 0 ? step : 1;
-  const current = clamp(controlled ? value : internal, lo, hi);
-  const percent = hi > lo ? ((current - lo) / (hi - lo)) * 100 : 0;
+  const lo = min
+  const hi = max > min ? max : min
+  const stride = step > 0 ? step : 1
+  const current = clamp(controlled ? value : internal, lo, hi)
+  const percent = hi > lo ? ((current - lo) / (hi - lo)) * 100 : 0
 
-  const playTick = useSound(tickSound, { enabled: sound });
+  const playTick = useSound(tickSound, { enabled: sound })
   // The value the last tick answered, and when, so a commit that lands on the
   // same step stays silent.
-  const tickRef = useRef({ value: current, at: 0 });
+  const tickRef = useRef({ value: current, at: 0 })
   useLayoutEffect(() => {
-    if (!draggingRef.current) tickRef.current.value = current;
-  });
+    if (!draggingRef.current) tickRef.current.value = current
+  })
 
   const commit = useCallback(
     (next: number) => {
-      const clean = snapSliderValue(next, lo, hi, stride);
-      const tick = tickRef.current;
-      const now = performance.now();
+      const clean = snapSliderValue(next, lo, hi, stride)
+      const tick = tickRef.current
+      const now = performance.now()
       if (clean !== tick.value && now - tick.at >= TICK_GAP_MS) {
-        tick.value = clean;
-        tick.at = now;
-        playTick({ pitch: 0.85 + 0.35 * (hi > lo ? (clean - lo) / (hi - lo) : 0) });
+        tick.value = clean
+        tick.at = now
+        playTick({
+          pitch: 0.85 + 0.35 * (hi > lo ? (clean - lo) / (hi - lo) : 0),
+        })
       }
-      if (!controlled) setInternal(clean);
-      onValueChange?.(clean);
+      if (!controlled) setInternal(clean)
+      onValueChange?.(clean)
     },
-    [controlled, onValueChange, lo, hi, stride, playTick],
-  );
+    [controlled, onValueChange, lo, hi, stride, playTick]
+  )
 
   const commitFromX = useCallback(
     (clientX: number) => {
-      const rect = trackRef.current?.getBoundingClientRect();
-      if (!rect || rect.width === 0) return;
-      const ratio = clamp((clientX - rect.left) / rect.width, 0, 1);
-      commit(lo + ratio * (hi - lo));
+      const rect = trackRef.current?.getBoundingClientRect()
+      if (!rect || rect.width === 0) return
+      const ratio = clamp((clientX - rect.left) / rect.width, 0, 1)
+      commit(lo + ratio * (hi - lo))
     },
-    [commit, lo, hi],
-  );
+    [commit, lo, hi]
+  )
 
   const onPointerDown = useCallback(
     (event: PointerEvent<HTMLDivElement>) => {
-      if (disabled) return;
+      if (disabled) return
       // Start the drag first: capture is a convenience, and a browser that
       // refuses it - or a test DOM that has no pointer capture at all - must
       // not take the drag down with it.
-      draggingRef.current = true;
-      setDragging(true);
-      capturePointer(event.currentTarget, event.pointerId);
+      draggingRef.current = true
+      setDragging(true)
+      capturePointer(event.currentTarget, event.pointerId)
       // A click on the track should land keyboard focus on the handle.
-      sliderEl.current?.focus({ preventScroll: true });
-      commitFromX(event.clientX);
+      sliderEl.current?.focus({ preventScroll: true })
+      commitFromX(event.clientX)
     },
-    [disabled, commitFromX],
-  );
+    [disabled, commitFromX]
+  )
 
   const onPointerMove = useCallback(
     (event: PointerEvent<HTMLDivElement>) => {
-      if (!draggingRef.current || disabled) return;
-      commitFromX(event.clientX);
+      if (!draggingRef.current || disabled) return
+      commitFromX(event.clientX)
     },
-    [disabled, commitFromX],
-  );
+    [disabled, commitFromX]
+  )
 
   const endDrag = useCallback((event: PointerEvent<HTMLDivElement>) => {
-    releasePointer(event.currentTarget, event.pointerId);
-    draggingRef.current = false;
-    setDragging(false);
-  }, []);
+    releasePointer(event.currentTarget, event.pointerId)
+    draggingRef.current = false
+    setDragging(false)
+  }, [])
 
   const onKeyDown = useCallback(
     (event: KeyboardEvent<HTMLElement>) => {
-      if (disabled) return;
+      if (disabled) return
       const map: Record<string, number> = {
         ArrowRight: current + stride,
         ArrowUp: current + stride,
@@ -169,14 +183,14 @@ export function useSlider({
         PageDown: current - stride * 10,
         Home: lo,
         End: hi,
-      };
+      }
       if (event.key in map) {
-        event.preventDefault();
-        commit(map[event.key]);
+        event.preventDefault()
+        commit(map[event.key])
       }
     },
-    [disabled, current, stride, lo, hi, commit],
-  );
+    [disabled, current, stride, lo, hi, commit]
+  )
 
   return {
     current,
@@ -199,7 +213,7 @@ export function useSlider({
     sliderProps: {
       // Callback keeps the handle typed across button/div/motion hosts.
       ref: (node: HTMLElement | null) => {
-        sliderEl.current = node;
+        sliderEl.current = node
       },
       role: "slider" as const,
       tabIndex: disabled ? -1 : 0,
@@ -211,5 +225,5 @@ export function useSlider({
       "aria-disabled": disabled || undefined,
       onKeyDown,
     },
-  };
+  }
 }

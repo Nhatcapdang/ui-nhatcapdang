@@ -132,9 +132,9 @@
       "registryDependencies": ["https://ui.nhatcapdang.com/r/marquee.json"],
       "files": [
         {
-          "path": "src/components/ui/footer/footer-marquee.tsx",
+          "path": "src/components/ui/footers/footer-marquee.tsx",
           "type": "registry:ui",
-          "target": "components/ui/footer-marquee.tsx"
+          "target": "components/ui/footers/footer-marquee.tsx"
         },
         {
           "path": "src/components/ui/direction.tsx",
@@ -159,6 +159,407 @@
           "path": "src/hooks/use-mouse-position.ts",
           "type": "registry:hook",
           "target": "hooks/use-mouse-position.ts"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Import the parts, and compose them together.",
+      "dependencies": [
+        "@base-ui/react",
+        "@base-ui/utils",
+        "cn",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/stepper.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/stepper.tsx"
+        },
+        {
+          "path": "src/components/ui/direction.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/direction.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hitbox",
+      "type": "registry:ui",
+      "title": "Hitbox",
+      "description": "Extends the clickable area of its child so a small control is easier to hit.",
+      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+      "files": [
+        {
+          "path": "src/components/ui/utilities/hitbox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hitbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flower-menu",
+      "type": "registry:ui",
+      "title": "Flower Menu",
+      "description": "A round toggle blooms a ring of icon links, then folds them back when the menu closes.",
+      "files": [
+        {
+          "path": "src/components/ui/navigation/flower-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/flower-menu.tsx"
+        },
+        {
+          "path": "src/components/ui/navigation/flower-menu.css",
+          "type": "registry:file",
+          "target": "components/ui/flower-menu.css"
+        }
+      ]
+    },
+    {
+      "name": "fluid-tabs",
+      "type": "registry:ui",
+      "title": "Fluid Tabs",
+      "description": "A pill tab list whose selected indicator springs from tab to tab.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/navigation/fluid-tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/fluid-tabs.tsx"
+        },
+        {
+          "path": "src/components/ui/navigation/shared.ts",
+          "type": "registry:file",
+          "target": "components/ui/shared.ts"
+        }
+      ]
+    },
+    {
+      "name": "speed-dial",
+      "type": "registry:ui",
+      "title": "Speed Dial",
+      "description": "A round plus button opens a line of icon actions, then closes after a choice, an outside click, or Escape.",
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "src/components/ui/navigation/speed-dial.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/speed-dial.tsx"
+        },
+        {
+          "path": "src/components/ui/navigation/speed-dial.css",
+          "type": "registry:file",
+          "target": "components/ui/speed-dial.css"
+        }
+      ]
+    },
+    {
+      "name": "circular-text",
+      "type": "registry:ui",
+      "title": "Circular Text",
+      "description": "Letters sit on a circle and the ring spins at a constant speed.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/texts/circular-text.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/circular-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "smooth-tab",
+      "type": "registry:ui",
+      "title": "Smooth Tab",
+      "description": "A pill tab list whose indicator and panels follow a click, an arrow key, or a horizontal swipe.",
+      "dependencies": ["lucide-react", "motion"],
+      "files": [
+        {
+          "path": "src/components/ui/navigation/smooth-tab.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/smooth-tab.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover-form",
+      "type": "registry:ui",
+      "title": "Popover Form",
+      "description": "A trigger button expands into a form popover, then shows a success state after submit.",
+      "dependencies": ["lucide-react", "motion"],
+      "files": [
+        {
+          "path": "src/components/ui/popover-form.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/popover-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "highlighter",
+      "type": "registry:ui",
+      "title": "Highlighter",
+      "description": "Draws a rough-notation mark around its children, such as a highlight, underline, or circle.",
+      "dependencies": ["motion", "rough-notation"],
+      "files": [
+        {
+          "path": "src/components/ui/texts/highlighter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/highlighter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-based-velocity",
+      "type": "registry:ui",
+      "title": "Scroll Based Velocity",
+      "description": "Rows of repeated text scroll sideways, then speed up and can reverse with the page scroll velocity.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/scroll/scroll-based-velocity.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-based-velocity.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cloud-orbit",
+      "type": "registry:ui",
+      "title": "Cloud Orbit",
+      "description": "A center image cycles through a set while smaller images orbit around it and cycle on the same timer.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/cloud-orbit.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/cloud-orbit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cursor-cards",
+      "type": "registry:ui",
+      "title": "Cursor Cards",
+      "description": "Cards light a radial glow and a colored border that follow the pointer when it comes near.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/cursors/cursor-cards.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/cursor-cards.tsx"
+        }
+      ]
+    },
+    {
+      "name": "infinite-ribbon",
+      "type": "registry:ui",
+      "title": "Infinite Ribbon",
+      "description": "A strip of repeated content scrolls sideways in a loop, and can reverse or tilt.",
+      "files": [
+        {
+          "path": "src/components/ui/texts/infinite-ribbon.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/infinite-ribbon.tsx"
+        }
+      ],
+      "css": {
+        "@theme inline": "--animate-infinite-ribbon: infinite-ribbon var(--ribbon-duration) linear infinite; --animate-infinite-ribbon-reverse: infinite-ribbon-reverse var(--ribbon-duration) linear infinite;",
+        "@keyframes infinite-ribbon": {
+          "0%": { "transform": "translateX(0)" },
+          "100%": { "transform": "translateX(-100%)" }
+        },
+        "@keyframes infinite-ribbon-reverse": {
+          "0%": { "transform": "translateX(-100%)" },
+          "100%": { "transform": "translateX(0)" }
+        }
+      }
+    },
+    {
+      "name": "mines",
+      "type": "registry:ui",
+      "title": "Mines",
+      "description": "A mines board: pick tiles to find gems, each one raising the multiplier, and cash out before you hit a mine.",
+      "dependencies": [
+        "@floating-ui/dom",
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/components/motion/mines.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/mines.tsx"
+        },
+        {
+          "path": "src/components/motion/casino/game-parts.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/casino/game-parts.tsx"
+        },
+        {
+          "path": "src/components/motion/action-swap-cascade.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/action-swap-cascade.tsx"
+        },
+        {
+          "path": "src/components/motion/action-swap.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/action-swap.tsx"
+        },
+        {
+          "path": "src/components/motion/adaptive-stepper.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/adaptive-stepper.tsx"
+        },
+        {
+          "path": "src/components/motion/number-ticker.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/number-ticker.tsx"
+        },
+        {
+          "path": "src/components/motion/liquid.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/liquid.tsx"
+        },
+        {
+          "path": "src/components/motion/magnetic.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/magnetic.tsx"
+        },
+        {
+          "path": "src/components/motion/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/tooltip.tsx"
+        },
+        {
+          "path": "src/components/motion/tooltip-surface.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/tooltip-surface.tsx"
+        },
+        {
+          "path": "src/components/motion/tooltip/grace.ts",
+          "type": "registry:ui",
+          "target": "components/motion/tooltip/grace.ts"
+        },
+        {
+          "path": "src/components/motion/tooltip/positioner.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/tooltip/positioner.tsx"
+        },
+        {
+          "path": "src/components/motion/tooltip/use-position.ts",
+          "type": "registry:ui",
+          "target": "components/motion/tooltip/use-position.ts"
+        },
+        {
+          "path": "src/components/motion/button/index.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/button/index.tsx"
+        },
+        {
+          "path": "src/components/motion/button/base.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/button/base.tsx"
+        },
+        {
+          "path": "src/components/motion/button/magnetic.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/button/magnetic.tsx"
+        },
+        {
+          "path": "src/components/motion/button/metallic.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/button/metallic.tsx"
+        },
+        {
+          "path": "src/components/motion/button/stateful.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/button/stateful.tsx"
+        },
+        {
+          "path": "src/lib/dev-warn.ts",
+          "type": "registry:lib",
+          "target": "lib/dev-warn.ts"
+        },
+        {
+          "path": "src/lib/ease.ts",
+          "type": "registry:lib",
+          "target": "lib/ease.ts"
+        },
+        {
+          "path": "src/lib/game-sounds.ts",
+          "type": "registry:lib",
+          "target": "lib/game-sounds.ts"
+        },
+        {
+          "path": "src/lib/locale.tsx",
+          "type": "registry:lib",
+          "target": "lib/locale.tsx"
+        },
+        {
+          "path": "src/lib/presence-gate.tsx",
+          "type": "registry:lib",
+          "target": "lib/presence-gate.tsx"
+        },
+        {
+          "path": "src/lib/merge-refs.ts",
+          "type": "registry:lib",
+          "target": "lib/merge-refs.ts"
+        },
+        {
+          "path": "src/lib/audio-context.ts",
+          "type": "registry:lib",
+          "target": "lib/audio-context.ts"
+        },
+        {
+          "path": "src/lib/sound.tsx",
+          "type": "registry:lib",
+          "target": "lib/sound.tsx"
+        },
+        {
+          "path": "src/lib/layers.ts",
+          "type": "registry:lib",
+          "target": "lib/layers.ts"
+        },
+        {
+          "path": "src/lib/touch.ts",
+          "type": "registry:lib",
+          "target": "lib/touch.ts"
+        },
+        {
+          "path": "src/lib/sounds/engine.ts",
+          "type": "registry:lib",
+          "target": "lib/sounds/engine.ts"
+        },
+        {
+          "path": "src/lib/sounds/press.ts",
+          "type": "registry:lib",
+          "target": "lib/sounds/press.ts"
+        },
+        {
+          "path": "src/lib/hooks/use-dismiss.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-dismiss.ts"
+        },
+        {
+          "path": "src/lib/hooks/use-hover-gesture.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-hover-gesture.ts"
+        },
+        {
+          "path": "src/lib/hooks/use-tap-gesture.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-tap-gesture.ts"
+        },
+        {
+          "path": "src/lib/hooks/use-hover-capable.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-hover-capable.ts"
         }
       ]
     }

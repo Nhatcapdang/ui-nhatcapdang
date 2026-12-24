@@ -194,7 +194,7 @@
       "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
       "files": [
         {
-          "path": "src/components/ui/hitbox.tsx",
+          "path": "src/components/ui/utilities/hitbox.tsx",
           "type": "registry:ui",
           "target": "components/ui/hitbox.tsx"
         }
@@ -361,7 +361,7 @@
       "description": "A strip of repeated content scrolls sideways in a loop, and can reverse or tilt.",
       "files": [
         {
-          "path": "src/components/ui/infinite-ribbon.tsx",
+          "path": "src/components/ui/texts/infinite-ribbon.tsx",
           "type": "registry:ui",
           "target": "components/ui/infinite-ribbon.tsx"
         }
@@ -377,6 +377,191 @@
           "100%": { "transform": "translateX(0)" }
         }
       }
+    },
+    {
+      "name": "mines",
+      "type": "registry:ui",
+      "title": "Mines",
+      "description": "A mines board: pick tiles to find gems, each one raising the multiplier, and cash out before you hit a mine.",
+      "dependencies": [
+        "@floating-ui/dom",
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "src/components/motion/mines.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/mines.tsx"
+        },
+        {
+          "path": "src/components/motion/casino/game-parts.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/casino/game-parts.tsx"
+        },
+        {
+          "path": "src/components/motion/action-swap-cascade.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/action-swap-cascade.tsx"
+        },
+        {
+          "path": "src/components/motion/action-swap.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/action-swap.tsx"
+        },
+        {
+          "path": "src/components/motion/adaptive-stepper.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/adaptive-stepper.tsx"
+        },
+        {
+          "path": "src/components/motion/number-ticker.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/number-ticker.tsx"
+        },
+        {
+          "path": "src/components/motion/liquid.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/liquid.tsx"
+        },
+        {
+          "path": "src/components/motion/magnetic.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/magnetic.tsx"
+        },
+        {
+          "path": "src/components/motion/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/tooltip.tsx"
+        },
+        {
+          "path": "src/components/motion/tooltip-surface.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/tooltip-surface.tsx"
+        },
+        {
+          "path": "src/components/motion/tooltip/grace.ts",
+          "type": "registry:ui",
+          "target": "components/motion/tooltip/grace.ts"
+        },
+        {
+          "path": "src/components/motion/tooltip/positioner.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/tooltip/positioner.tsx"
+        },
+        {
+          "path": "src/components/motion/tooltip/use-position.ts",
+          "type": "registry:ui",
+          "target": "components/motion/tooltip/use-position.ts"
+        },
+        {
+          "path": "src/components/motion/button/index.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/button/index.tsx"
+        },
+        {
+          "path": "src/components/motion/button/base.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/button/base.tsx"
+        },
+        {
+          "path": "src/components/motion/button/magnetic.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/button/magnetic.tsx"
+        },
+        {
+          "path": "src/components/motion/button/metallic.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/button/metallic.tsx"
+        },
+        {
+          "path": "src/components/motion/button/stateful.tsx",
+          "type": "registry:ui",
+          "target": "components/motion/button/stateful.tsx"
+        },
+        {
+          "path": "src/lib/dev-warn.ts",
+          "type": "registry:lib",
+          "target": "lib/dev-warn.ts"
+        },
+        {
+          "path": "src/lib/ease.ts",
+          "type": "registry:lib",
+          "target": "lib/ease.ts"
+        },
+        {
+          "path": "src/lib/game-sounds.ts",
+          "type": "registry:lib",
+          "target": "lib/game-sounds.ts"
+        },
+        {
+          "path": "src/lib/locale.tsx",
+          "type": "registry:lib",
+          "target": "lib/locale.tsx"
+        },
+        {
+          "path": "src/lib/presence-gate.tsx",
+          "type": "registry:lib",
+          "target": "lib/presence-gate.tsx"
+        },
+        {
+          "path": "src/lib/merge-refs.ts",
+          "type": "registry:lib",
+          "target": "lib/merge-refs.ts"
+        },
+        {
+          "path": "src/lib/audio-context.ts",
+          "type": "registry:lib",
+          "target": "lib/audio-context.ts"
+        },
+        {
+          "path": "src/lib/sound.tsx",
+          "type": "registry:lib",
+          "target": "lib/sound.tsx"
+        },
+        {
+          "path": "src/lib/layers.ts",
+          "type": "registry:lib",
+          "target": "lib/layers.ts"
+        },
+        {
+          "path": "src/lib/touch.ts",
+          "type": "registry:lib",
+          "target": "lib/touch.ts"
+        },
+        {
+          "path": "src/lib/sounds/engine.ts",
+          "type": "registry:lib",
+          "target": "lib/sounds/engine.ts"
+        },
+        {
+          "path": "src/lib/sounds/press.ts",
+          "type": "registry:lib",
+          "target": "lib/sounds/press.ts"
+        },
+        {
+          "path": "src/lib/hooks/use-dismiss.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-dismiss.ts"
+        },
+        {
+          "path": "src/lib/hooks/use-hover-gesture.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-hover-gesture.ts"
+        },
+        {
+          "path": "src/lib/hooks/use-tap-gesture.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-tap-gesture.ts"
+        },
+        {
+          "path": "src/lib/hooks/use-hover-capable.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-hover-capable.ts"
+        }
+      ]
     }
   ]
 }
