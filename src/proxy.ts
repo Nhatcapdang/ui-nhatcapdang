@@ -6,6 +6,6 @@ export default createI18nMiddleware(i18n)
 export const config = {
   // only the docs routes, add the ones of other features here
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|manifest.webmanifest|icons/|r/|svgs/).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|manifest.webmanifest|robots.txt|sitemap.xml|og|icons/|r/|svgs/).*)",
   ],
 }

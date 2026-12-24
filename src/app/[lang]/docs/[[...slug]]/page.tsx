@@ -1,6 +1,7 @@
 import { Feedback } from "@/components/feedback/client"
 import { getMDXComponents } from "@/components/mdx"
 import { onPageFeedbackAction } from "@/lib/github"
+import { getOgImageUrl } from "@/lib/og"
 import { source } from "@/lib/source"
 import {
   DocsBody,
@@ -57,8 +58,24 @@ export async function generateMetadata(
   const page = source.getPage(params.slug, params.lang)
   if (!page) notFound()
 
+  const ogImage = getOgImageUrl(
+    page.data.title,
+    page.data.description ?? undefined
+  )
+
   return {
     title: page.data.title,
     description: page.data.description,
+    openGraph: {
+      title: page.data.title,
+      description: page.data.description,
+      images: [{ url: ogImage, width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: page.data.title,
+      description: page.data.description,
+      images: [ogImage],
+    },
   }
 }

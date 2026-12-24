@@ -5,6 +5,7 @@ import Link from "next/link"
 import { buttonVariants } from "@/components/ui/button"
 import { FAQ } from "@/components/ui/faq"
 import { baseOptions } from "@/lib/layout.shared"
+import { getOgImageUrl } from "@/lib/og"
 import { cn } from "@/lib/utils"
 import { HomeLayout } from "fumadocs-ui/layouts/home"
 import {
@@ -114,10 +115,25 @@ const presets = [
   { name: "Line", swatch: "bg-border" },
 ]
 
+const title = "Nhat Cap Dang"
+const description =
+  "Nhat Cap Dang is a web developer and designer. He is the founder of Nhat Cap Dang."
+const ogImage = getOgImageUrl(title, description)
+
 export const metadata: Metadata = {
-  title: "Nhat Cap Dang",
-  description:
-    "Nhat Cap Dang is a web developer and designer. He is the founder of Nhat Cap Dang.",
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    images: [{ url: ogImage, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [ogImage],
+  },
 }
 
 export default function Page() {
