@@ -5,7 +5,7 @@ import Link from "next/link"
 import { buttonVariants } from "@/components/ui/button"
 import { FAQ } from "@/components/ui/faq"
 import { baseOptions } from "@/lib/layout.shared"
-import { getOgImageUrl } from "@/lib/og"
+import { getShareMetadata } from "@/lib/og"
 import { cn } from "@/lib/utils"
 import { HomeLayout } from "fumadocs-ui/layouts/home"
 import {
@@ -117,23 +117,17 @@ const presets = [
 
 const title = "Nhat Cap Dang"
 const description =
-  "Nhat Cap Dang is a web developer and designer. He is the founder of Nhat Cap Dang."
-const ogImage = getOgImageUrl(title, description)
+  "Free, open-source animated React components for design engineers, built with Tailwind CSS and Motion. Perfect companion for shadcn/ui. Add them with the shadcn CLI"
 
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: {
+  ...getShareMetadata({
     title,
     description,
-    images: [{ url: ogImage, width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: [ogImage],
-  },
+    path: "/",
+    cta: "Browse components",
+  }),
 }
 
 export default function Page() {

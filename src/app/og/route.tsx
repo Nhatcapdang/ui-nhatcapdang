@@ -45,6 +45,7 @@ export async function GET(request: Request) {
   const parsed = ogQuerySchema.safeParse({
     title: searchParams.get("title") ?? undefined,
     description: searchParams.get("description") ?? undefined,
+    cta: searchParams.get("cta") ?? undefined,
   })
 
   if (!parsed.success) {
@@ -53,6 +54,7 @@ export async function GET(request: Request) {
 
   const title = parsed.data.title ?? myProfile.name
   const description = parsed.data.description ?? myProfile.description
+  const cta = parsed.data.cta ?? "Browse components"
   const fonts = await fontsPromise
 
   return new ImageResponse(
@@ -115,6 +117,23 @@ export async function GET(request: Request) {
           style={{
             display: "flex",
             position: "absolute",
+            left: 96,
+            bottom: 96,
+            alignItems: "center",
+            backgroundColor: "white",
+            color: "#0a0a0a",
+            borderRadius: 999,
+            padding: "14px 28px",
+            fontSize: 24,
+            fontWeight: 600,
+          }}
+        >
+          {cta}
+        </div>
+        <div
+          style={{
+            display: "flex",
+            position: "absolute",
             right: 96,
             bottom: 96,
             alignItems: "center",
@@ -151,7 +170,7 @@ export async function GET(request: Request) {
             justifyContent: "center",
             top: 128,
             right: 128,
-            bottom: 128,
+            bottom: 168,
             left: 128,
           }}
         >
