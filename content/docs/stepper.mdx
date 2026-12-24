@@ -10,7 +10,7 @@ import { StepperPreview } from "@/components/ui/stepper-preview"
   description="Import the parts and compose them: a list of steps, a panel for the active step, and previous and next controls."
   tags={["Steps", "Keyboard"]}
   related={[]}
-  source="src/components/ui/stepper.tsx"
+  source={["src/components/ui/stepper.tsx", "src/components/ui/direction.tsx"]}
 >
   <CardComponent hiddenLink className="p-1">
     <StepperPreview />
@@ -123,7 +123,9 @@ export function AccountStepper() {
 
   </CodeBlockTab>
   <CodeBlockTab value="Code" className="h-125" keepMounted>
-    <FileSource path="src/components/ui/stepper.tsx" />
+    <FileSource
+      path={["src/components/ui/stepper.tsx", "src/components/ui/direction.tsx"]}
+    />
   </CodeBlockTab>
 </CodeBlockTabs>
 

@@ -10,7 +10,10 @@ import { FlowerMenuPreview } from "@/components/ui/navigation/flower-menu-previe
   description="A round toggle blooms a ring of icon links, then folds them back when the menu closes."
   tags={["Navigation", "Keyboard"]}
   related={[]}
-  source="src/components/ui/navigation/flower-menu.tsx"
+  source={[
+    "src/components/ui/navigation/flower-menu.tsx",
+    "src/components/ui/navigation/flower-menu.css",
+  ]}
 >
   <CardComponent hiddenLink>
     <FlowerMenuPreview />
@@ -86,7 +89,12 @@ export function LinkMenu() {
 
   </CodeBlockTab>
   <CodeBlockTab value="Code" className="h-125" keepMounted>
-    <FileSource path="src/components/ui/navigation/flower-menu.tsx" />
+    <FileSource
+      path={[
+        "src/components/ui/navigation/flower-menu.tsx",
+        "src/components/ui/navigation/flower-menu.css",
+      ]}
+    />
   </CodeBlockTab>
 </CodeBlockTabs>
 

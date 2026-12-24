@@ -11,7 +11,7 @@ export default function Casino() {
           description="Pick tiles to find gems, each one raising the multiplier, and cash out before you hit a mine."
           tags={["Casino", "Game", "Motion"]}
           related={[]}
-          source="src/components/ui/casino/mines/index.tsx"
+          source={["src/components/ui/casino/mines/index.tsx"]}
         >
           <CardComponent>
             <MinesPreview />

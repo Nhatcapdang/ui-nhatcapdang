@@ -29,7 +29,7 @@ export default function Test() {
               description="A slide commit button."
               tags={["Buttons", "Drag", "Motion"]}
               related={["Download", "Receipt", "Fuse", "Magnetic"]}
-              source="src/components/ui/buttons/slide-commit.tsx"
+              source={["src/components/ui/buttons/slide-commit.tsx"]}
             >
               <SlideCommitPreview />
             </CustomizeProvider>
@@ -58,7 +58,7 @@ export default function Test() {
         description="Moving the pointer drops see-through images along the path. They stay put, then fade out."
         tags={["Cursors", "Images", "Motion"]}
         related={["Trailing image"]}
-        source="src/components/ui/image-trail.tsx"
+        source={["src/components/ui/image-trail.tsx"]}
       >
         <CardComponent>
           <ImageTrail className="flex h-full w-full" exit="ghost" tilt={20}>
@@ -74,7 +74,7 @@ export default function Test() {
           description="A trailing effect where the images move with the mouse."
           tags={["Cursors", "Images", "Motion"]}
           related={["Download", "Receipt", "Fuse", "Magnetic"]}
-          source="src/components/ui/cursors/trailing-image.tsx"
+          source={["src/components/ui/cursors/trailing-image.tsx"]}
         >
           <CardComponent>
             <ImageTrailingPreview />
@@ -87,7 +87,7 @@ export default function Test() {
             description="A slide commit button."
             tags={["Buttons", "Drag", "Motion"]}
             related={["Download", "Receipt", "Fuse", "Magnetic"]}
-            source="src/components/ui/buttons/slide-commit.tsx"
+            source={["src/components/ui/buttons/slide-commit.tsx"]}
           >
             <CardComponent key={index}>
               <SlideCommitPreview />
@@ -101,7 +101,7 @@ export default function Test() {
             description="A text that rotates around a circle."
             tags={["Text", "Motion"]}
             related={["Download", "Receipt", "Fuse", "Magnetic"]}
-            source="src/components/ui/texts/rotating-text.tsx"
+            source={["src/components/ui/texts/rotating-text.tsx"]}
           >
             <CardComponent>
               <RotatingText text="Nhat Cap Dang • " />

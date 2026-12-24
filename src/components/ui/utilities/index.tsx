@@ -10,7 +10,7 @@ export default function Utilities() {
         description="Extends the clickable area of its child so a small control is easier to hit. The extra area belongs to that element, so the click still lands on the control."
         tags={["Utilities", "Accessibility"]}
         related={[]}
-        source="src/components/ui/utilities/hitbox.tsx"
+        source={["src/components/ui/utilities/hitbox.tsx"]}
       >
         <CardComponent>
           <HitboxPreview />

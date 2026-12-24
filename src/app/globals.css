@@ -68,21 +68,36 @@
   --color-glass-strong-bg: var(--glass-strong-bg);
   --color-glass-border: var(--glass-border);
   --color-glass-bg: var(--glass-bg);
+
   @keyframes marquee {
-  from {
-    transform: translateX(0);}
-  to {
-    transform: translateX(calc(-100% - var(--gap, 1rem)));}}
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(calc(-100% - var(--gap, 1rem)));
+    }
+  }
+
   @keyframes marquee-vertical {
-  from {
-    transform: translateY(0);}
-  to {
-    transform: translateY(calc(-100% - var(--gap, 1rem)));}}
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(calc(-100% - var(--gap, 1rem)));
+    }
+  }
+
   @keyframes shimmer {
-  from {
-    background-position: 200% 0;}
-  to {
-    background-position: -200% 0;}}
+    from {
+      background-position: 200% 0;
+    }
+
+    to {
+      background-position: -200% 0;
+    }
+  }
 
   --animate-marquee-left: marquee-left var(--marquee-duration) linear var(--marquee-loop-count);
 
@@ -158,18 +173,28 @@
 
   --animate-infinite-ribbon: infinite-ribbon var(--ribbon-duration) linear infinite;
 
-  --animate-infinite-ribbon-reverse: infinite-ribbon-reverse var(--ribbon-duration) linear infinite
-;
+  --animate-infinite-ribbon-reverse: infinite-ribbon-reverse var(--ribbon-duration) linear infinite;
+
   @keyframes infinite-ribbon {
-  0% {
-    transform: translateX(0);}
-  100% {
-    transform: translateX(-100%);}}
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
   @keyframes infinite-ribbon-reverse {
-  0% {
-    transform: translateX(-100%);}
-  100% {
-    transform: translateX(0);}}}
+    0% {
+      transform: translateX(-100%);
+    }
+
+    100% {
+      transform: translateX(0);
+    }
+  }
+}
 
 :root {
   --background: oklch(1 0 0);
@@ -294,7 +319,7 @@
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 5px;
 }
 
 ::-webkit-scrollbar-track {
@@ -314,37 +339,38 @@
   &::-webkit-scrollbar {
     display: none;
   }
-    scrollbar-width: none;
+
+  scrollbar-width: none;
 }
 
 @utility mask-radial-fade {
-    mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
 }
 
 @utility mask-b-fade {
-    mask-image: linear-gradient(to bottom, black 60%, transparent);
+  mask-image: linear-gradient(to bottom, black 60%, transparent);
 }
 
 @utility glass {
-    background: var(--glass-bg);
-    backdrop-filter: blur(20px) saturate(160%);
-    border: 1px solid var(--glass-border);
-    box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 24px 60px -24px rgb(0 0 0 / 0.45);
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 24px 60px -24px rgb(0 0 0 / 0.45);
 }
 
 @utility glass-strong {
-    background: var(--glass-strong-bg);
-    backdrop-filter: blur(16px);
+  background: var(--glass-strong-bg);
+  backdrop-filter: blur(16px);
 }
 
 @utility glass-thin {
-    background: var(--glass-thin-bg);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--glass-border);
+  background: var(--glass-thin-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
 }
 
 @utility press {
-    transition: transform 120ms var(--ease-out);
+  transition: transform 120ms var(--ease-out);
 
   &:active {
     transform: scale(0.97);

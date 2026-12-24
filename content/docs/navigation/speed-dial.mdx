@@ -10,7 +10,10 @@ import { SpeedDialPreview } from "@/components/ui/navigation/speed-dial-preview"
   description="A round plus button opens a line of icon actions, then closes after a choice, an outside click, or Escape."
   tags={["Navigation", "Keyboard"]}
   related={["Flower Menu", "Fluid Tabs"]}
-  source="src/components/ui/navigation/speed-dial.tsx"
+  source={[
+    "src/components/ui/navigation/speed-dial.tsx",
+    "src/components/ui/navigation/speed-dial.css",
+  ]}
 >
   <CardComponent hiddenLink>
     <SpeedDialPreview />
@@ -103,7 +106,12 @@ export function NoteActions() {
 
   </CodeBlockTab>
   <CodeBlockTab value="Code" className="h-125" keepMounted>
-    <FileSource path="src/components/ui/navigation/speed-dial.tsx" />
+    <FileSource
+      path={[
+        "src/components/ui/navigation/speed-dial.tsx",
+        "src/components/ui/navigation/speed-dial.css",
+      ]}
+    />
   </CodeBlockTab>
 </CodeBlockTabs>
 

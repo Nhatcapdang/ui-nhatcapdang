@@ -10,7 +10,24 @@ import { MinesPreview } from "@/components/ui/casino/mines/mines-preview"
   description="A mines board: pick tiles to find gems, each one raising the multiplier, and cash out before you hit a mine. Each gem is numbered in pick order, an odds ring shows the chance the next pick is safe, and the round ends with a ripple reveal and a result ticket."
   tags={["Casino", "Game", "Motion"]}
   related={[]}
-  source="src/components/ui/casino/mines/index.tsx"
+  source={[
+    "src/components/ui/casino/mines/index.tsx",
+    "src/components/ui/casino/mines/game-parts.tsx",
+    "src/components/ui/casino/mines/action-swap.tsx",
+    "src/components/ui/casino/mines/action-swap-cascade.tsx",
+    "src/components/ui/casino/mines/adaptive-stepper.tsx",
+    "src/components/ui/casino/mines/number-ticker.tsx",
+    "src/components/ui/button.tsx",
+    "src/components/ui/tooltip.tsx",
+    "src/lib/dev-warn.ts",
+    "src/lib/ease.ts",
+    "src/lib/game-sounds.ts",
+    "src/lib/locale.tsx",
+    "src/lib/presence-gate.tsx",
+    "src/lib/merge-refs.ts",
+    "src/lib/audio-context.ts",
+    "src/lib/utils.ts",
+  ]}
 >
   <CardComponent hiddenLink>
     <MinesPreview />
@@ -56,7 +73,7 @@ bunx --bun shadcn@latest add @nhatcapdang/mines.json
   </CodeBlockTab>
 </CodeBlockTabs>
 
-The CLI installs `@floating-ui/dom`, `clsx`, `lucide-react`, `motion`, and `tailwind-merge`, and writes the game to `components/motion/mines.tsx` with the motion primitives it uses. It needs React 18 or 19 and Tailwind CSS v4.
+The CLI installs `motion`, `lucide-react`, `@mantine/hooks`, `@base-ui/react`, `@animate-ui/react`, `class-variance-authority`, `cn`, `clsx`, and `tailwind-merge`. It writes the Mines files, `button`, `tooltip`, and the lib helpers they import. It needs React 18 or 19 and Tailwind CSS v4.
 
 ## Usage
 
@@ -73,7 +90,7 @@ Set a mine count and start a round, then reveal tiles one at a time. Each gem ra
 "use client"
 
 import { useState } from "react"
-import { formatMultiplier, Mines } from "@/components/motion/mines"
+import { formatMultiplier, Mines } from "@/components/ui/casino/mines"
 
 export function MinesPreview() {
   const [best, setBest] = useState(0)
@@ -98,7 +115,26 @@ export function MinesPreview() {
 
   </CodeBlockTab>
   <CodeBlockTab value="Code" className="h-125" keepMounted>
-    <FileSource path="src/components/ui/casino/mines/index.tsx" />
+    <FileSource
+      path={[
+        "src/components/ui/casino/mines/index.tsx",
+        "src/components/ui/casino/mines/game-parts.tsx",
+        "src/components/ui/casino/mines/action-swap.tsx",
+        "src/components/ui/casino/mines/action-swap-cascade.tsx",
+        "src/components/ui/casino/mines/adaptive-stepper.tsx",
+        "src/components/ui/casino/mines/number-ticker.tsx",
+        "src/components/ui/button.tsx",
+        "src/components/ui/tooltip.tsx",
+        "src/lib/dev-warn.ts",
+        "src/lib/ease.ts",
+        "src/lib/game-sounds.ts",
+        "src/lib/locale.tsx",
+        "src/lib/presence-gate.tsx",
+        "src/lib/merge-refs.ts",
+        "src/lib/audio-context.ts",
+        "src/lib/utils.ts",
+      ]}
+    />
   </CodeBlockTab>
 </CodeBlockTabs>
 

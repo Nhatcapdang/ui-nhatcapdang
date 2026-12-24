@@ -40,3 +40,12 @@ export async function readSourceFile(filePath: string) {
 
   return readFile(absolute, "utf8")
 }
+
+export async function readSourceFiles(filePaths: string[]) {
+  return Promise.all(
+    filePaths.map(async (filePath) => ({
+      path: filePath,
+      content: await readSourceFile(filePath),
+    }))
+  )
+}

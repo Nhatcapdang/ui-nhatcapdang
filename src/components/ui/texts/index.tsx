@@ -13,7 +13,7 @@ export default function Texts() {
         description="Letters sit on a circle and the ring spins at a constant speed."
         tags={["Texts", "Motion"]}
         related={["Rotating Text"]}
-        source="src/components/ui/texts/circular-text.tsx"
+        source={["src/components/ui/texts/circular-text.tsx"]}
       >
         <CardComponent>
           <CircularTextPreview />
@@ -24,7 +24,7 @@ export default function Texts() {
         description="Draws a rough-notation mark around its children, such as a highlight, underline, or circle."
         tags={["Texts", "Motion"]}
         related={["Circular Text"]}
-        source="src/components/ui/texts/highlighter-preview.tsx"
+        source={["src/components/ui/texts/highlighter-preview.tsx"]}
       >
         <CardComponent>
           <HighlighterPreview />
@@ -35,7 +35,7 @@ export default function Texts() {
         description="A strip of repeated content scrolls sideways in a loop, and can reverse or tilt."
         tags={["Texts", "Motion"]}
         related={["Circular Text"]}
-        source="src/components/ui/texts/infinite-ribbon.tsx"
+        source={["src/components/ui/texts/infinite-ribbon.tsx"]}
       >
         <CardComponent>
           <InfiniteRibbonPreview />
@@ -46,7 +46,7 @@ export default function Texts() {
         description="Letters rotate around a center point."
         tags={["Texts", "Motion"]}
         related={["Circular Text"]}
-        source="src/components/ui/texts/rotating-text.tsx"
+        source={["src/components/ui/texts/rotating-text.tsx"]}
       >
         <CardComponent>
           <RotatingTextPreview />

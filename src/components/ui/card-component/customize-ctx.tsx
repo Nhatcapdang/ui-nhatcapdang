@@ -181,7 +181,7 @@ interface CustomizeContextValue {
   description: string
   tags: readonly string[]
   related: readonly string[]
-  source?: string
+  source?: readonly string[]
 }
 
 const CustomizeContext = createContext<CustomizeContextValue | null>(null)
@@ -207,7 +207,7 @@ export function CustomizeProvider({
   description: string
   tags: readonly string[]
   related: readonly string[]
-  source?: string
+  source?: readonly string[]
 }) {
   const [store] = useState(() => createCustomizeStore())
   const value = useMemo(

@@ -11,7 +11,7 @@ export default function Footers() {
           description="The wordmark loops, speeds up and leans with scroll, scrubs and throws when dragged, and slows to a crawl on hover. Reduced motion shows the word once, still."
           tags={["Footer", "Motion", "Scroll"]}
           related={[]}
-          source="src/components/ui/footers/footer-marquee.tsx"
+          source={["src/components/ui/footers/footer-marquee.tsx"]}
         >
           <CardComponent>
             <FooterMarqueePreview />

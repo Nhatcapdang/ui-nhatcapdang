@@ -12,7 +12,7 @@ export default function Cursors() {
           description="A set of cards with a cursor effect."
           tags={["Cursors", "Motion"]}
           related={[]}
-          source="src/components/ui/cursors/cursor-cards.tsx"
+          source={["src/components/ui/cursors/cursor-cards.tsx"]}
         >
           <CardComponent>
             <CursorCardsPreview />
@@ -25,7 +25,7 @@ export default function Cursors() {
           description="A trail of images follows the pointer, fading and scaling as it moves."
           tags={["Cursors", "Motion"]}
           related={[]}
-          source="src/components/ui/cursors/trailing-image.tsx"
+          source={["src/components/ui/cursors/trailing-image.tsx"]}
         >
           <CardComponent>
             <TrailingImagePreview />

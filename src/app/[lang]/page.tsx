@@ -460,8 +460,10 @@ export function Example() {
                   <Image
                     src="/svgs/nhat-cap-dang-text.svg"
                     alt="Logo Nhat Cap Dang"
-                    width={200}
-                    height={50}
+                    width={100}
+                    height={100}
+                    className="h-auto max-h-15 w-auto max-w-45"
+                    loading="eager"
                   />
                 </p>
                 <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">

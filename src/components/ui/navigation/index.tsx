@@ -13,7 +13,7 @@ export default function Navigation() {
         description="A flower menu is a navigation menu that uses a flower-shaped design to display links."
         tags={["Navigation", "Menu"]}
         related={["Smooth Tab"]}
-        source="src/components/ui/navigation/flower-menu.tsx"
+        source={["src/components/ui/navigation/flower-menu.tsx"]}
       >
         <CardComponent>
           <FlowerMenuPreview />
@@ -24,7 +24,7 @@ export default function Navigation() {
         description="A fluid tabs is a navigation menu that uses a fluid design to display links."
         tags={["Navigation", "Tabs"]}
         related={["Smooth Tab"]}
-        source="src/components/ui/navigation/fluid-tabs.tsx"
+        source={["src/components/ui/navigation/fluid-tabs.tsx"]}
       >
         <CardComponent>
           <FluidTabsPreview />
@@ -35,7 +35,7 @@ export default function Navigation() {
         description="A smooth tab is a navigation menu that uses a smooth design to display links."
         tags={["Navigation", "Tab"]}
         related={["Flower Menu"]}
-        source="src/components/ui/navigation/smooth-tab.tsx"
+        source={["src/components/ui/navigation/smooth-tab.tsx"]}
       >
         <CardComponent>
           <SmoothTabPreview />
@@ -46,7 +46,7 @@ export default function Navigation() {
         description="A speed dial is a navigation menu that uses a speed dial design to display links."
         tags={["Navigation", "Speed Dial"]}
         related={["Smooth Tab"]}
-        source="src/components/ui/navigation/speed-dial.tsx"
+        source={["src/components/ui/navigation/speed-dial.tsx"]}
       >
         <CardComponent>
           <SpeedDialPreview />

@@ -11,7 +11,10 @@ import { FooterMarqueePreview } from "@/components/ui/footers/footer-marquee-pre
   description="The wordmark loops, speeds up and leans with scroll, scrubs and throws when dragged, and slows to a crawl on hover. Reduced motion shows the word once, still."
   tags={["Footer", "Motion", "Scroll"]}
   related={[]}
-  source="src/components/ui/footers/footer-marquee.tsx"
+  source={[
+    "src/components/ui/footers/footer-marquee.tsx",
+    "src/components/ui/marquee.tsx",
+  ]}
 >
   <CardComponent hiddenLink>
     <FooterMarqueePreview />
@@ -90,7 +93,12 @@ export function SiteFooter() {
 
   </CodeBlockTab>
   <CodeBlockTab value="Code" className="h-125" keepMounted>
-    <FileSource path="src/components/ui/footers/footer-marquee.tsx" />
+    <FileSource
+      path={[
+        "src/components/ui/footers/footer-marquee.tsx",
+        "src/components/ui/marquee.tsx",
+      ]}
+    />
   </CodeBlockTab>
 </CodeBlockTabs>
 

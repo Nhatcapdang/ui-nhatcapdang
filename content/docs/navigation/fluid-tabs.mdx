@@ -10,7 +10,10 @@ import { FluidTabsPreview } from "@/components/ui/navigation/fluid-tabs-preview"
   description="A pill tab list whose selected indicator springs from tab to tab."
   tags={["Navigation", "Keyboard", "Motion"]}
   related={["Flower Menu"]}
-  source="src/components/ui/navigation/fluid-tabs.tsx"
+  source={[
+    "src/components/ui/navigation/fluid-tabs.tsx",
+    "src/components/ui/navigation/shared.ts",
+  ]}
 >
   <CardComponent hiddenLink>
     <FluidTabsPreview />
@@ -93,7 +96,12 @@ export function SectionTabs() {
 
   </CodeBlockTab>
   <CodeBlockTab value="Code" className="h-125" keepMounted>
-    <FileSource path="src/components/ui/navigation/fluid-tabs.tsx" />
+    <FileSource
+      path={[
+        "src/components/ui/navigation/fluid-tabs.tsx",
+        "src/components/ui/navigation/shared.ts",
+      ]}
+    />
   </CodeBlockTab>
 </CodeBlockTabs>
 

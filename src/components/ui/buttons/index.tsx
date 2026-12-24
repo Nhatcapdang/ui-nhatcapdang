@@ -10,7 +10,7 @@ export default function Buttons() {
         description="A button that slides to commit."
         tags={["Buttons", "Motion"]}
         related={[]}
-        source="src/components/ui/buttons/slide-commit.tsx"
+        source={["src/components/ui/buttons/slide-commit.tsx"]}
       >
         <CardComponent>
           <SlideCommitPreview />
