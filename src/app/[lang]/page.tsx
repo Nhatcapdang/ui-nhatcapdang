@@ -118,9 +118,6 @@ export const metadata: Metadata = {
   title: "Nhat Cap Dang",
   description:
     "Nhat Cap Dang is a web developer and designer. He is the founder of Nhat Cap Dang.",
-  icons: {
-    icon: "/svgs/nhat-cap-dang.ico",
-  },
 }
 
 export default function Page() {

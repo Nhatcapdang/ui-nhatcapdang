@@ -9,6 +9,7 @@
   "x": "https://x.com/jk81123797",
   "domain": "https://nhatcapdang.com",
   "ui-domain": "https://ui.nhatcapdang.com",
-  "logo_text": "/public/svgs/nhat-cap-dang-text.svg",
-  "logo_icon": "/public/svgs/nhat-cap-dang.svg"
+  "logo_text": "/svgs/nhat-cap-dang-text.svg",
+  "logo_icon": "/svgs/nhat-cap-dang.svg",
+  "description": "Free, open-source shadcn/ui components and in-house primitives for building production-ready React apps faster."
 }
