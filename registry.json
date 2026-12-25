@@ -476,6 +476,33 @@
           "target": "lib/utils.ts"
         }
       ]
+    },
+    {
+      "name": "magnetic-text",
+      "type": "registry:ui",
+      "title": "Magnetic Text",
+      "description": "Hovering the word grows a circle that follows the pointer and reveals a second word inside it.",
+      "files": [
+        {
+          "path": "src/components/ui/cursors/magnetic-text.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/magnetic-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inverted-cursor",
+      "type": "registry:ui",
+      "title": "Inverted Cursor",
+      "description": "A circle follows the pointer and inverts the colors underneath it, while the native cursor stays hidden.",
+      "dependencies": ["@mantine/hooks"],
+      "files": [
+        {
+          "path": "src/components/ui/cursors/inverted-cursor.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/inverted-cursor.tsx"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,95 @@
+---
+title: Inverted Cursor
+description: A circle follows the pointer and inverts the colors underneath it, while the native cursor stays hidden.
+---
+
+import { InvertedCursorPreview } from "@/components/ui/cursors/inverted-cursor-preview"
+
+<CustomizeProvider
+  name="Inverted Cursor"
+  description="A circle follows the pointer and inverts the colors underneath it, while the native cursor stays hidden."
+  tags={["Cursors"]}
+  related={["Cursor Cards", "Trailing Image", "Magnetic Text"]}
+  source={["src/components/ui/cursors/inverted-cursor.tsx"]}
+>
+  <CardComponent hiddenLink>
+    <InvertedCursorPreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add @nhatcapdang/inverted-cursor.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add @nhatcapdang/inverted-cursor.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add @nhatcapdang/inverted-cursor.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add @nhatcapdang/inverted-cursor.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `@mantine/hooks` and writes `components/ui/inverted-cursor.tsx`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Mount `InvertedCursor` once. The circle follows the pointer across the page, inverts the colors underneath with `mix-blend-difference`, and hides the native cursor. With reduced motion, the circle jumps to the pointer instead of easing after it.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { InvertedCursor } from "@/components/ui/inverted-cursor"
+
+export function PageCursor() {
+  return (
+    <>
+      <InvertedCursor size={60} />
+      <main>Move the pointer across the page.</main>
+    </>
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/cursors/inverted-cursor.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop   | Type     | Default | What it does                          |
+| ------ | -------- | ------- | ------------------------------------- |
+| `size` | `number` | `60`    | Diameter of the circle, in pixels.    |

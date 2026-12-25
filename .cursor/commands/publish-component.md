@@ -27,7 +27,7 @@ Read the component. Add one item to `registry.json`, or update the item when `na
   "name": "{name}",
   "type": "registry:ui",
   "title": "{title}",
-  "description": "One sentence from the component's own doc comment.",
+  "description": "One sentence from the component's own doc comment. focus search engines read it to learn which URLs they may crawl",
   "dependencies": ["package-a", "package-b"],
   "registryDependencies": ["https://ui.nhatcapdang.com/r/{name}.json"],
   "files": [

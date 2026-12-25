@@ -1,0 +1,92 @@
+---
+title: Magnetic Text
+description: Hovering the word grows a circle that follows the pointer and reveals a second word inside it.
+---
+
+import { MagneticTextPreview } from "@/components/ui/cursors/magnetic-text-preview"
+
+<CustomizeProvider
+  name="Magnetic Text"
+  description="Hovering the word grows a circle that follows the pointer and reveals a second word inside it."
+  tags={["Cursors"]}
+  related={["Cursor Cards", "Trailing Image", "Inverted Cursor"]}
+  source={["src/components/ui/cursors/magnetic-text.tsx"]}
+>
+  <CardComponent hiddenLink>
+    <MagneticTextPreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add @nhatcapdang/magnetic-text.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add @nhatcapdang/magnetic-text.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add @nhatcapdang/magnetic-text.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add @nhatcapdang/magnetic-text.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI writes `components/ui/magnetic-text.tsx`. The component reads `cn` from `@/lib/utils`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Move the pointer onto the word. A circle grows from the pointer, eases after it, and shows `hoverText` inside the circle. Leaving the word shrinks the circle and hides the native cursor only while the pointer is over the text.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { MagneticText } from "@/components/ui/magnetic-text"
+
+export function HeroWord() {
+  return <MagneticText hoverText="EXPLORE" text="CREATIVE" />
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/cursors/magnetic-text.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop        | Type     | Default      | What it does                                      |
+| ----------- | -------- | ------------ | ------------------------------------------------- |
+| `text`      | `string` | `"CREATIVE"` | Word shown at rest.                               |
+| `hoverText` | `string` | `"EXPLORE"`  | Word revealed inside the circle while hovering.   |
+| `className` | `string` | —            | Classes merged onto the text container.           |
