@@ -8,7 +8,7 @@ export default function Footers() {
       <div className="col-span-3">
         <CustomizeProvider
           name="Footer Marquee"
-          description="The wordmark loops, speeds up and leans with scroll, scrubs and throws when dragged, and slows to a crawl on hover. Reduced motion shows the word once, still."
+          description="The wordmark loops, speeds up and leans with scroll, scrubs and throws when dragged, and slows to a crawl on hover. Reduced motion shows the word once, still. UI Nhatcapdang."
           tags={["Footers", "Motion", "Scroll"]}
           related={[]}
           source={["src/components/ui/footers/footer-marquee.tsx"]}

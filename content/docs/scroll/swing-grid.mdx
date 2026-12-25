@@ -1,13 +1,13 @@
 ---
 title: Swing Grid
-description: Columns and rows drift apart as you scroll, and the columns tilt with the scroll, then spring upright.
+description: Columns and rows drift apart as you scroll, and the columns tilt with the scroll, then spring upright. UI Nhatcapdang.
 ---
 
 import { SwingGridPreview } from "@/components/ui/scroll/swing-grid-preview"
 
 <CustomizeProvider
   name="Swing Grid"
-  description="Columns travel vertically and rows travel sideways as you scroll. The columns tilt with scroll speed and spring back upright when the scroll stops. Scrolling up reverses the swing. Reduced motion holds the grid still."
+  description="Columns travel vertically and rows travel sideways as you scroll. The columns tilt with scroll speed and spring back upright when the scroll stops. Scrolling up reverses the swing. Reduced motion holds the grid still. UI Nhatcapdang."
   tags={["Scroll", "Images", "Motion"]}
   related={["Scroll Reel", "Name Reel", "Scroll Based Velocity"]}
   source={["src/components/ui/scroll/swing-grid.tsx"]}
@@ -67,7 +67,7 @@ Scroll the page. Neighboring columns move vertically in opposite directions, and
     <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
     <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
   </CodeBlockTabsList>
-  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
 
 ```tsx
 import { SwingGrid } from "@/components/ui/swing-grid"
@@ -99,15 +99,15 @@ export function Lookbook() {
 
 ## Props
 
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `images` | `string[]` | sample portraits | Portrait URLs. They repeat to fill the grid. |
-| `columns` | `number` | `3` | Column count. |
-| `rows` | `number` | `5` | Portraits stacked in each column. |
-| `length` | `number` | `3` | Stage-heights of scroll for one pass. |
-| `tilt` | `number` | `12` | Peak column tilt, in degrees, while scrolling. |
-| `columnSwing` | `number` | `72` | How far a column travels vertically, in pixels. |
-| `rowSwing` | `number` | `36` | How far a row travels sideways, in pixels. |
-| `contained` | `boolean` | `false` | Scroll inside the component instead of the page. |
-| `label` | `string` | a scroll hint | Accessible name for the grid. |
-| `className` | `string` | — | Classes merged onto the root. |
+| Prop          | Type       | Default          | What it does                                     |
+| ------------- | ---------- | ---------------- | ------------------------------------------------ |
+| `images`      | `string[]` | sample portraits | Portrait URLs. They repeat to fill the grid.     |
+| `columns`     | `number`   | `3`              | Column count.                                    |
+| `rows`        | `number`   | `5`              | Portraits stacked in each column.                |
+| `length`      | `number`   | `3`              | Stage-heights of scroll for one pass.            |
+| `tilt`        | `number`   | `12`             | Peak column tilt, in degrees, while scrolling.   |
+| `columnSwing` | `number`   | `72`             | How far a column travels vertically, in pixels.  |
+| `rowSwing`    | `number`   | `36`             | How far a row travels sideways, in pixels.       |
+| `contained`   | `boolean`  | `false`          | Scroll inside the component instead of the page. |
+| `label`       | `string`   | a scroll hint    | Accessible name for the grid.                    |
+| `className`   | `string`   | —                | Classes merged onto the root.                    |

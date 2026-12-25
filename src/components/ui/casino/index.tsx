@@ -8,7 +8,7 @@ export default function Casino() {
       <div className="lg:col-span-2">
         <CustomizeProvider
           name="Mines"
-          description="Pick tiles to find gems, each one raising the multiplier, and cash out before you hit a mine."
+          description="Pick tiles to find gems, each one raising the multiplier, and cash out before you hit a mine. UI Nhatcapdang."
           tags={["Casino", "Game", "Keyboard", "Motion"]}
           related={[]}
           source={["src/components/ui/casino/mines/index.tsx"]}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-export const ogSiteName = "Nhat Cap Dang"
+export const ogSiteName = "Nhatcapdang"
 
 export function getOgImageUrl(
   title: string,

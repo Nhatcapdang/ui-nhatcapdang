@@ -7,7 +7,7 @@ export default function Buttons() {
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <CustomizeProvider
         name="Slide Commit"
-        description="A button that slides to commit."
+        description="A button that slides to commit. UI Nhatcapdang."
         tags={["Buttons", "Drag", "Keyboard", "Motion"]}
         related={[]}
         source={["src/components/ui/buttons/slide-commit.tsx"]}

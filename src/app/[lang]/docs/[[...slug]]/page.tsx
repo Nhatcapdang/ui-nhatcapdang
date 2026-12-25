@@ -51,7 +51,7 @@ export default async function Page(
       </DocsBody>
       <span className="text-sm text-foreground/40">
         <b>💡Keep in mind: </b>
-        Some components on this site are inspired by or recreated from existing
+        Some Nhatcapdang components are inspired by or recreated from existing
         work across the web. I&apos;m not here to take credit; just to learn,
         experiment, and sometimes push things a bit further. If something looks
         familiar and I forgot to mention you, reach out and I&apos;ll fix that
@@ -73,12 +73,18 @@ export async function generateMetadata(
   const page = source.getPage(params.slug, params.lang)
   if (!page) notFound()
 
+  const rawDescription =
+    page.data.description ?? "Nhatcapdang UI documentation."
+  const description = /nhatcapdang/i.test(rawDescription)
+    ? rawDescription
+    : `${rawDescription} UI Nhatcapdang.`
+
   return {
     title: page.data.title,
-    description: page.data.description,
+    description,
     ...getShareMetadata({
-      title: page.data.title,
-      description: page.data.description ?? undefined,
+      title: `${page.data.title} | Nhatcapdang`,
+      description,
       path: page.url,
       type: "article",
       cta: "Read the docs",

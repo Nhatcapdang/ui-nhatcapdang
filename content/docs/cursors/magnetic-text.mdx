@@ -1,13 +1,13 @@
 ---
 title: Magnetic Text
-description: Hovering the word grows a circle that follows the pointer and reveals a second word inside it.
+description: Hovering the word grows a circle that follows the pointer and reveals a second word inside it. UI Nhatcapdang.
 ---
 
 import { MagneticTextPreview } from "@/components/ui/cursors/magnetic-text-preview"
 
 <CustomizeProvider
   name="Magnetic Text"
-  description="Hovering the word grows a circle that follows the pointer and reveals a second word inside it."
+  description="Hovering the word grows a circle that follows the pointer and reveals a second word inside it. UI Nhatcapdang."
   tags={["Cursors"]}
   related={["Cursor Cards", "Trailing Image", "Inverted Cursor"]}
   source={["src/components/ui/cursors/magnetic-text.tsx"]}
@@ -67,7 +67,7 @@ Move the pointer onto the word. A circle grows from the pointer, eases after it,
     <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
     <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
   </CodeBlockTabsList>
-  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
 
 ```tsx
 import { MagneticText } from "@/components/ui/magnetic-text"
@@ -85,8 +85,8 @@ export function HeroWord() {
 
 ## Props
 
-| Prop        | Type     | Default      | What it does                                      |
-| ----------- | -------- | ------------ | ------------------------------------------------- |
-| `text`      | `string` | `"CREATIVE"` | Word shown at rest.                               |
-| `hoverText` | `string` | `"EXPLORE"`  | Word revealed inside the circle while hovering.   |
-| `className` | `string` | —            | Classes merged onto the text container.           |
+| Prop        | Type     | Default      | What it does                                    |
+| ----------- | -------- | ------------ | ----------------------------------------------- |
+| `text`      | `string` | `"CREATIVE"` | Word shown at rest.                             |
+| `hoverText` | `string` | `"EXPLORE"`  | Word revealed inside the circle while hovering. |
+| `className` | `string` | —            | Classes merged onto the text container.         |

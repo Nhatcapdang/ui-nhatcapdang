@@ -7,7 +7,7 @@ export default function Finance() {
     <div className="grid grid-cols-1 gap-4">
       <CustomizeProvider
         name="Credit Card"
-        description="A payment card that tilts toward the pointer and flips to the back when clicked."
+        description="A payment card that tilts toward the pointer and flips to the back when clicked. UI Nhatcapdang."
         tags={["Finance", "Keyboard", "Motion"]}
         related={[]}
         source={[

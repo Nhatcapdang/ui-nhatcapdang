@@ -11,7 +11,7 @@
   "ui-domain": "https://ui.nhatcapdang.com",
   "logo_text": "/svgs/nhat-cap-dang-text.svg",
   "logo_icon": "/svgs/nhat-cap-dang.svg",
-  "description": "Free, open-source shadcn/ui components and in-house primitives for building production-ready React apps faster.",
+  "description": "Nhatcapdang UI is a free, open-source library of animated React components for design engineers, built with Tailwind CSS, Motion, and shadcn/ui.",
   "owner": "Nhatcapdang",
   "repo": "ui-nhatcapdang"
 }

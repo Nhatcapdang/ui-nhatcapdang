@@ -1,13 +1,13 @@
 ---
 title: Inverted Cursor
-description: A circle follows the pointer and inverts the colors underneath it, while the native cursor stays hidden.
+description: A circle follows the pointer and inverts the colors underneath it, while the native cursor stays hidden. UI Nhatcapdang.
 ---
 
 import { InvertedCursorPreview } from "@/components/ui/cursors/inverted-cursor-preview"
 
 <CustomizeProvider
   name="Inverted Cursor"
-  description="A circle follows the pointer and inverts the colors underneath it, while the native cursor stays hidden."
+  description="A circle follows the pointer and inverts the colors underneath it, while the native cursor stays hidden. UI Nhatcapdang."
   tags={["Cursors", "Motion"]}
   related={["Cursor Cards", "Trailing Image", "Magnetic Text"]}
   source={["src/components/ui/cursors/inverted-cursor.tsx"]}
@@ -67,7 +67,7 @@ Mount `InvertedCursor` once. The circle follows the pointer across the page, inv
     <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
     <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
   </CodeBlockTabsList>
-  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
 
 ```tsx
 import { InvertedCursor } from "@/components/ui/inverted-cursor"
@@ -90,6 +90,6 @@ export function PageCursor() {
 
 ## Props
 
-| Prop   | Type     | Default | What it does                          |
-| ------ | -------- | ------- | ------------------------------------- |
-| `size` | `number` | `60`    | Diameter of the circle, in pixels.    |
+| Prop   | Type     | Default | What it does                       |
+| ------ | -------- | ------- | ---------------------------------- |
+| `size` | `number` | `60`    | Diameter of the circle, in pixels. |

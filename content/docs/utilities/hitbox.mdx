@@ -1,13 +1,13 @@
 ---
 title: Hitbox
-description: Extends the clickable area of its child so a small control is easier to hit.
+description: Extends the clickable area of its child so a small control is easier to hit. UI Nhatcapdang.
 ---
 
 import { HitboxPreview } from "@/components/ui/utilities/hitbox-preview"
 
 <CustomizeProvider
   name="Hitbox"
-  description="Extends the clickable area of its child so a small control is easier to hit. The extra area belongs to that element, so the click still lands on the control."
+  description="Extends the clickable area of its child so a small control is easier to hit. The extra area belongs to that element, so the click still lands on the control. UI Nhatcapdang."
   tags={["Utilities", "Accessibility"]}
   related={[]}
   source={["src/components/ui/hitbox.tsx"]}
@@ -67,7 +67,7 @@ Wrap one interactive element. The extra area is an `::after` on that element, so
     <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
     <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
   </CodeBlockTabsList>
-  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
 
 ```tsx
 import { Checkbox } from "@/components/ui/checkbox"
@@ -86,7 +86,7 @@ export function CloseButton() {
 
   </CodeBlockTab>
   <CodeBlockTab value="Code" className="h-125" keepMounted>
-    <FileSource path="src/components/ui/hitbox.tsx" />
+    <FileSource path="src/components/ui/utilities/hitbox.tsx" />
   </CodeBlockTab>
 </CodeBlockTabs>
 

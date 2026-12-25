@@ -1,13 +1,13 @@
 ---
 title: Scroll Reel
-description: Scrolling down walks a diagonal of prints and a line of names forward. Scrolling up runs them back.
+description: Scrolling down walks a diagonal of prints and a line of names forward. Scrolling up runs them back. UI Nhatcapdang.
 ---
 
 import { ScrollReelPreview } from "@/components/ui/scroll/scroll-reel-preview"
 
 <CustomizeProvider
   name="Scroll Reel"
-  description="Scrolling down walks a diagonal of prints and a line of names forward. Scrolling up runs them back. The name at the center turns gold. Reduced motion holds a still frame."
+  description="Scrolling down walks a diagonal of prints and a line of names forward. Scrolling up runs them back. The name at the center turns gold. Reduced motion holds a still frame. UI Nhatcapdang."
   tags={["Scroll", "Images", "Motion"]}
   related={["Name Reel", "Swing Grid", "Scroll Based Velocity"]}
   source={[
@@ -70,7 +70,7 @@ Scroll the page. The sticky stage stays put while the prints and names move with
     <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
     <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
   </CodeBlockTabsList>
-  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
 
 ```tsx
 import { ScrollReel } from "@/components/ui/scroll-reel"
@@ -109,16 +109,16 @@ export function Cast() {
 
 ## Props
 
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `items` | `{ name: string; src: string; tilt?: number }[]` | sample cast | Prints and the names that move with them. |
-| `length` | `number` | `3` | Stage-heights of scroll for one full pass. |
-| `photo` | `number` | `0.34` | Print size as a fraction of the shorter side. |
-| `contained` | `boolean` | `false` | Scroll inside the component instead of the page. |
-| `behind` | `boolean` | `true` | Draw the prints behind the names. |
-| `perspective` | `number` | `800` | Perspective depth in pixels. |
-| `rotateX` | `number` | `18` | Tilt at the start of the scroll. It swings to the opposite angle by the end. |
-| `rotateY` | `number` | `-22` | Turn at the start of the scroll. It swings to the opposite angle by the end. |
-| `rotateZ` | `number` | `0` | Extra spin added to each print's own tilt, in degrees. |
-| `label` | `string` | a scroll hint | Accessible name for the reel. |
-| `className` | `string` | — | Classes merged onto the root. |
+| Prop          | Type                                             | Default       | What it does                                                                 |
+| ------------- | ------------------------------------------------ | ------------- | ---------------------------------------------------------------------------- |
+| `items`       | `{ name: string; src: string; tilt?: number }[]` | sample cast   | Prints and the names that move with them.                                    |
+| `length`      | `number`                                         | `3`           | Stage-heights of scroll for one full pass.                                   |
+| `photo`       | `number`                                         | `0.34`        | Print size as a fraction of the shorter side.                                |
+| `contained`   | `boolean`                                        | `false`       | Scroll inside the component instead of the page.                             |
+| `behind`      | `boolean`                                        | `true`        | Draw the prints behind the names.                                            |
+| `perspective` | `number`                                         | `800`         | Perspective depth in pixels.                                                 |
+| `rotateX`     | `number`                                         | `18`          | Tilt at the start of the scroll. It swings to the opposite angle by the end. |
+| `rotateY`     | `number`                                         | `-22`         | Turn at the start of the scroll. It swings to the opposite angle by the end. |
+| `rotateZ`     | `number`                                         | `0`           | Extra spin added to each print's own tilt, in degrees.                       |
+| `label`       | `string`                                         | a scroll hint | Accessible name for the reel.                                                |
+| `className`   | `string`                                         | —             | Classes merged onto the root.                                                |

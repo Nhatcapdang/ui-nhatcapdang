@@ -11,8 +11,13 @@ import { Geist, Geist_Mono } from "next/font/google"
 
 export const metadata: Metadata = {
   metadataBase: new URL(myProfile["ui-domain"]),
+  title: {
+    default: "Nhatcapdang UI",
+    template: "%s | Nhatcapdang",
+  },
+  description: myProfile.description,
   ...getShareMetadata({
-    title: "Nhat Cap Dang",
+    title: "Nhatcapdang UI",
     description: myProfile.description,
     path: "/",
   }),

@@ -1,13 +1,13 @@
 ---
 title: Tilt
-description: A surface that tilts in 3D toward the pointer and settles flat when the pointer leaves.
+description: A surface that tilts in 3D toward the pointer and settles flat when the pointer leaves. UI Nhatcapdang.
 ---
 
 import { TiltPreview } from "@/components/ui/interactive/tilt-preview"
 
 <CustomizeProvider
   name="Tilt"
-  description="A surface that tilts in 3D toward the pointer and settles flat when the pointer leaves."
+  description="A surface that tilts in 3D toward the pointer and settles flat when the pointer leaves. UI Nhatcapdang."
   tags={["Interactive", "Motion"]}
   related={["Spotlight"]}
   source={["src/components/ui/interactive/tilt.tsx"]}
@@ -67,7 +67,7 @@ Wrap content in `Tilt`. Move the pointer over it and the surface rotates in 3D t
     <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
     <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
   </CodeBlockTabsList>
-  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
 
 ```tsx
 import { Tilt } from "@/components/ui/tilt"
@@ -89,11 +89,11 @@ export function TiltCard() {
 
 ## Props
 
-| Prop             | Type            | Default | What it does                                                         |
-| ---------------- | --------------- | ------- | -------------------------------------------------------------------- |
-| `children`       | `ReactNode`     | —       | Content that tilts with the pointer.                                 |
-| `rotationFactor` | `number`        | `15`    | Maximum tilt, in degrees.                                            |
-| `isRevese`       | `boolean`       | `false` | Reverses the tilt direction.                                         |
-| `springOptions`  | `SpringOptions` | —       | Spring used while the surface follows the pointer.                   |
-| `className`      | `string`        | —       | Classes merged onto the tilting surface.                             |
-| `style`          | `MotionStyle`   | —       | Inline styles merged onto the tilting surface.                       |
+| Prop             | Type            | Default | What it does                                       |
+| ---------------- | --------------- | ------- | -------------------------------------------------- |
+| `children`       | `ReactNode`     | —       | Content that tilts with the pointer.               |
+| `rotationFactor` | `number`        | `15`    | Maximum tilt, in degrees.                          |
+| `isRevese`       | `boolean`       | `false` | Reverses the tilt direction.                       |
+| `springOptions`  | `SpringOptions` | —       | Spring used while the surface follows the pointer. |
+| `className`      | `string`        | —       | Classes merged onto the tilting surface.           |
+| `style`          | `MotionStyle`   | —       | Inline styles merged onto the tilting surface.     |

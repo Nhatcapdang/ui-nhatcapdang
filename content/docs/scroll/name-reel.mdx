@@ -1,13 +1,13 @@
 ---
 title: Name Reel
-description: Prints travel down a diagonal while names scroll across the middle, and the name at the center turns teal.
+description: Prints travel down a diagonal while names scroll across the middle, and the name at the center turns teal. UI Nhatcapdang.
 ---
 
 import { NameReelPreview } from "@/components/ui/scroll/name-reel-preview"
 
 <CustomizeProvider
   name="Name Reel"
-  description="Prints travel down a diagonal while a line of names scrolls across the middle. The name whose print crosses the center turns teal. Reduced motion holds a still frame."
+  description="Prints travel down a diagonal while a line of names scrolls across the middle. The name whose print crosses the center turns teal. Reduced motion holds a still frame. UI Nhatcapdang."
   tags={["Scroll", "Images", "Motion"]}
   related={["Scroll Reel", "Swing Grid", "Scroll Based Velocity"]}
   source={["src/components/ui/scroll/name-reel.tsx"]}
@@ -67,7 +67,7 @@ The reel loops on its own. Each item is one print and one name. Duration is how 
     <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
     <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
   </CodeBlockTabsList>
-  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
 
 ```tsx
 import { NameReel } from "@/components/ui/name-reel"
@@ -98,18 +98,18 @@ export function Cast() {
 
 ## Props
 
-| Prop | Type | Default | What it does |
-| --- | --- | --- | --- |
-| `items` | `{ name: string; src: string; tilt?: number }[]` | sample cast | Prints and the names that scroll with them. |
-| `duration` | `number` | `14` | Seconds for every name to pass the center once. |
-| `photo` | `number` | `0.32` | Print size as a fraction of the shorter side. |
-| `label` | `string` | the names | Accessible name for the reel. |
-| `progress` | `MotionValue<number>` | — | Outside clock. When set, the reel follows it instead of time. |
-| `ink` | `string` | `#e10600` | Resting name color. |
-| `accent` | `string` | `#2ec4b6` | Color of the name at the center. |
-| `behind` | `boolean` | `false` | Draw the prints behind the names. |
-| `perspective` | `number` | `800` | Perspective depth in pixels. |
-| `rotateX` | `number` | `0` | Tilt of each print toward or away from the viewer, in degrees. |
-| `rotateY` | `number` | `0` | Turn of each print left or right, in degrees. |
-| `rotateZ` | `number` | `0` | Extra spin added to each print's own tilt, in degrees. |
-| `className` | `string` | — | Classes merged onto the root. |
+| Prop          | Type                                             | Default     | What it does                                                   |
+| ------------- | ------------------------------------------------ | ----------- | -------------------------------------------------------------- |
+| `items`       | `{ name: string; src: string; tilt?: number }[]` | sample cast | Prints and the names that scroll with them.                    |
+| `duration`    | `number`                                         | `14`        | Seconds for every name to pass the center once.                |
+| `photo`       | `number`                                         | `0.32`      | Print size as a fraction of the shorter side.                  |
+| `label`       | `string`                                         | the names   | Accessible name for the reel.                                  |
+| `progress`    | `MotionValue<number>`                            | —           | Outside clock. When set, the reel follows it instead of time.  |
+| `ink`         | `string`                                         | `#e10600`   | Resting name color.                                            |
+| `accent`      | `string`                                         | `#2ec4b6`   | Color of the name at the center.                               |
+| `behind`      | `boolean`                                        | `false`     | Draw the prints behind the names.                              |
+| `perspective` | `number`                                         | `800`       | Perspective depth in pixels.                                   |
+| `rotateX`     | `number`                                         | `0`         | Tilt of each print toward or away from the viewer, in degrees. |
+| `rotateY`     | `number`                                         | `0`         | Turn of each print left or right, in degrees.                  |
+| `rotateZ`     | `number`                                         | `0`         | Extra spin added to each print's own tilt, in degrees.         |
+| `className`   | `string`                                         | —           | Classes merged onto the root.                                  |

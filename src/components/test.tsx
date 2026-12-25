@@ -2,7 +2,6 @@
 
 import { StepperFormDemo } from "@/blocks/auth/multi-step-form"
 import { NhatcapdangShader } from "@/nhatcapdang"
-import { CreditCard } from "./shared-assets/credit-card/credit-card"
 import { SlideCommitPreview } from "./ui/buttons/slide-commit-preview"
 import CardComponent from "./ui/card-component"
 import { CustomizeProvider } from "./ui/card-component/customize-ctx"
@@ -10,7 +9,6 @@ import ImageTrail from "./ui/cursors/trailing-image"
 import ImageTrailingPreview from "./ui/cursors/trailing-image-preview"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "./ui/hover-card"
 import LinkPreview from "./ui/link-preview"
-import { SidebarPreview } from "./ui/navigation/sidebar-preview"
 import { SwingGrid } from "./ui/scroll/swing-grid"
 import { RotatingText } from "./ui/texts/rotating-text"
 
@@ -18,8 +16,6 @@ export default function Test() {
   return (
     <div>
       {/* <InvertedCursor /> */}
-      <CreditCard type="brand-dark" />
-      <SidebarPreview />
       <NhatcapdangShader />
       <StepperFormDemo />
       <LinkPreview url="https://motion-brew.com/">Slide commit</LinkPreview>

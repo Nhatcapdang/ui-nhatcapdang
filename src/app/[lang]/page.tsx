@@ -68,45 +68,6 @@ const components = catalog.flatMap((group) =>
   })
 )
 
-const questions = [
-  {
-    value: "what",
-    question: "What is this library?",
-    answer:
-      "An open-source library of UI blocks. Built with React, Tailwind and shadcn/ui. Copy a component and paste it into your project.",
-  },
-  {
-    value: "ready",
-    question: "Are the components production-ready?",
-    answer:
-      "Yes. They are copy-paste React components built with shadcn/ui and Tailwind CSS: open source, accessible, and production-ready.",
-  },
-  {
-    value: "count",
-    question: "How many components are there?",
-    answer:
-      "More than 100. The cards on this page are placeholders until each component is published.",
-  },
-  {
-    value: "start",
-    question: "Where do I browse components?",
-    answer:
-      "Open the docs. Buttons and texts are published now. The rest of the catalog links there until its page is ready.",
-  },
-  {
-    value: "install",
-    question: "Do I need to install a package?",
-    answer:
-      "No runtime package. Copy the component source into a React project that already uses Tailwind CSS and shadcn/ui.",
-  },
-  {
-    value: "support",
-    question: "How can I support the project?",
-    answer:
-      "Buy me a coffee. The link leaves this site and opens Buy Me a Coffee in a new tab.",
-  },
-]
-
 const presets = [
   { name: "Neutral", swatch: "bg-foreground" },
   { name: "Violet", swatch: "bg-info" },
@@ -115,12 +76,14 @@ const presets = [
   { name: "Line", swatch: "bg-border" },
 ]
 
-const title = "Nhat Cap Dang"
+const title = "Nhatcapdang UI"
 const description =
-  "Free, open-source animated React components for design engineers, built with Tailwind CSS and Motion. Perfect companion for shadcn/ui. Add them with the shadcn CLI"
+  "Nhatcapdang UI is a free, open-source library of animated React components for design engineers. Built with Tailwind CSS, Motion, and shadcn/ui. Add Nhatcapdang components with the shadcn CLI."
 
 export const metadata: Metadata = {
-  title,
+  title: {
+    absolute: title,
+  },
   description,
   ...getShareMetadata({
     title,
@@ -173,7 +136,7 @@ export default function Page() {
                     Open source
                   </p>
                   <h1 className="mt-5 max-w-3xl text-4xl leading-[1.05] font-medium tracking-tight text-balance sm:text-6xl">
-                    Building blocks for the web
+                    Nhatcapdang UI building blocks for the web
                   </h1>
                   <div className="mt-8 flex flex-wrap items-center gap-3">
                     <Link
@@ -202,9 +165,9 @@ export default function Page() {
                   </div>
                 </div>
                 <p className="max-w-sm text-sm leading-relaxed text-muted-foreground lg:justify-self-end lg:pb-1">
-                  An open-source library of UI blocks. Built with React,
-                  Tailwind and shadcn/ui. Copy-paste React components. Open
-                  source, accessible, production-ready.
+                  Nhatcapdang UI is an open-source library of UI blocks. Built
+                  with React, Tailwind and shadcn/ui. Copy-paste Nhatcapdang
+                  React components. Open source, accessible, production-ready.
                 </p>
               </div>
               <HeroStage />
@@ -236,8 +199,9 @@ export default function Page() {
                       100+ components
                     </h3>
                     <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                      Buttons, text, inputs, overlays, and layout. The names
-                      below are placeholders until each block is added.
+                      Nhatcapdang buttons, text, inputs, overlays, and layout.
+                      The names below are placeholders until each block is
+                      added.
                     </p>
                   </article>
                   <article className="rounded-2xl border bg-card/60 p-4">
@@ -255,8 +219,8 @@ export default function Page() {
                       Copy and paste
                     </h3>
                     <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                      Source you own. No wrapper library and no runtime
-                      dependency.
+                      Nhatcapdang source you own. No wrapper library and no
+                      runtime dependency.
                     </p>
                   </article>
                   <article className="rounded-2xl border bg-card/60 p-4">
@@ -274,8 +238,8 @@ export default function Page() {
                       Ready for production
                     </h3>
                     <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                      Built with React, Tailwind and shadcn/ui. Accessible and
-                      open source.
+                      Nhatcapdang components are built with React, Tailwind and
+                      shadcn/ui. Accessible and open source.
                     </p>
                   </article>
                 </div>
@@ -314,8 +278,8 @@ export default function Page() {
                 </h2>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
                   {components.length} placeholder cards stand in for the
-                  library. Slide commit and rotating text already link to the
-                  docs.
+                  Nhatcapdang library. Slide commit and rotating text already
+                  link to the Nhatcapdang docs.
                 </p>
                 <div className="mt-8 grid gap-4 md:grid-cols-6">
                   {featured.map((item, index) => (
@@ -373,8 +337,9 @@ export default function Page() {
                     One command, and the code is yours.
                   </h2>
                   <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-                    Copy-paste React components built with shadcn/ui and
-                    Tailwind CSS. Open source, accessible, production-ready.
+                    Copy-paste Nhatcapdang React components built with
+                    shadcn/ui and Tailwind CSS. Open source, accessible,
+                    production-ready.
                   </p>
                   <Link
                     href="/docs"
@@ -429,11 +394,11 @@ export function Example() {
                     id="close-heading"
                     className="text-3xl font-medium tracking-tight text-balance sm:text-4xl"
                   >
-                    Building blocks for the web
+                    Nhatcapdang UI building blocks for the web
                   </h2>
                   <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-                    An open-source library of UI blocks. Built with React,
-                    Tailwind and shadcn/ui.
+                    Nhatcapdang is an open-source library of UI blocks. Built
+                    with React, Tailwind and shadcn/ui.
                   </p>
                   <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                     <Link
@@ -474,10 +439,9 @@ export function Example() {
                   />
                 </p>
                 <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-                  Copy-paste React components built with shadcn/ui and Tailwind
-                  CSS. Open source, accessible, production-ready. Nhat Cap Dang
-                  is a web developer and designer. He is the founder of Nhat Cap
-                  Dang.
+                  Nhatcapdang UI is a free, open-source library of copy-paste
+                  React components built with shadcn/ui and Tailwind CSS.
+                  Accessible and production-ready. Made by Nhatcapdang.
                 </p>
               </div>
               <nav aria-label="Product" className="grid content-start gap-2">

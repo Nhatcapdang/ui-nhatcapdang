@@ -1,12 +1,13 @@
 ---
 title: Rotating Text
-description: Text set on a circle spins slowly around a center badge; hovering speeds the spin up and the arrow in the middle turns to point the way.
+description: Text set on a circle spins slowly around a center badge; hovering speeds the spin up and the arrow in the middle turns to point the way. UI Nhatcapdang.
 ---
+
 import { RotatingTextPreview } from "@/components/ui/texts/rotating-text-preview"
 
 <CustomizeProvider
   name="Rotating Text"
-  description="Text set on a circle spins slowly around a center badge. Hovering speeds the spin up and the arrow in the middle turns to point the way; leaving eases the spin back down. Reduced motion keeps the ring still."
+  description="Text set on a circle spins slowly around a center badge. Hovering speeds the spin up and the arrow in the middle turns to point the way; leaving eases the spin back down. Reduced motion keeps the ring still. UI Nhatcapdang."
   tags={["Texts", "Hover", "Motion"]}
   related={["Circular Text", "Highlighter", "Infinite Ribbon"]}
   source={["src/components/ui/texts/rotating-text.tsx"]}
@@ -65,7 +66,7 @@ Pointer hover speeds the spin and turns the center arrow. Leaving eases the spin
     <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
     <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
   </CodeBlockTabsList>
-  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
 
 ```tsx
 import { RotatingText } from "@/components/ui/rotating-text"
@@ -91,11 +92,11 @@ export function ExploreMark() {
 
 The ref is forwarded to the root `div`.
 
-| Prop        | Type     | Default                   | What it does                                                          |
-| ----------- | -------- | ------------------------- | --------------------------------------------------------------------- |
-| `text`      | `string` | `"Scroll to explore • "` | Text on the ring. It repeats until the circle is filled.             |
-| `size`      | `number` | `160`                     | Diameter in pixels.                                                   |
-| `duration`  | `number` | `14`                      | Seconds per turn at rest.                                             |
-| `boost`     | `number` | `4`                       | How much faster the ring spins on hover.                              |
-| `label`     | `string` | —                         | Accessible name. When omitted, the ring text is used.                 |
-| `className` | `string` | —                         | Classes merged onto the root.                                         |
+| Prop        | Type     | Default                  | What it does                                             |
+| ----------- | -------- | ------------------------ | -------------------------------------------------------- |
+| `text`      | `string` | `"Scroll to explore • "` | Text on the ring. It repeats until the circle is filled. |
+| `size`      | `number` | `160`                    | Diameter in pixels.                                      |
+| `duration`  | `number` | `14`                     | Seconds per turn at rest.                                |
+| `boost`     | `number` | `4`                      | How much faster the ring spins on hover.                 |
+| `label`     | `string` | —                        | Accessible name. When omitted, the ring text is used.    |
+| `className` | `string` | —                        | Classes merged onto the root.                            |
