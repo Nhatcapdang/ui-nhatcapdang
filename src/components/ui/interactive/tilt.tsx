@@ -76,6 +76,7 @@ export function Tilt({
 
   return (
     <motion.div
+      layoutId="tilt"
       ref={ref}
       className={className}
       style={{

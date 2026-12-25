@@ -495,7 +495,7 @@
       "type": "registry:ui",
       "title": "Inverted Cursor",
       "description": "A circle follows the pointer and inverts the colors underneath it, while the native cursor stays hidden.",
-      "dependencies": ["@mantine/hooks"],
+      "dependencies": ["motion", "@mantine/hooks"],
       "files": [
         {
           "path": "src/components/ui/cursors/inverted-cursor.tsx",

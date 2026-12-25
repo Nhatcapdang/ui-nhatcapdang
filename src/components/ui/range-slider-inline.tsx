@@ -67,6 +67,13 @@ function nearestStop(stops: Stop[], x: number) {
   )
 }
 
+function getLocalX(track: HTMLElement, clientX: number) {
+  const rect = track.getBoundingClientRect()
+  const layoutWidth = track.offsetWidth
+  if (!rect.width || !layoutWidth) return 0
+  return ((clientX - rect.left) / rect.width) * layoutWidth
+}
+
 export interface InlineSliderProps extends SliderOptions {
   /** Rounds snap-stop values. While dragging, the readout keeps this step's decimal precision. */
   step?: number
@@ -111,7 +118,6 @@ export function InlineSlider({
   const pendingDragValue = useRef<number | null>(null)
   const gesture = useRef<{
     id: number
-    left: number
     offset: number
     x: number
   } | null>(null)
@@ -122,12 +128,12 @@ export function InlineSlider({
     const readout = readoutRef.current
     if (!track || !labelElement || !readout) return
     const measure = () => {
-      const width = track.getBoundingClientRect().width
+      const width = track.offsetWidth
       if (!width) return
       const next = {
         width,
-        labelWidth: labelElement.getBoundingClientRect().width,
-        readoutWidth: readout.getBoundingClientRect().width,
+        labelWidth: labelElement.offsetWidth,
+        readoutWidth: readout.offsetWidth,
       }
       setGeometry((previous) =>
         previous.width === next.width &&
@@ -265,7 +271,7 @@ export function InlineSlider({
     if (!options.disabled && geometry.width > 0) {
       const x =
         event.type === "pointerup"
-          ? event.clientX - active.left - active.offset
+          ? getLocalX(event.currentTarget, event.clientX) - active.offset
           : active.x
       const stop = nearestStop(stops, x)
       commit(stop.value)
@@ -281,10 +287,9 @@ export function InlineSlider({
       {...trackProps}
       onPointerDown={(event) => {
         if (options.disabled || event.button !== 0 || gesture.current) return
-        const rect = event.currentTarget.getBoundingClientRect()
-        if (!rect.width) return
+        if (!event.currentTarget.offsetWidth) return
         event.preventDefault()
-        const pointerX = event.clientX - rect.left
+        const pointerX = getLocalX(event.currentTarget, event.clientX)
         const thumbX = handleX.get()
         // Grabbing the thumb preserves the exact grab point. A track click
         // waits for release, so it glides to a dot without an intermediate jump.
@@ -292,7 +297,6 @@ export function InlineSlider({
           Math.abs(pointerX - thumbX - 2) <= 12 ? pointerX - thumbX : 2
         gesture.current = {
           id: event.pointerId,
-          left: rect.left,
           offset,
           x: thumbX,
         }
@@ -309,7 +313,10 @@ export function InlineSlider({
         if (!active || active.id !== event.pointerId || options.disabled) return
         const x = Math.min(
           endX,
-          Math.max(HANDLE_START, event.clientX - active.left - active.offset)
+          Math.max(
+            HANDLE_START,
+            getLocalX(event.currentTarget, event.clientX) - active.offset
+          )
         )
         active.x = x
         handleX.set(x)

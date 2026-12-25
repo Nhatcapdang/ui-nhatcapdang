@@ -1,6 +1,7 @@
 "use client"
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
+import { motion } from "motion/react"
 import { InvertedCursor } from "./inverted-cursor"
 
 const controls = {
@@ -19,7 +20,10 @@ export function InvertedCursorPreview() {
   const { size } = useControls(controls)
 
   return (
-    <div className="relative flex min-h-56 w-full flex-col items-center justify-center gap-4 overflow-hidden px-6 py-10">
+    <motion.div
+      layoutId="inverted-cursor"
+      className="relative flex min-h-56 w-full flex-col items-center justify-center gap-4 overflow-hidden px-6 py-10"
+    >
       <InvertedCursor size={size} />
       <p className="text-center text-3xl font-semibold tracking-tight text-foreground">
         Move across the type
@@ -32,6 +36,6 @@ export function InvertedCursorPreview() {
         <div className="h-16 rounded-xl bg-muted" />
         <div className="h-16 rounded-xl bg-foreground" />
       </div>
-    </div>
+    </motion.div>
   )
 }

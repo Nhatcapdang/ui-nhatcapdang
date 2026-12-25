@@ -24,11 +24,12 @@ import {
 import { useMemo, useRef, type CSSProperties } from "react"
 
 const PRINTS = [
-  "https://assets.lummi.ai/assets/Qma1aBRXFsApFohRJrpJczE5QXGY6HhHKz24ybuw1khbou?auto=format&w=500",
-  "https://assets.lummi.ai/assets/QmZBpAeh18DHxVNEEcJErt1UXGjZYCedSidJ6cybrDZdeS?auto=format&w=500",
-  "https://assets.lummi.ai/assets/QmbMZFEfk2qwQkkmXYncpvHapkNQF5HuTrcascJC7edpfW?auto=format&w=500",
-  "https://assets.lummi.ai/assets/QmXm6HVi3wwGy3jaCmECfoL8AULPerjQQh6abKTVhFMewK?auto=format&w=500",
-  "https://assets.lummi.ai/assets/QmRy3tpFDCbgA3CQgRpySTGN6tNdomQE96rMpV31HeBUUd?auto=format&w=500",
+  "https://cdn2.tuoitre.vn/phunuonline/image/fckeditor/upload/2024/20241207/images/karina-aespa-giu-dang-thon-gon-_751733540819.jpg",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1OVXwEb62HfJ_dLoMSGVRS-tRBhHHuRwsaMS-MHYO1C2plO14JmkcHQ30&s=10",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJmSaw9mu9FKkWAJwMRva1bv1y9aXwASyu2OXGvhO0Mk6QFZIezCLnbhY&s=10",
+  "https://kenh14cdn.com/203336854389633024/2026/11/30/1795974195381384791753877602126538479175387760212652b80cc5862d36458e90c73356428fb39-085950-1796005856372-17960058571601977695198.jpg",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTo_q3cKhEiVrODfx8cED3BmFJWoDcsiyKYTp1641BmAX2rKYqVtwkCWTHJ&s=10",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwXS96ZTXmPX2bcv6Vsmg_Ugp_yVitlwooSDPqnFxF41yxkerOojMGxCS5&s=10",
 ]
 
 export interface SwingGridProps {

@@ -93,7 +93,7 @@ export default function CardComponent({
           transition={transition}
         >
           <Link
-            href={`${pathname}/${name.toLowerCase().replace(" ", "-")}`}
+            href={`${pathname}/${name.toLowerCase().replaceAll(" ", "-")}`}
             className={cn(
               "flex min-w-0 flex-1 items-baseline gap-2 text-[16px] outline-none focus-visible:ring-2 focus-visible:ring-accent",
               { invisible: hiddenLink }

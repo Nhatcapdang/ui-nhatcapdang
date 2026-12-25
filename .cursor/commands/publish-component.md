@@ -52,7 +52,11 @@ Also add a `files` entry for each local CSS file or hook the component imports. 
 
 Create `content/docs/{section}/{name}.mdx`.
 
-When `content/docs/{section}/index.mdx` does not exist, add it with a title and a one-line description for that section. Do not copy the Buttons `<Test />` grid onto a new section.
+When `content/docs/{section}/index.mdx` does not exist, create it with a title, a one-line description, the section icon, and the section catalog. Follow `content/docs/casino/index.mdx` and `src/components/ui/casino/index.tsx`.
+
+The catalog lives at `src/components/ui/{section}/index.tsx`. Each published component in that section gets a `CustomizeProvider` card with its preview, tags, related titles, and `source` paths. Import the catalog from the section index MDX and render it.
+
+When the section index already exists, add the new component to that catalog. Do not leave a section index as title and icon only.
 
 ## Preview component
 

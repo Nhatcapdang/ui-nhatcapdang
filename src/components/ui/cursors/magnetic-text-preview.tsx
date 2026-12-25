@@ -1,6 +1,7 @@
 "use client"
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
+import { motion } from "motion/react"
 import { MagneticText } from "./magnetic-text"
 
 const controls = {
@@ -20,8 +21,11 @@ export function MagneticTextPreview() {
   const { text, hoverText } = useControls(controls)
 
   return (
-    <div className="flex min-h-48 w-full items-center justify-center px-4">
+    <motion.div
+      layoutId="magnetic-text"
+      className="flex min-h-48 w-full items-center justify-center px-4"
+    >
       <MagneticText hoverText={hoverText} text={text} />
-    </div>
+    </motion.div>
   )
 }

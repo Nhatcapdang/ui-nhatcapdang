@@ -51,7 +51,7 @@ export default function Cursors() {
         <CustomizeProvider
           name="Inverted Cursor"
           description="A circle follows the pointer and inverts the colors underneath it, while the native cursor stays hidden."
-          tags={["Cursors"]}
+          tags={["Cursors", "Motion"]}
           related={["Cursor Cards", "Trailing Image", "Magnetic Text"]}
           source={["src/components/ui/cursors/inverted-cursor.tsx"]}
         >

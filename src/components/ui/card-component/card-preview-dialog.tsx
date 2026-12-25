@@ -131,7 +131,7 @@ export default function CardPreviewDialog({
                 <div>
                   <div className="mb-2 flex items-baseline justify-between">
                     <p className="text-[13px] font-medium text-foreground">
-                      More buttons
+                      Related components
                     </p>
                     <Button
                       type="button"
