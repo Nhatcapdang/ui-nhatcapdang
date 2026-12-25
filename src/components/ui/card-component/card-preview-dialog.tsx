@@ -1,17 +1,10 @@
 "use client"
 
 import { Badge } from "@/components/ui/badge"
-import {
-  ArrowUpRight,
-  Bug,
-  Copy,
-  MessageSquare,
-  Smartphone,
-  XIcon,
-} from "lucide-react"
+import { useClipboard } from "@mantine/hooks"
+import { ArrowUpRight, Check, Share, Smartphone, XIcon } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { Button } from "../button"
-import ButtonCopy from "../button-copy"
 import {
   Dialog,
   DialogClose,
@@ -28,20 +21,46 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "../tooltip"
+import { CopyPromptButton } from "./copy-prompt-button"
 import { CustomizeFields, useCustomizeContext } from "./customize-ctx"
 import { FileSource } from "./file-source"
 
-const TOOLS = [
-  [MessageSquare, "Feedback"],
-  [Copy, "Copy"],
-  [Bug, "Report a bug"],
-] as const
+// const TOOLS = [
+//   [MessageSquare, "Feedback"],
+//   [Bug, "Report a bug"],
+// ] as const
 
 const Tools = () => {
+  const { copied, copy } = useClipboard({ timeout: 2000 })
   return (
     <TooltipProvider delay={100}>
       <div className="flex items-center gap-1">
-        {TOOLS.map(([Icon, label]) => (
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Share"
+                className="shrink-0 rounded-full"
+                onClick={() => {
+                  copy(window.location.href)
+                }}
+              >
+                {copied ? (
+                  <Check data-icon="inline-start" />
+                ) : (
+                  <Share data-icon="inline-start" />
+                )}
+              </Button>
+            }
+          />
+          <TooltipContent className="rounded-md bg-foreground px-3 py-1.5 text-xs text-background">
+            Share
+          </TooltipContent>
+        </Tooltip>
+        {/* {TOOLS.map(([Icon, label]) => (
           <Tooltip key={label}>
             <TooltipTrigger
               render={
@@ -61,15 +80,7 @@ const Tools = () => {
               {label}
             </TooltipContent>
           </Tooltip>
-        ))}
-        <Tooltip>
-          <TooltipTrigger
-            render={<ButtonCopy value={window.location.href} />}
-          />
-          <TooltipContent className="rounded-md bg-foreground px-3 py-1.5 text-xs text-background">
-            Copy link
-          </TooltipContent>
-        </Tooltip>
+        ))} */}
       </div>
     </TooltipProvider>
   )
@@ -237,15 +248,7 @@ export default function CardPreviewDialog({
                   </TabsList>
                   <span className="mx-1 h-4 w-px shrink-0 bg-border" />
                   <Tools />
-                  <Button
-                    type="button"
-                    size="sm"
-                    aria-label="Copy prompt"
-                    className="shrink-0 rounded-full"
-                  >
-                    <Copy data-icon="inline-start" />
-                    <span className="hidden sm:inline">Copy prompt</span>
-                  </Button>
+                  <CopyPromptButton />
                 </div>
               </div>
             </Tabs>
