@@ -1263,7 +1263,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@modelcontextprotocol/server@npm:^2.3.1":
+"@modelcontextprotocol/server@npm:^2.3.1, @modelcontextprotocol/server@npm:^2.6.0":
   version: 2.6.0
   resolution: "@modelcontextprotocol/server@npm:2.6.0"
   dependencies:
@@ -6787,6 +6787,7 @@ __metadata:
     "@fumadocs/language": "npm:^0.2.22"
     "@hookform/resolvers": "npm:^7.0.22"
     "@mantine/hooks": "npm:^9.9.1"
+    "@modelcontextprotocol/server": "npm:^2.6.0"
     "@openrouter/ai-sdk-provider": "npm:^3.1.0"
     "@pierre/highlights": "npm:^0.6.0"
     "@tailwindcss/postcss": "npm:^4"

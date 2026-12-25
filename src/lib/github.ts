@@ -1,4 +1,3 @@
-import { App, Octokit } from "octokit"
 import {
   blockFeedback,
   pageFeedback,
@@ -6,9 +5,11 @@ import {
   type BlockFeedback,
   type PageFeedback,
 } from "@/components/feedback/schema"
+import myProfile from "@/my-profile.json"
+import { App, Octokit } from "octokit"
 
-export const owner = "Nhatcapdang"
-export const repo = "ui-nhatcapdang"
+export const owner = myProfile.owner
+export const repo = myProfile.repo
 const DocsCategory = "Docs Feedback"
 
 let instance: Octokit | undefined
@@ -141,7 +142,9 @@ async function createDiscussionThread(
     }
   )
 
-  const discussion = queryResult.search.nodes.find((item) => item.title === title)
+  const discussion = queryResult.search.nodes.find(
+    (item) => item.title === title
+  )
 
   if (discussion) {
     const result: {

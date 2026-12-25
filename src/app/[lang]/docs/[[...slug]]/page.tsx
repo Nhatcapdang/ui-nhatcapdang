@@ -1,6 +1,6 @@
 import { Feedback } from "@/components/feedback/client"
 import { getMDXComponents } from "@/components/mdx"
-import { onPageFeedbackAction } from "@/lib/github"
+import { onPageFeedbackAction, owner, repo } from "@/lib/github"
 import { getShareMetadata } from "@/lib/og"
 import { source } from "@/lib/source"
 import {
@@ -8,6 +8,8 @@ import {
   DocsDescription,
   DocsPage,
   DocsTitle,
+  MarkdownCopyButton,
+  ViewOptionsPopover,
 } from "fumadocs-ui/layouts/docs/page"
 import { createRelativeLink } from "fumadocs-ui/mdx"
 import type { Metadata } from "next"
@@ -21,10 +23,23 @@ export default async function Page(
   if (!page) notFound()
 
   const { body: MDX, toc } = await page.data.load()
+  const markdownUrl = `${page.url}.md`
 
   return (
     <DocsPage toc={toc} full={page.data.full}>
-      <DocsTitle>{page.data.title}</DocsTitle>
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-4">
+        <DocsTitle className="min-w-0">{page.data.title}</DocsTitle>
+        <div className="flex shrink-0 flex-row items-center gap-2">
+          <MarkdownCopyButton
+            markdownUrl={markdownUrl}
+            className="whitespace-nowrap"
+          />
+          <ViewOptionsPopover
+            markdownUrl={markdownUrl}
+            githubUrl={`https://github.com/${owner}/${repo}/blob/master/content/docs/${encodeURI(page.path)}`}
+          />
+        </div>
+      </div>
       <DocsDescription>{page.data.description}</DocsDescription>
       <DocsBody>
         <MDX
