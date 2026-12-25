@@ -1,0 +1,146 @@
+---
+title: Credit Card
+description: A payment card that tilts toward the pointer and flips to the back when clicked.
+---
+
+import { CreditCardPreview } from "@/components/ui/finance/credit-card-preview"
+
+<CustomizeProvider
+  name="Credit Card"
+  description="A payment card that tilts toward the pointer and flips to the back when clicked."
+  tags={["Finance", "Keyboard", "Motion"]}
+  related={[]}
+  source={[
+    "src/components/ui/finance/credit-card.tsx",
+    "src/components/ui/interactive/spotlight.tsx",
+    "src/components/ui/interactive/tilt.tsx",
+  ]}
+>
+  <CardComponent hiddenLink>
+    <CreditCardPreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add @nhatcapdang/credit-card.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add @nhatcapdang/credit-card.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add @nhatcapdang/credit-card.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add @nhatcapdang/credit-card.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion`, `lucide-react`, `@mantine/hooks`, `class-variance-authority`, and `cn`. It writes `components/ui/credit-card.tsx`, and it also installs Spotlight and Tilt. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Move the pointer over the card to tilt it and slide the sheen. Click the card, or press Enter or Space while it is focused, to flip between the front and the back. With reduced motion, tilt and sheen are skipped and the flip is instant.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { CreditCard } from "@/components/ui/credit-card"
+import { Spotlight } from "@/components/ui/spotlight"
+import { Tilt } from "@/components/ui/tilt"
+
+export function WalletCard() {
+  return (
+       <Tilt
+      rotationFactor={10}
+      isRevese
+      className="w-full rounded-2xl"
+      style={{ maxWidth: 280 }}
+    >
+      <Spotlight
+        className="bg-foreground/50 blur-2xl"
+        size={128}
+        springOptions={{
+          bounce: 0.3,
+          duration: 0.1,
+        }}
+      />
+      <CreditCard
+        cardHolder='Nhatcapdang'
+        company='NCD.'
+        type='transparent-strip'
+        width={280}
+      />
+    </Tilt>
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path={[
+    "src/components/ui/finance/credit-card.tsx",
+    "src/components/ui/interactive/spotlight.tsx",
+    "src/components/ui/interactive/tilt.tsx",
+  ]}/>
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+The card also accepts native `div` props on the tilting face.
+
+| Prop              | Type                                                                                                                                                                                                                                                                    | Default                 | What it does                                                             |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------ |
+| `type`            | `"transparent" \| "transparent-gradient" \| "brand-dark" \| "brand-light" \| "gray-dark" \| "gray-light" \| "transparent-strip" \| "gray-strip" \| "gradient-strip" \| "salmon-strip" \| "gray-strip-vertical" \| "gradient-strip-vertical" \| "salmon-strip-vertical"` | `"brand-dark"`          | Visual style of the card face.                                           |
+| `company`         | `string`                                                                                                                                                                                                                                                                | `"Untitled."`           | Name printed on the front and back.                                      |
+| `cardNumber`      | `string`                                                                                                                                                                                                                                                                | `"1234 1234 1234 1234"` | Number printed on the front.                                             |
+| `cardHolder`      | `string`                                                                                                                                                                                                                                                                | `"OLIVIA RHYE"`         | Holder name printed on the front.                                        |
+| `cardExpiration`  | `string`                                                                                                                                                                                                                                                                | `"06/28"`               | Expiration printed on the front.                                         |
+| `cvv`             | `string`                                                                                                                                                                                                                                                                | `"123"`                 | Code printed on the back.                                                |
+| `width`           | `number`                                                                                                                                                                                                                                                                | —                       | Rendered width in pixels. Height scales from the 316 by 190 design size. |
+| `flipped`         | `boolean`                                                                                                                                                                                                                                                               | —                       | Controlled flip state. Omit it to let the card store the flip.           |
+| `defaultFlipped`  | `boolean`                                                                                                                                                                                                                                                               | `false`                 | Flip state on the first render when `flipped` is omitted.                |
+| `onFlippedChange` | `(flipped: boolean) => void`                                                                                                                                                                                                                                            | —                       | Called when the card flips.                                              |
+| `tilt`            | `number`                                                                                                                                                                                                                                                                | `10`                    | Pointer tilt strength.                                                   |
+| `className`       | `string`                                                                                                                                                                                                                                                                | —                       | Classes merged onto the tilting face.                                    |
+
+## Accessibility
+
+#### Keyboard Interactions
+
+The flip control is a button that covers the card.
+
+| Key     | Description                       |
+| ------- | --------------------------------- |
+| `Enter` | Flips the card to the other face. |
+| `Space` | Flips the card to the other face. |

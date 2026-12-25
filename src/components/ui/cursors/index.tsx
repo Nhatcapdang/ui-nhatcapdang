@@ -13,7 +13,7 @@ export default function Cursors() {
           name="Cursor Cards"
           description="A set of cards with a cursor effect."
           tags={["Cursors", "Motion"]}
-          related={[]}
+          related={["Trailing Image", "Magnetic Text", "Inverted Cursor"]}
           source={["src/components/ui/cursors/cursor-cards.tsx"]}
         >
           <CardComponent>
@@ -25,8 +25,8 @@ export default function Cursors() {
         <CustomizeProvider
           name="Trailing Image"
           description="A trail of images follows the pointer, fading and scaling as it moves."
-          tags={["Cursors", "Motion"]}
-          related={[]}
+          tags={["Cursors", "Images", "Motion"]}
+          related={["Cursor Cards", "Magnetic Text", "Inverted Cursor"]}
           source={["src/components/ui/cursors/trailing-image.tsx"]}
         >
           <CardComponent>
@@ -39,7 +39,7 @@ export default function Cursors() {
           name="Magnetic Text"
           description="Hovering the word grows a circle that follows the pointer and reveals a second word inside it."
           tags={["Cursors"]}
-          related={[]}
+          related={["Cursor Cards", "Trailing Image", "Inverted Cursor"]}
           source={["src/components/ui/cursors/magnetic-text.tsx"]}
         >
           <CardComponent>
@@ -52,7 +52,7 @@ export default function Cursors() {
           name="Inverted Cursor"
           description="A circle follows the pointer and inverts the colors underneath it, while the native cursor stays hidden."
           tags={["Cursors"]}
-          related={[]}
+          related={["Cursor Cards", "Trailing Image", "Magnetic Text"]}
           source={["src/components/ui/cursors/inverted-cursor.tsx"]}
         >
           <CardComponent>

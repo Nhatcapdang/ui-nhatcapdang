@@ -1,0 +1,99 @@
+---
+title: Tilt
+description: A surface that tilts in 3D toward the pointer and settles flat when the pointer leaves.
+---
+
+import { TiltPreview } from "@/components/ui/interactive/tilt-preview"
+
+<CustomizeProvider
+  name="Tilt"
+  description="A surface that tilts in 3D toward the pointer and settles flat when the pointer leaves."
+  tags={["Interactive", "Motion"]}
+  related={["Spotlight"]}
+  source={["src/components/ui/interactive/tilt.tsx"]}
+>
+  <CardComponent hiddenLink>
+    <TiltPreview />
+  </CardComponent>
+</CustomizeProvider>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add @nhatcapdang/tilt.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add @nhatcapdang/tilt.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add @nhatcapdang/tilt.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add @nhatcapdang/tilt.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion`. It writes `components/ui/tilt.tsx`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Wrap content in `Tilt`. Move the pointer over it and the surface rotates in 3D toward the pointer. Leaving the surface springs it back to rest. Set `isRevese` to flip the rotation direction.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { Tilt } from "@/components/ui/tilt"
+
+export function TiltCard() {
+  return (
+    <Tilt className="rounded-2xl bg-muted p-6" rotationFactor={15}>
+      <p>Move the pointer across the card.</p>
+    </Tilt>
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/interactive/tilt.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop             | Type            | Default | What it does                                                         |
+| ---------------- | --------------- | ------- | -------------------------------------------------------------------- |
+| `children`       | `ReactNode`     | —       | Content that tilts with the pointer.                                 |
+| `rotationFactor` | `number`        | `15`    | Maximum tilt, in degrees.                                            |
+| `isRevese`       | `boolean`       | `false` | Reverses the tilt direction.                                         |
+| `springOptions`  | `SpringOptions` | —       | Spring used while the surface follows the pointer.                   |
+| `className`      | `string`        | —       | Classes merged onto the tilting surface.                             |
+| `style`          | `MotionStyle`   | —       | Inline styles merged onto the tilting surface.                       |

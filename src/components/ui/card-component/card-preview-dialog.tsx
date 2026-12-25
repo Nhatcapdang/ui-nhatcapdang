@@ -154,7 +154,9 @@ export default function CardPreviewDialog({
                         variant="ghost"
                         size="sm"
                         onClick={() => {
-                          router.push(`${item.toLowerCase().replace(" ", "-")}`)
+                          router.push(
+                            `${item.toLowerCase().replaceAll(" ", "-")}`
+                          )
                         }}
                       >
                         {item}

@@ -2,11 +2,10 @@
 
 import { StepperFormDemo } from "@/blocks/auth/multi-step-form"
 import { NhatcapdangShader } from "@/nhatcapdang"
+import { CreditCard } from "./shared-assets/credit-card/credit-card"
 import { SlideCommitPreview } from "./ui/buttons/slide-commit-preview"
 import CardComponent from "./ui/card-component"
 import { CustomizeProvider } from "./ui/card-component/customize-ctx"
-import InvertedCursor from "./ui/cursors/inverted-cursor"
-import { MagneticText } from "./ui/cursors/magnetic-text"
 import ImageTrail from "./ui/cursors/trailing-image"
 import ImageTrailingPreview from "./ui/cursors/trailing-image-preview"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "./ui/hover-card"
@@ -19,10 +18,7 @@ export default function Test() {
   return (
     <div>
       {/* <InvertedCursor /> */}
-      <div className="flex flex-col items-center gap-8">
-        <MagneticText text="CREATE" hoverText="ELEVATE" />
-        <MagneticText text="VISION" hoverText="DESIGN" />
-      </div>
+      <CreditCard type="brand-dark" />
       <SidebarPreview />
       <NhatcapdangShader />
       <StepperFormDemo />

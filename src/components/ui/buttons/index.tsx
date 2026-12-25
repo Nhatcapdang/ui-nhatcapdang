@@ -8,7 +8,7 @@ export default function Buttons() {
       <CustomizeProvider
         name="Slide Commit"
         description="A button that slides to commit."
-        tags={["Buttons", "Motion"]}
+        tags={["Buttons", "Drag", "Keyboard", "Motion"]}
         related={[]}
         source={["src/components/ui/buttons/slide-commit.tsx"]}
       >

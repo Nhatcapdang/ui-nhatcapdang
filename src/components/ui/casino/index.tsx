@@ -9,7 +9,7 @@ export default function Casino() {
         <CustomizeProvider
           name="Mines"
           description="Pick tiles to find gems, each one raising the multiplier, and cash out before you hit a mine."
-          tags={["Casino", "Game", "Motion"]}
+          tags={["Casino", "Game", "Keyboard", "Motion"]}
           related={[]}
           source={["src/components/ui/casino/mines/index.tsx"]}
         >

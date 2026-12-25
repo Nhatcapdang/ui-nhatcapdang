@@ -9,7 +9,7 @@ export default function Footers() {
         <CustomizeProvider
           name="Footer Marquee"
           description="The wordmark loops, speeds up and leans with scroll, scrubs and throws when dragged, and slows to a crawl on hover. Reduced motion shows the word once, still."
-          tags={["Footer", "Motion", "Scroll"]}
+          tags={["Footers", "Motion", "Scroll"]}
           related={[]}
           source={["src/components/ui/footers/footer-marquee.tsx"]}
         >

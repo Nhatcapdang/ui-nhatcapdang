@@ -10,7 +10,10 @@ export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
     pre: ({ ref: _ref, ...props }: ComponentProps<"pre">) => (
-      <CodeBlock {...props} className="h-full">
+      <CodeBlock
+        {...props}
+        className="h-full [&_.fd-scroll-container]:max-h-full"
+      >
         <Pre>{props.children}</Pre>
       </CodeBlock>
     ),

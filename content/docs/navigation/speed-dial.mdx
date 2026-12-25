@@ -9,7 +9,7 @@ import { SpeedDialPreview } from "@/components/ui/navigation/speed-dial-preview"
   name="Speed Dial"
   description="A round plus button opens a line of icon actions, then closes after a choice, an outside click, or Escape."
   tags={["Navigation", "Keyboard"]}
-  related={["Flower Menu", "Fluid Tabs"]}
+  related={["Flower Menu", "Fluid Tabs", "Smooth Tab"]}
   source={[
     "src/components/ui/navigation/speed-dial.tsx",
     "src/components/ui/navigation/speed-dial.css",
@@ -29,7 +29,9 @@ import { SpeedDialPreview } from "@/components/ui/navigation/speed-dial-preview"
     <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
     <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
   </CodeBlockTabsList>
-  <CodeBlockTab value="npm">
+  <CodeBlockTab value="npm" 
+    className="max-h-125"
+  >
 
 ```bash
 npx shadcn@latest add @nhatcapdang/speed-dial.json
@@ -70,7 +72,7 @@ Click the plus button to open the actions. Each action runs its callback and clo
     <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
     <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
   </CodeBlockTabsList>
-  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:border-none">
+  <CodeBlockTab value="Usage" className="h-125 bg-sidebar [&_figure]:h-full [&_figure]:border-none ">
 
 ```tsx
 import { Copy, Pencil, Share2 } from "lucide-react"

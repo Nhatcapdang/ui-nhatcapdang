@@ -1,0 +1,86 @@
+"use client"
+
+import { useControls } from "@/components/ui/card-component/customize-ctx"
+import { Spotlight } from "../interactive/spotlight"
+import { Tilt } from "../interactive/tilt"
+import { CreditCard } from "./credit-card"
+
+const cardTypes = [
+  "transparent",
+  "transparent-gradient",
+  "brand-dark",
+  "brand-light",
+  "gray-dark",
+  "gray-light",
+  "transparent-strip",
+  "gray-strip",
+  "gradient-strip",
+  "salmon-strip",
+  "gray-strip-vertical",
+  "gradient-strip-vertical",
+  "salmon-strip-vertical",
+] as const
+
+const controls = {
+  type: {
+    type: "select" as const,
+    label: "Type",
+    options: cardTypes,
+    defaultValue: "transparent-strip",
+  },
+  company: {
+    type: "input" as const,
+    label: "Company",
+    defaultValue: "NCD.",
+  },
+  cardHolder: {
+    type: "input" as const,
+    label: "Holder",
+    defaultValue: "Nhatcapdang",
+  },
+  width: {
+    type: "slider" as const,
+    label: "Width",
+    min: 220,
+    max: 360,
+    step: 4,
+    defaultValue: 280,
+    format: (value: number) => `${value}px`,
+  },
+  tilt: {
+    type: "slider" as const,
+    label: "Tilt",
+    min: 0,
+    max: 20,
+    step: 1,
+    defaultValue: 10,
+  },
+}
+
+export function CreditCardPreview() {
+  const { type, company, cardHolder, width, tilt } = useControls(controls)
+
+  return (
+    <Tilt
+      rotationFactor={tilt}
+      isRevese
+      className="w-full rounded-2xl"
+      style={{ maxWidth: width }}
+    >
+      <Spotlight
+        className="bg-foreground/50 blur-2xl"
+        size={128}
+        springOptions={{
+          bounce: 0.3,
+          duration: 0.1,
+        }}
+      />
+      <CreditCard
+        cardHolder={cardHolder}
+        company={company}
+        type={type as (typeof cardTypes)[number]}
+        width={width}
+      />
+    </Tilt>
+  )
+}

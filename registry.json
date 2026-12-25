@@ -503,6 +503,58 @@
           "target": "components/ui/inverted-cursor.tsx"
         }
       ]
+    },
+    {
+      "name": "credit-card",
+      "type": "registry:ui",
+      "title": "Credit Card",
+      "description": "A payment card that tilts toward the pointer and flips to the back when clicked.",
+      "dependencies": [
+        "@mantine/hooks",
+        "class-variance-authority",
+        "cn",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://ui.nhatcapdang.com/r/spotlight.json",
+        "https://ui.nhatcapdang.com/r/tilt.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/finance/credit-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/credit-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spotlight",
+      "type": "registry:ui",
+      "title": "Spotlight",
+      "description": "A blurred glow follows the pointer inside the parent and fades out when the pointer leaves.",
+      "dependencies": ["cn", "motion"],
+      "files": [
+        {
+          "path": "src/components/ui/interactive/spotlight.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/spotlight.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tilt",
+      "type": "registry:ui",
+      "title": "Tilt",
+      "description": "A surface that tilts in 3D toward the pointer and settles flat when the pointer leaves.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/interactive/tilt.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tilt.tsx"
+        }
+      ]
     }
   ]
 }
