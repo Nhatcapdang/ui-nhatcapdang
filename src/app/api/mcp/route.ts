@@ -9,7 +9,7 @@ const search = createFromSource(source);
 const handler = createMcpHandler(() => {
   const mcp = new McpServer(
     {
-      name: 'docs',
+      name: 'nhatcapdang',
       version: '1.0.0',
     },
     // the tools never change, a stream to watch them would hold a serverless function open

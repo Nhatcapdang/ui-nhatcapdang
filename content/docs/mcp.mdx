@@ -1,0 +1,255 @@
+---
+title: MCP
+description: Connect a coding agent to the docs MCP server and the component registry.
+---
+
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+
+The [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) lets a coding agent list, search, and read these docs, then install components from the registry.
+
+This site exposes two servers:
+
+- **Docs MCP** at `https://ui.nhatcapdang.com/api/mcp`, with `list_pages`, `get_page`, and `search`
+- **shadcn MCP**, which searches registries in `components.json` and adds components to a project
+
+## Connecting the docs server
+
+The docs server uses Streamable HTTP. Point the client at the deployed site.
+
+```json
+{
+  "mcpServers": {
+    "nhatcapdang": {
+      "url": "https://ui.nhatcapdang.com/api/mcp"
+    }
+  }
+}
+```
+
+<Tabs items={['Cursor', 'Claude Code', 'VS Code', 'Codex']}>
+  <Tab value="Cursor">
+
+Add the server to `.cursor/mcp.json`:
+
+```json title=".cursor/mcp.json"
+{
+  "mcpServers": {
+    "nhatcapdang": {
+      "url": "https://ui.nhatcapdang.com/api/mcp"
+    }
+  }
+}
+```
+
+Enable **nhatcapdang** in Cursor Settings → MCP. A connected server shows `list_pages`, `get_page`, and `search`.
+
+  </Tab>
+  <Tab value="Claude Code">
+
+Add the server to `.mcp.json`:
+
+```json title=".mcp.json"
+{
+  "mcpServers": {
+    "nhatcapdang": {
+      "url": "https://ui.nhatcapdang.com/api/mcp"
+    }
+  }
+}
+```
+
+Restart Claude Code, then run `/mcp` and confirm **nhatcapdang** is connected.
+
+  </Tab>
+  <Tab value="VS Code">
+
+Add the server to `.vscode/mcp.json`. VS Code uses `servers` as the top-level key:
+
+```json title=".vscode/mcp.json"
+{
+  "servers": {
+    "nhatcapdang": {
+      "url": "https://ui.nhatcapdang.com/api/mcp"
+    }
+  }
+}
+```
+
+Open the file and click **Start** next to **nhatcapdang**.
+
+  </Tab>
+  <Tab value="Codex">
+
+Add a table to `~/.codex/config.toml`:
+
+```toml title="~/.codex/config.toml"
+[mcp_servers.nhatcapdang]
+url = "https://ui.nhatcapdang.com/api/mcp"
+```
+
+Restart Codex to load the server.
+
+  </Tab>
+</Tabs>
+
+Restart the IDE or agent session after saving the config.
+
+## Available tools
+
+The docs server provides three read-only tools.
+
+### `list_pages`
+
+Call `list_pages` with no arguments. It returns every docs page with its pathname.
+
+### `get_page`
+
+Pass the pathname of a page. Query strings and hashes are ignored.
+
+```json
+{ "url": "/docs/casino/mines" }
+```
+
+The tool returns the Markdown of that page. A missing path returns `page not found`.
+
+### `search`
+
+Pass a query.
+
+```json
+{ "query": "mines" }
+```
+
+## Using the docs server
+
+Ask the agent in natural language:
+
+- "List every docs page"
+- "Open the Mines docs"
+- "Search the docs for slide commit"
+- "How do I install Flower Menu?"
+
+## Connecting the shadcn server
+
+Use the [shadcn MCP server](https://ui.shadcn.com/docs/mcp) to search this registry and add components to a project.
+
+<Steps>
+  <Step>
+
+### Add the registry
+
+  </Step>
+
+The MCP server searches the registries in `components.json`. Add `@nhatcapdang`:
+
+```json title="components.json"
+{
+  "registries": {
+    "@nhatcapdang": "https://ui.nhatcapdang.com/r/{name}.json"
+  }
+}
+```
+
+  <Step>
+
+### Configure the MCP server
+
+  </Step>
+
+Run the command for the client:
+
+```bash tab="Cursor"
+npx shadcn@latest mcp init --client cursor
+```
+
+```bash tab="Claude Code"
+npx shadcn@latest mcp init --client claude
+```
+
+```bash tab="VS Code"
+npx shadcn@latest mcp init --client vscode
+```
+
+Or add the server yourself.
+
+<Tabs items={['Cursor', 'Claude Code', 'VS Code', 'Codex']}>
+  <Tab value="Cursor">
+
+```json title=".cursor/mcp.json"
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"]
+    }
+  }
+}
+```
+
+  </Tab>
+  <Tab value="Claude Code">
+
+```json title=".mcp.json"
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"]
+    }
+  }
+}
+```
+
+  </Tab>
+  <Tab value="VS Code">
+
+```json title=".vscode/mcp.json"
+{
+  "servers": {
+    "shadcn": {
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"]
+    }
+  }
+}
+```
+
+  </Tab>
+  <Tab value="Codex">
+
+```toml title="~/.codex/config.toml"
+[mcp_servers.shadcn]
+command = "npx"
+args = ["shadcn@latest", "mcp"]
+```
+
+  </Tab>
+</Tabs>
+
+  <Step>
+
+### Restart the client
+
+  </Step>
+
+Restart the IDE or agent session so the shadcn tools load.
+
+</Steps>
+
+## Using the shadcn server
+
+Ask the agent to browse or install from the registry:
+
+- "Show me the components in the `@nhatcapdang` registry"
+- "Add Mines from `@nhatcapdang`"
+- "Install `@nhatcapdang/slide-commit`"
+- "Add the Flower Menu component"
+
+See [Installation](/docs/installation) for the registry URL and a manual `shadcn add` command.
+
+## Related resources
+
+- **Markdown index:** [`https://ui.nhatcapdang.com/llms.txt`](https://ui.nhatcapdang.com/llms.txt) lists every page as Markdown.
+- **Full Markdown:** [`https://ui.nhatcapdang.com/llms-full.txt`](https://ui.nhatcapdang.com/llms-full.txt) is the whole docs set in one file.
+- **Page Markdown:** append `.md` to a docs URL, such as [`https://ui.nhatcapdang.com/docs/casino/mines.md`](https://ui.nhatcapdang.com/docs/casino/mines.md).
