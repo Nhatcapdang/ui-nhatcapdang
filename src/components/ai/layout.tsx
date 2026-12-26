@@ -2,14 +2,13 @@
 import {
   DocsLayout as Layout,
   type DocsLayoutProps,
-} from "fumadocs-ui/layouts/docs"
-import { AIChat, AIChatPanel, AIChatTrigger, useAIChat } from "./search"
+} from "fumadocs-ui/layouts/spacious"
+import { AIChat, AIChatPanel, useAIChat } from "./search"
 
 export function DocsLayout(props: DocsLayoutProps) {
   return (
     <AIChat>
       <ChatLayout {...props} />
-      <AIChatTrigger />
     </AIChat>
   )
 }

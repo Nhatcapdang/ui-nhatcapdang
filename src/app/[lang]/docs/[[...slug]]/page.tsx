@@ -10,7 +10,7 @@ import {
   DocsTitle,
   MarkdownCopyButton,
   ViewOptionsPopover,
-} from "fumadocs-ui/layouts/docs/page"
+} from "fumadocs-ui/layouts/spacious/page"
 import { createRelativeLink } from "fumadocs-ui/mdx"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
@@ -26,7 +26,13 @@ export default async function Page(
   const markdownUrl = `${page.url}.md`
 
   return (
-    <DocsPage toc={toc} full={page.data.full}>
+    <DocsPage
+      toc={toc}
+      full={page.data.full}
+      tableOfContent={{
+        style: "clerk",
+      }}
+    >
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-4">
         <DocsTitle className="min-w-0">{page.data.title}</DocsTitle>
         <div className="flex shrink-0 flex-row items-center gap-2">

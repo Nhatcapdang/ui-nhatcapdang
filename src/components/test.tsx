@@ -2,6 +2,7 @@
 
 import { StepperFormDemo } from "@/blocks/auth/multi-step-form"
 import { NhatcapdangShader } from "@/nhatcapdang"
+import { Tilt, TiltContent } from "@animate-ui/react/primitives/effects/tilt"
 import { SlideCommitPreview } from "./ui/buttons/slide-commit-preview"
 import CardComponent from "./ui/card-component"
 import { CustomizeProvider } from "./ui/card-component/customize-ctx"
@@ -11,12 +12,15 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from "./ui/hover-card"
 import LinkPreview from "./ui/link-preview"
 import { SwingGrid } from "./ui/scroll/swing-grid"
 import { RotatingText } from "./ui/texts/rotating-text"
-
 export default function Test() {
   return (
     <div>
       {/* <InvertedCursor /> */}
-      <NhatcapdangShader />
+      <Tilt maxTilt={10}>
+        <TiltContent>
+          <NhatcapdangShader />
+        </TiltContent>
+      </Tilt>
       <StepperFormDemo />
       <LinkPreview url="https://motion-brew.com/">Slide commit</LinkPreview>
       <HoverCard>
