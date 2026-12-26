@@ -1,7 +1,14 @@
 "use client"
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
-import { Tilt } from "./tilt"
+import dynamic from "next/dynamic"
+import { Skeleton } from "../skeleton"
+
+const Tilt = dynamic(() => import("./tilt").then((mod) => mod.Tilt), {
+  loading: () => (
+    <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
+  ),
+})
 
 const controls = {
   rotationFactor: {

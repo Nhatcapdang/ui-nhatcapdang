@@ -1,8 +1,17 @@
 "use client"
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
+import dynamic from "next/dynamic"
+import { Skeleton } from "../skeleton"
 
-import { FooterMarquee } from "./footer-marquee"
+const FooterMarquee = dynamic(
+  () => import("./footer-marquee").then((mod) => mod.FooterMarquee),
+  {
+    loading: () => (
+      <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
+    ),
+  }
+)
 
 const controls = {
   wordmark: {

@@ -4,7 +4,17 @@ import {
   useControls,
   useCustomizeContext,
 } from "@/components/ui/card-component/customize-ctx"
-import { Mines } from "@/components/ui/casino/mines"
+import dynamic from "next/dynamic"
+import { Skeleton } from "../../skeleton"
+
+const Mines = dynamic(
+  () => import("@/components/ui/casino/mines").then((mod) => mod.Mines),
+  {
+    loading: () => (
+      <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
+    ),
+  }
+)
 
 const controls = {
   size: {

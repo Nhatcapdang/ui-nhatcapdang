@@ -2,7 +2,17 @@
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
 import { motion } from "motion/react"
-import { InvertedCursor } from "./inverted-cursor"
+import dynamic from "next/dynamic"
+import { Skeleton } from "../skeleton"
+
+const InvertedCursor = dynamic(
+  () => import("./inverted-cursor").then((mod) => mod.InvertedCursor),
+  {
+    loading: () => (
+      <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
+    ),
+  }
+)
 
 const controls = {
   size: {

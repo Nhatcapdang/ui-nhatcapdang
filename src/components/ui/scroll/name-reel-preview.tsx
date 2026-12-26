@@ -1,7 +1,17 @@
 "use client"
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
-import { NameReel } from "./name-reel"
+import dynamic from "next/dynamic"
+import { Skeleton } from "../skeleton"
+
+const NameReel = dynamic(
+  () => import("./name-reel").then((mod) => mod.NameReel),
+  {
+    loading: () => (
+      <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
+    ),
+  }
+)
 
 const controls = {
   duration: {
@@ -28,10 +38,6 @@ export function NameReelPreview() {
   const { duration, photo } = useControls(controls)
 
   return (
-    <NameReel
-      duration={duration}
-      photo={photo / 100}
-      className="min-h-full"
-    />
+    <NameReel duration={duration} photo={photo / 100} className="min-h-full" />
   )
 }

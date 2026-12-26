@@ -198,13 +198,13 @@ export default function CardPreviewDialog({
               <div className="flex min-h-0 flex-1 flex-col">
                 <TabsContent
                   value="preview"
-                  className="grid min-h-0 place-items-center px-4 sm:px-6 lg:px-8"
+                  className="relative grid min-h-0 place-items-center px-4 sm:px-6 lg:px-8"
                 >
                   {children}
                 </TabsContent>
                 <TabsContent
                   value="phone"
-                  className="grid min-h-0 place-items-center overflow-hidden px-4 py-4 sm:px-6 sm:py-6 lg:px-8"
+                  className="relative grid min-h-0 place-items-center overflow-hidden px-4 py-4 sm:px-6 sm:py-6 lg:px-8"
                 >
                   <Iphone className="h-full max-h-full w-auto max-w-full">
                     {children}

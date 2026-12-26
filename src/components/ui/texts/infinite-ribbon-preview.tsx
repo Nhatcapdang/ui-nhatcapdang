@@ -1,7 +1,57 @@
 "use client"
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
-import { InfiniteRibbon } from "./infinite-ribbon"
+import dynamic from "next/dynamic"
+import { Skeleton } from "../skeleton"
+
+const InfiniteRibbonDemo = dynamic(
+  () =>
+    import("./infinite-ribbon").then((mod) => {
+      const InfiniteRibbon = mod.InfiniteRibbon
+
+      function InfiniteRibbonDemo({
+        duration,
+        repeat,
+        reverse,
+        rotation,
+      }: {
+        duration: number
+        repeat: number
+        reverse: boolean
+        rotation: number
+      }) {
+        return (
+          <div className="relative grid min-h-56 w-full place-items-center overflow-hidden">
+            <InfiniteRibbon
+              className="col-start-1 row-start-1 w-[140%] max-w-none"
+              duration={duration}
+              repeat={repeat}
+              reverse={reverse}
+              rotation={rotation}
+            >
+              Design tokens · Motion · Layout · Type ·
+            </InfiniteRibbon>
+            <InfiniteRibbon
+              className="col-start-1 row-start-1 w-[140%] max-w-none"
+              duration={duration}
+              repeat={repeat}
+              reverse={!reverse}
+              rotation={-rotation}
+            >
+              Ship the ribbon · Keep it looping ·
+            </InfiniteRibbon>
+          </div>
+        )
+      }
+
+      return InfiniteRibbonDemo
+    }),
+  {
+    loading: () => (
+      <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
+    ),
+  }
+)
 
 const controls = {
   repeat: {
@@ -41,25 +91,11 @@ export function InfiniteRibbonPreview() {
   const { repeat, duration, rotation, reverse } = useControls(controls)
 
   return (
-    <div className="relative grid min-h-56 w-full place-items-center overflow-hidden">
-      <InfiniteRibbon
-        className="col-start-1 row-start-1 w-[140%] max-w-none"
-        duration={duration}
-        repeat={repeat}
-        reverse={reverse}
-        rotation={rotation}
-      >
-        Design tokens · Motion · Layout · Type ·
-      </InfiniteRibbon>
-      <InfiniteRibbon
-        className="col-start-1 row-start-1 w-[140%] max-w-none"
-        duration={duration}
-        repeat={repeat}
-        reverse={!reverse}
-        rotation={-rotation}
-      >
-        Ship the ribbon · Keep it looping ·
-      </InfiniteRibbon>
-    </div>
+    <InfiniteRibbonDemo
+      duration={duration}
+      repeat={repeat}
+      reverse={reverse}
+      rotation={rotation}
+    />
   )
 }

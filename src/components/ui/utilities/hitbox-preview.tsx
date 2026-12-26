@@ -8,7 +8,9 @@ import { Checkbox } from "../checkbox"
 import { Skeleton } from "../skeleton"
 
 const Hitbox = dynamic(() => import("./hitbox").then((mod) => mod.Hitbox), {
-  loading: () => <Skeleton className="size-10" />,
+  loading: () => (
+    <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
+  ),
 })
 
 type HitboxType = ComponentProps<typeof Hitbox>

@@ -2,7 +2,17 @@
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
 import { motion } from "motion/react"
-import { MagneticText } from "./magnetic-text"
+import dynamic from "next/dynamic"
+import { Skeleton } from "../skeleton"
+
+const MagneticText = dynamic(
+  () => import("./magnetic-text").then((mod) => mod.MagneticText),
+  {
+    loading: () => (
+      <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
+    ),
+  }
+)
 
 const controls = {
   text: {

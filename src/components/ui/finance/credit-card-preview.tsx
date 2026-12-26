@@ -1,9 +1,8 @@
 "use client"
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
-import { Spotlight } from "../interactive/spotlight"
-import { Tilt } from "../interactive/tilt"
-import { CreditCard } from "./credit-card"
+import dynamic from "next/dynamic"
+import { Skeleton } from "../skeleton"
 
 const cardTypes = [
   "transparent",
@@ -20,6 +19,64 @@ const cardTypes = [
   "gradient-strip-vertical",
   "salmon-strip-vertical",
 ] as const
+
+const CreditCardDemo = dynamic(
+  () =>
+    Promise.all([
+      import("./credit-card"),
+      import("../interactive/tilt"),
+      import("../interactive/spotlight"),
+    ]).then(([creditMod, tiltMod, spotlightMod]) => {
+      const CreditCard = creditMod.CreditCard
+      const Tilt = tiltMod.Tilt
+      const Spotlight = spotlightMod.Spotlight
+
+      function CreditCardDemo({
+        type,
+        company,
+        cardHolder,
+        width,
+        tilt,
+      }: {
+        type: (typeof cardTypes)[number]
+        company: string
+        cardHolder: string
+        width: number
+        tilt: number
+      }) {
+        return (
+          <Tilt
+            rotationFactor={tilt}
+            isRevese
+            className="w-full rounded-2xl"
+            style={{ maxWidth: width }}
+          >
+            <Spotlight
+              className="bg-foreground/50 blur-2xl"
+              size={128}
+              springOptions={{
+                bounce: 0.3,
+                duration: 0.1,
+              }}
+            />
+            <CreditCard
+              cardHolder={cardHolder}
+              company={company}
+              type={type}
+              width={width}
+            />
+          </Tilt>
+        )
+      }
+
+      return CreditCardDemo
+    }),
+  {
+    loading: () => (
+      <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
+    ),
+  }
+)
 
 const controls = {
   type: {
@@ -61,26 +118,12 @@ export function CreditCardPreview() {
   const { type, company, cardHolder, width, tilt } = useControls(controls)
 
   return (
-    <Tilt
-      rotationFactor={tilt}
-      isRevese
-      className="w-full rounded-2xl"
-      style={{ maxWidth: width }}
-    >
-      <Spotlight
-        className="bg-foreground/50 blur-2xl"
-        size={128}
-        springOptions={{
-          bounce: 0.3,
-          duration: 0.1,
-        }}
-      />
-      <CreditCard
-        cardHolder={cardHolder}
-        company={company}
-        type={type as (typeof cardTypes)[number]}
-        width={width}
-      />
-    </Tilt>
+    <CreditCardDemo
+      cardHolder={cardHolder}
+      company={company}
+      tilt={tilt}
+      type={type as (typeof cardTypes)[number]}
+      width={width}
+    />
   )
 }

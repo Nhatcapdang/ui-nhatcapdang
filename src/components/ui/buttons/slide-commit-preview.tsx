@@ -1,7 +1,20 @@
 "use client"
 
-import { SlideCommit } from "@/components/ui/buttons/slide-commit"
 import { useControls } from "@/components/ui/card-component/customize-ctx"
+import dynamic from "next/dynamic"
+import { Skeleton } from "../skeleton"
+
+const SlideCommit = dynamic(
+  () =>
+    import("@/components/ui/buttons/slide-commit").then(
+      (mod) => mod.SlideCommit
+    ),
+  {
+    loading: () => (
+      <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
+    ),
+  }
+)
 
 const controls = {
   threshold: {

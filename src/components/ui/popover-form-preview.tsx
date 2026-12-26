@@ -1,22 +1,30 @@
 "use client"
 
 import { Monitor, Moon, Sun } from "lucide-react"
+import dynamic from "next/dynamic"
 import { useEffect, useState } from "react"
 
-import {
-  PopoverForm,
-  PopoverFormButton,
-  PopoverFormCutOutLeftIcon,
-  PopoverFormCutOutRightIcon,
-  PopoverFormSeparator,
-  PopoverFormSuccess,
-} from "@/components/ui/popover-form"
+import { Skeleton } from "./skeleton"
 
 type FormState = "idle" | "loading" | "success"
 
 type Theme = "light" | "dark" | "system"
 
-export function ColorThemeSwitcherExample() {
+type PopoverFormModule = typeof import("@/components/ui/popover-form")
+
+const previewSkeleton = (
+  <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
+)
+
+function loadPopoverForm() {
+  return import("@/components/ui/popover-form")
+}
+
+function ColorThemeSwitcherExampleView({
+  PopoverForm,
+}: {
+  PopoverForm: PopoverFormModule["PopoverForm"]
+}) {
   const [theme, setTheme] = useState<Theme>("system")
   const [systemTheme, setSystemTheme] = useState<"light" | "dark">("light")
   const [open, setOpen] = useState(false)
@@ -95,7 +103,14 @@ export function ColorThemeSwitcherExample() {
   )
 }
 
-export function ContactFormExample() {
+function ContactFormExampleView({
+  PopoverForm,
+  PopoverFormButton,
+  PopoverFormCutOutLeftIcon,
+  PopoverFormCutOutRightIcon,
+  PopoverFormSeparator,
+  PopoverFormSuccess,
+}: PopoverFormModule) {
   const [formState, setFormState] = useState<FormState>("idle")
   const [open, setOpen] = useState(false)
   const [name, setName] = useState("")
@@ -210,11 +225,53 @@ export function ContactFormExample() {
   )
 }
 
+export const ColorThemeSwitcherExample = dynamic(
+  () =>
+    loadPopoverForm().then((mod) => {
+      function ColorThemeSwitcherExample() {
+        return <ColorThemeSwitcherExampleView PopoverForm={mod.PopoverForm} />
+      }
+
+      return ColorThemeSwitcherExample
+    }),
+  {
+    loading: () => previewSkeleton,
+  }
+)
+
+export const ContactFormExample = dynamic(
+  () =>
+    loadPopoverForm().then((mod) => {
+      function ContactFormExample() {
+        return <ContactFormExampleView {...mod} />
+      }
+
+      return ContactFormExample
+    }),
+  {
+    loading: () => previewSkeleton,
+  }
+)
+
+const PopoverFormPreviewDemo = dynamic(
+  () =>
+    loadPopoverForm().then((mod) => {
+      function PopoverFormPreviewDemo() {
+        return (
+          <div className="grid grid-cols-1 grid-rows-2 gap-4">
+            <ContactFormExampleView {...mod} />
+            <ColorThemeSwitcherExampleView PopoverForm={mod.PopoverForm} />
+          </div>
+        )
+      }
+
+      return PopoverFormPreviewDemo
+    }),
+  {
+    loading: () => previewSkeleton,
+  }
+)
+
 export default function PopoverFormPreview() {
-  return (
-    <div className="grid grid-cols-1 grid-rows-2 gap-4">
-      <ContactFormExample />
-      <ColorThemeSwitcherExample />
-    </div>
-  )
+  return <PopoverFormPreviewDemo />
 }
