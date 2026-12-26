@@ -3,19 +3,12 @@ title: Cloud Orbit
 description: A center image cycles through a set while smaller images orbit around it and cycle on the same timer. UI Nhatcapdang.
 ---
 
+import { cloudOrbitMeta } from "@/components/ui/cloud-orbit-meta"
 import { CloudOrbitPreview } from "@/components/ui/cloud-orbit-preview"
 
-<CustomizeProvider
-  name="Cloud Orbit"
-  description="A center image cycles through a set while smaller images orbit around it and cycle on the same timer. UI Nhatcapdang."
-  tags={["Images", "Motion"]}
-  related={[]}
-  source={["src/components/ui/cloud-orbit.tsx"]}
->
-  <CardComponent hiddenLink>
-    <CloudOrbitPreview />
-  </CardComponent>
-</CustomizeProvider>
+<ComponentCard hiddenLink {...cloudOrbitMeta}>
+  <CloudOrbitPreview />
+</ComponentCard>
 
 ## Installation
 

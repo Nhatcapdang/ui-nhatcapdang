@@ -3,18 +3,45 @@
 import { StepperFormDemo } from "@/blocks/auth/multi-step-form"
 import { NhatcapdangShader } from "@/nhatcapdang"
 import { Tilt, TiltContent } from "@animate-ui/react/primitives/effects/tilt"
+import { slideCommitMeta } from "./ui/buttons/slide-commit-meta"
 import { SlideCommitPreview } from "./ui/buttons/slide-commit-preview"
+import { Card, CardContent } from "./ui/card"
 import CardComponent from "./ui/card-component"
+import { ComponentCard } from "./ui/card-component/component-card"
 import { CustomizeProvider } from "./ui/card-component/customize-ctx"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselCounter,
+  CarouselDots,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "./ui/carousel"
 import ImageTrail from "./ui/cursors/trailing-image"
-import ImageTrailingPreview from "./ui/cursors/trailing-image-preview"
+import { trailingImageMeta } from "./ui/cursors/trailing-image-meta"
+import { TrailingImagePreview } from "./ui/cursors/trailing-image-preview"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "./ui/hover-card"
 import LinkPreview from "./ui/link-preview"
 import { SwingGrid } from "./ui/scroll/swing-grid"
 import { RotatingText } from "./ui/texts/rotating-text"
+import { rotatingTextMeta } from "./ui/texts/rotating-text-meta"
 export default function Test() {
   return (
     <div>
+      <Carousel opts={{ loop: true, align: "center", scale: 0.8, visible: 3 }}>
+        <CarouselContent className="-ml-1">
+          {Array.from({ length: 5 }).map((_, index) => (
+            <CarouselItem key={index} className="pl-1">
+              {index}
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious />
+        <CarouselNext />
+        <CarouselDots />
+        <CarouselCounter />
+      </Carousel>
       {/* <InvertedCursor /> */}
       <Tilt maxTilt={10}>
         <TiltContent>
@@ -72,44 +99,18 @@ export default function Test() {
         </CardComponent>
       </CustomizeProvider>
       <div className="grid w-full grid-cols-1 gap-4 [contain-intrinsic-size:auto_320px] [content-visibility:auto] lg:grid-cols-2">
-        <CustomizeProvider
-          name="Trailing image"
-          description="A trailing effect where the images move with the mouse."
-          tags={["Cursors", "Images", "Motion"]}
-          related={["Download", "Receipt", "Fuse", "Magnetic"]}
-          source={["src/components/ui/cursors/trailing-image.tsx"]}
-        >
-          <CardComponent>
-            <ImageTrailingPreview />
-          </CardComponent>
-        </CustomizeProvider>
+        <ComponentCard {...trailingImageMeta}>
+          <TrailingImagePreview />
+        </ComponentCard>
         {Array.from({ length: 10 }).map((_, index) => (
-          <CustomizeProvider
-            key={index}
-            name="Slide commit"
-            description="A slide commit button."
-            tags={["Buttons", "Drag", "Motion"]}
-            related={["Download", "Receipt", "Fuse", "Magnetic"]}
-            source={["src/components/ui/buttons/slide-commit.tsx"]}
-          >
-            <CardComponent key={index}>
-              <SlideCommitPreview />
-            </CardComponent>
-          </CustomizeProvider>
+          <ComponentCard key={index} {...slideCommitMeta}>
+            <SlideCommitPreview />
+          </ComponentCard>
         ))}
         {Array.from({ length: 10 }).map((_, index) => (
-          <CustomizeProvider
-            key={index}
-            name="Rotating text"
-            description="A text that rotates around a circle."
-            tags={["Text", "Motion"]}
-            related={["Download", "Receipt", "Fuse", "Magnetic"]}
-            source={["src/components/ui/texts/rotating-text.tsx"]}
-          >
-            <CardComponent>
-              <RotatingText text="Nhat Cap Dang • " />
-            </CardComponent>
-          </CustomizeProvider>
+          <ComponentCard key={index} {...rotatingTextMeta}>
+            <RotatingText text="Nhat Cap Dang • " />
+          </ComponentCard>
         ))}
       </div>
     </div>

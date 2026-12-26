@@ -3,19 +3,12 @@ title: Rotating Text
 description: Text set on a circle spins slowly around a center badge; hovering speeds the spin up and the arrow in the middle turns to point the way. UI Nhatcapdang.
 ---
 
+import { rotatingTextMeta } from "@/components/ui/texts/rotating-text-meta"
 import { RotatingTextPreview } from "@/components/ui/texts/rotating-text-preview"
 
-<CustomizeProvider
-  name="Rotating Text"
-  description="Text set on a circle spins slowly around a center badge. Hovering speeds the spin up and the arrow in the middle turns to point the way; leaving eases the spin back down. Reduced motion keeps the ring still. UI Nhatcapdang."
-  tags={["Texts", "Hover", "Motion"]}
-  related={["Circular Text", "Highlighter", "Infinite Ribbon"]}
-  source={["src/components/ui/texts/rotating-text.tsx"]}
->
-  <CardComponent hiddenLink>
-    <RotatingTextPreview />
-  </CardComponent>
-</CustomizeProvider>
+<ComponentCard hiddenLink {...rotatingTextMeta}>
+  <RotatingTextPreview />
+</ComponentCard>
 ## Installation
 
 <CodeBlockTabs defaultValue="npm">

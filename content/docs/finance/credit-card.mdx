@@ -3,23 +3,12 @@ title: Credit Card
 description: A payment card that tilts toward the pointer and flips to the back when clicked. UI Nhatcapdang.
 ---
 
+import { creditCardMeta } from "@/components/ui/finance/credit-card-meta"
 import { CreditCardPreview } from "@/components/ui/finance/credit-card-preview"
 
-<CustomizeProvider
-  name="Credit Card"
-  description="A payment card that tilts toward the pointer and flips to the back when clicked. UI Nhatcapdang."
-  tags={["Finance", "Keyboard", "Motion"]}
-  related={[]}
-  source={[
-    "src/components/ui/finance/credit-card.tsx",
-    "src/components/ui/interactive/spotlight.tsx",
-    "src/components/ui/interactive/tilt.tsx",
-  ]}
->
-  <CardComponent hiddenLink>
-    <CreditCardPreview />
-  </CardComponent>
-</CustomizeProvider>
+<ComponentCard hiddenLink {...creditCardMeta}>
+  <CreditCardPreview />
+</ComponentCard>
 
 ## Installation
 

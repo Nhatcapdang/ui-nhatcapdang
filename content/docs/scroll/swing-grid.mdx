@@ -3,19 +3,12 @@ title: Swing Grid
 description: Columns and rows drift apart as you scroll, and the columns tilt with the scroll, then spring upright. UI Nhatcapdang.
 ---
 
+import { swingGridMeta } from "@/components/ui/scroll/swing-grid-meta"
 import { SwingGridPreview } from "@/components/ui/scroll/swing-grid-preview"
 
-<CustomizeProvider
-  name="Swing Grid"
-  description="Columns travel vertically and rows travel sideways as you scroll. The columns tilt with scroll speed and spring back upright when the scroll stops. Scrolling up reverses the swing. Reduced motion holds the grid still. UI Nhatcapdang."
-  tags={["Scroll", "Images", "Motion"]}
-  related={["Scroll Reel", "Name Reel", "Scroll Based Velocity"]}
-  source={["src/components/ui/scroll/swing-grid.tsx"]}
->
-  <CardComponent hiddenLink>
-    <SwingGridPreview />
-  </CardComponent>
-</CustomizeProvider>
+<ComponentCard hiddenLink {...swingGridMeta}>
+  <SwingGridPreview />
+</ComponentCard>
 
 ## Installation
 

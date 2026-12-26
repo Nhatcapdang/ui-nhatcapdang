@@ -3,19 +3,12 @@ title: Highlighter
 description: Draws a rough-notation mark around its children, such as a highlight, underline, or circle. UI Nhatcapdang.
 ---
 
+import { highlighterMeta } from "@/components/ui/texts/highlighter-meta"
 import { HighlighterPreview } from "@/components/ui/texts/highlighter-preview"
 
-<CustomizeProvider
-  name="Highlighter"
-  description="Draws a rough-notation mark around its children, such as a highlight, underline, or circle. UI Nhatcapdang."
-  tags={["Texts", "Motion"]}
-  related={["Rotating Text", "Circular Text", "Infinite Ribbon"]}
-  source={["src/components/ui/texts/highlighter.tsx"]}
->
-  <CardComponent hiddenLink>
-    <HighlighterPreview />
-  </CardComponent>
-</CustomizeProvider>
+<ComponentCard hiddenLink {...highlighterMeta}>
+  <HighlighterPreview />
+</ComponentCard>
 
 ## Installation
 

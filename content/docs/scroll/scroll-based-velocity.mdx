@@ -3,19 +3,12 @@ title: Scroll Based Velocity
 description: Rows of repeated text scroll sideways, then speed up and can reverse with the page scroll velocity. UI Nhatcapdang.
 ---
 
+import { scrollBasedVelocityMeta } from "@/components/ui/scroll/scroll-based-velocity-meta"
 import { ScrollBasedVelocityPreview } from "@/components/ui/scroll/scroll-based-velocity-preview"
 
-<CustomizeProvider
-  name="Scroll Based Velocity"
-  description="Rows of repeated text scroll sideways, then speed up and can reverse with the page scroll velocity. UI Nhatcapdang."
-  tags={["Scroll", "Motion"]}
-  related={["Name Reel", "Scroll Reel", "Swing Grid"]}
-  source={["src/components/ui/scroll/scroll-based-velocity.tsx"]}
->
-  <CardComponent hiddenLink>
-    <ScrollBasedVelocityPreview />
-  </CardComponent>
-</CustomizeProvider>
+<ComponentCard hiddenLink {...scrollBasedVelocityMeta}>
+  <ScrollBasedVelocityPreview />
+</ComponentCard>
 
 ## Installation
 

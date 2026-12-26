@@ -3,19 +3,12 @@ title: Trailing Image
 description: Moving the pointer drops a trail of images that glide toward the cursor and fade out. UI Nhatcapdang.
 ---
 
-import TrailingImagePreview from "@/components/ui/cursors/trailing-image-preview.tsx"
+import { trailingImageMeta } from "@/components/ui/cursors/trailing-image-meta"
+import { TrailingImagePreview } from "@/components/ui/cursors/trailing-image-preview"
 
-<CustomizeProvider
-  name="Trailing Image"
-  description="Moving the pointer drops a trail of images that glide toward the cursor and fade out. UI Nhatcapdang."
-  tags={["Cursors", "Images", "Motion"]}
-  related={["Cursor Cards", "Magnetic Text", "Inverted Cursor"]}
-  source={["src/components/ui/cursors/trailing-image.tsx"]}
->
-  <CardComponent hiddenLink>
-    <TrailingImagePreview />
-  </CardComponent>
-</CustomizeProvider>
+<ComponentCard hiddenLink {...trailingImageMeta}>
+  <TrailingImagePreview />
+</ComponentCard>
 
 ## Installation
 

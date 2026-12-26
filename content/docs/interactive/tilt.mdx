@@ -3,19 +3,12 @@ title: Tilt
 description: A surface that tilts in 3D toward the pointer and settles flat when the pointer leaves. UI Nhatcapdang.
 ---
 
+import { tiltMeta } from "@/components/ui/interactive/tilt-meta"
 import { TiltPreview } from "@/components/ui/interactive/tilt-preview"
 
-<CustomizeProvider
-  name="Tilt"
-  description="A surface that tilts in 3D toward the pointer and settles flat when the pointer leaves. UI Nhatcapdang."
-  tags={["Interactive", "Motion"]}
-  related={["Spotlight"]}
-  source={["src/components/ui/interactive/tilt.tsx"]}
->
-  <CardComponent hiddenLink>
-    <TiltPreview />
-  </CardComponent>
-</CustomizeProvider>
+<ComponentCard hiddenLink {...tiltMeta}>
+  <TiltPreview />
+</ComponentCard>
 
 ## Installation
 

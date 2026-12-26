@@ -3,19 +3,12 @@ title: Hitbox
 description: Extends the clickable area of its child so a small control is easier to hit. UI Nhatcapdang.
 ---
 
+import { hitboxMeta } from "@/components/ui/utilities/hitbox-meta"
 import { HitboxPreview } from "@/components/ui/utilities/hitbox-preview"
 
-<CustomizeProvider
-  name="Hitbox"
-  description="Extends the clickable area of its child so a small control is easier to hit. The extra area belongs to that element, so the click still lands on the control. UI Nhatcapdang."
-  tags={["Utilities", "Accessibility"]}
-  related={[]}
-  source={["src/components/ui/hitbox.tsx"]}
->
-  <CardComponent hiddenLink>
-    <HitboxPreview />
-  </CardComponent>
-</CustomizeProvider>
+<ComponentCard hiddenLink {...hitboxMeta}>
+  <HitboxPreview />
+</ComponentCard>
 
 ## Installation
 

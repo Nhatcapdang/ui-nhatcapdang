@@ -28,7 +28,7 @@ const controls = {
   },
 }
 
-export default function TrailingImagePreview() {
+export function TrailingImagePreview() {
   const { threshold, exit, tilt } = useControls(controls)
 
   return (

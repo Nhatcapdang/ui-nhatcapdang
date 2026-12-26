@@ -3,22 +3,12 @@ title: Fluid Tabs
 description: A pill tab list whose selected indicator springs from tab to tab. UI Nhatcapdang.
 ---
 
+import { fluidTabsMeta } from "@/components/ui/navigation/fluid-tabs-meta"
 import { FluidTabsPreview } from "@/components/ui/navigation/fluid-tabs-preview"
 
-<CustomizeProvider
-  name="Fluid Tabs"
-  description="A pill tab list whose selected indicator springs from tab to tab. UI Nhatcapdang."
-  tags={["Navigation", "Keyboard", "Motion"]}
-  related={["Flower Menu", "Smooth Tab", "Speed Dial"]}
-  source={[
-    "src/components/ui/navigation/fluid-tabs.tsx",
-    "src/components/ui/navigation/shared.ts",
-  ]}
->
-  <CardComponent hiddenLink>
-    <FluidTabsPreview />
-  </CardComponent>
-</CustomizeProvider>
+<ComponentCard hiddenLink {...fluidTabsMeta}>
+  <FluidTabsPreview />
+</ComponentCard>
 
 ## Installation
 

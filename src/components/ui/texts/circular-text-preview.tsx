@@ -3,6 +3,7 @@
 import { useControls } from "@/components/ui/card-component/customize-ctx"
 import dynamic from "next/dynamic"
 import { Skeleton } from "../skeleton"
+
 const CircularText = dynamic(() => import("./circular-text"), {
   loading: () => (
     <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />

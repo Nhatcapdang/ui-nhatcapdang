@@ -3,22 +3,12 @@ title: Speed Dial
 description: A round plus button opens a line of icon actions, then closes after a choice, an outside click, or Escape. UI Nhatcapdang.
 ---
 
+import { speedDialMeta } from "@/components/ui/navigation/speed-dial-meta"
 import { SpeedDialPreview } from "@/components/ui/navigation/speed-dial-preview"
 
-<CustomizeProvider
-  name="Speed Dial"
-  description="A round plus button opens a line of icon actions, then closes after a choice, an outside click, or Escape. UI Nhatcapdang."
-  tags={["Navigation", "Keyboard"]}
-  related={["Flower Menu", "Fluid Tabs", "Smooth Tab"]}
-  source={[
-    "src/components/ui/navigation/speed-dial.tsx",
-    "src/components/ui/navigation/speed-dial.css",
-  ]}
->
-  <CardComponent hiddenLink>
-    <SpeedDialPreview />
-  </CardComponent>
-</CustomizeProvider>
+<ComponentCard hiddenLink {...speedDialMeta}>
+  <SpeedDialPreview />
+</ComponentCard>
 
 ## Installation
 

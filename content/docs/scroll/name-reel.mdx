@@ -3,19 +3,12 @@ title: Name Reel
 description: Prints travel down a diagonal while names scroll across the middle, and the name at the center turns teal. UI Nhatcapdang.
 ---
 
+import { nameReelMeta } from "@/components/ui/scroll/name-reel-meta"
 import { NameReelPreview } from "@/components/ui/scroll/name-reel-preview"
 
-<CustomizeProvider
-  name="Name Reel"
-  description="Prints travel down a diagonal while a line of names scrolls across the middle. The name whose print crosses the center turns teal. Reduced motion holds a still frame. UI Nhatcapdang."
-  tags={["Scroll", "Images", "Motion"]}
-  related={["Scroll Reel", "Swing Grid", "Scroll Based Velocity"]}
-  source={["src/components/ui/scroll/name-reel.tsx"]}
->
-  <CardComponent hiddenLink>
-    <NameReelPreview />
-  </CardComponent>
-</CustomizeProvider>
+<ComponentCard hiddenLink {...nameReelMeta}>
+  <NameReelPreview />
+</ComponentCard>
 
 ## Installation
 

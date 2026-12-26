@@ -3,6 +3,9 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { buttonVariants } from "@/components/ui/button"
+import { slideCommitMeta } from "@/components/ui/buttons/slide-commit-meta"
+import { SlideCommitPreview } from "@/components/ui/buttons/slide-commit-preview"
+import { ComponentCard } from "@/components/ui/card-component/component-card"
 import { FAQ } from "@/components/ui/faq"
 import { baseOptions } from "@/lib/layout.shared"
 import { getShareMetadata } from "@/lib/og"
@@ -267,64 +270,12 @@ export default function Page() {
             <section
               id="components"
               aria-labelledby="components-heading"
-              className="scroll-mt-20"
+              className="mx-auto grid max-w-6xl scroll-mt-20 grid-cols-1 gap-4 px-4 py-16 sm:px-6 lg:grid-cols-12"
             >
-              <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-                <h2
-                  id="components-heading"
-                  className="text-3xl font-medium tracking-tight"
-                >
-                  See them in action
-                </h2>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                  {components.length} placeholder cards stand in for the
-                  Nhatcapdang library. Slide commit and rotating text already
-                  link to the Nhatcapdang docs.
-                </p>
-                <div className="mt-8 grid gap-4 md:grid-cols-6">
-                  {featured.map((item, index) => (
-                    <Link
-                      key={item.id}
-                      href={item.href}
-                      className={cn(
-                        "group flex flex-col overflow-hidden rounded-2xl border bg-card/70 transition-colors duration-200 hover:bg-card",
-                        index < 2 ? "md:col-span-3" : "md:col-span-2"
-                      )}
-                    >
-                      <PlaceholderPreview index={index} tall={index < 2} />
-                      <span className="flex items-center justify-between gap-3 border-t px-4 py-3">
-                        <span className="text-sm font-medium">
-                          {item.title}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                          {item.placeholder ? "Placeholder" : item.category}
-                          <ArrowRightIcon
-                            aria-hidden="true"
-                            className="size-3"
-                          />
-                        </span>
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-                <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  {components.map((item, index) => (
-                    <li key={item.id}>
-                      <Link
-                        href={item.href}
-                        className="flex flex-col overflow-hidden rounded-xl border bg-card/50 transition-colors duration-200 hover:bg-card"
-                      >
-                        <PlaceholderPreview index={index + 3} />
-                        <span className="flex items-baseline justify-between gap-2 px-3 py-2.5">
-                          <span className="truncate text-sm">{item.title}</span>
-                          <span className="shrink-0 text-[11px] text-muted-foreground">
-                            {item.placeholder ? "Placeholder" : "Docs"}
-                          </span>
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+              <div className="col-span-12 lg:col-span-4">
+                <ComponentCard {...slideCommitMeta}>
+                  <SlideCommitPreview />
+                </ComponentCard>
               </div>
             </section>
             <section aria-labelledby="install-heading" className="border-t">
@@ -337,9 +288,8 @@ export default function Page() {
                     One command, and the code is yours.
                   </h2>
                   <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-                    Copy-paste Nhatcapdang React components built with
-                    shadcn/ui and Tailwind CSS. Open source, accessible,
-                    production-ready.
+                    Copy-paste Nhatcapdang React components built with shadcn/ui
+                    and Tailwind CSS. Open source, accessible, production-ready.
                   </p>
                   <Link
                     href="/docs"

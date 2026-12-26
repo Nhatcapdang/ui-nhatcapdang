@@ -3,22 +3,12 @@ title: Flower Menu
 description: A round toggle blooms a ring of icon links, then folds them back when the menu closes. UI Nhatcapdang.
 ---
 
+import { flowerMenuMeta } from "@/components/ui/navigation/flower-menu-meta"
 import { FlowerMenuPreview } from "@/components/ui/navigation/flower-menu-preview"
 
-<CustomizeProvider
-  name="Flower Menu"
-  description="A round toggle blooms a ring of icon links, then folds them back when the menu closes. UI Nhatcapdang."
-  tags={["Navigation", "Keyboard"]}
-  related={["Fluid Tabs", "Smooth Tab", "Speed Dial"]}
-  source={[
-    "src/components/ui/navigation/flower-menu.tsx",
-    "src/components/ui/navigation/flower-menu.css",
-  ]}
->
-  <CardComponent hiddenLink>
-    <FlowerMenuPreview />
-  </CardComponent>
-</CustomizeProvider>
+<ComponentCard hiddenLink {...flowerMenuMeta}>
+  <FlowerMenuPreview />
+</ComponentCard>
 
 ## Installation
 

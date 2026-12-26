@@ -3,19 +3,12 @@ title: Spotlight
 description: A blurred glow follows the pointer inside the parent and fades out when the pointer leaves. UI Nhatcapdang.
 ---
 
+import { spotlightMeta } from "@/components/ui/interactive/spotlight-meta"
 import { SpotlightPreview } from "@/components/ui/interactive/spotlight-preview"
 
-<CustomizeProvider
-  name="Spotlight"
-  description="A blurred glow follows the pointer inside the parent and fades out when the pointer leaves. UI Nhatcapdang."
-  tags={["Interactive", "Motion"]}
-  related={["Tilt"]}
-  source={["src/components/ui/interactive/spotlight.tsx"]}
->
-  <CardComponent hiddenLink>
-    <SpotlightPreview />
-  </CardComponent>
-</CustomizeProvider>
+<ComponentCard hiddenLink {...spotlightMeta}>
+  <SpotlightPreview />
+</ComponentCard>
 
 ## Installation
 

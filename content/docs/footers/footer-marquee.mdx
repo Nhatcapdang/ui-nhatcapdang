@@ -4,22 +4,12 @@ description: A footer whose giant wordmark speeds up and leans with scroll, scru
 ---
 
 import { FooterMarquee } from "@/components/ui/footers/footer-marquee"
+import { footerMarqueeMeta } from "@/components/ui/footers/footer-marquee-meta"
 import { FooterMarqueePreview } from "@/components/ui/footers/footer-marquee-preview"
 
-<CustomizeProvider
-  name="Footer marquee"
-  description="The wordmark loops, speeds up and leans with scroll, scrubs and throws when dragged, and slows to a crawl on hover. Reduced motion shows the word once, still. UI Nhatcapdang."
-  tags={["Footers", "Motion", "Scroll"]}
-  related={[]}
-  source={[
-    "src/components/ui/footers/footer-marquee.tsx",
-    "src/components/ui/marquee.tsx",
-  ]}
->
-  <CardComponent hiddenLink>
-    <FooterMarqueePreview />
-  </CardComponent>
-</CustomizeProvider>
+<ComponentCard hiddenLink {...footerMarqueeMeta}>
+  <FooterMarqueePreview />
+</ComponentCard>
 
 ## Installation
 

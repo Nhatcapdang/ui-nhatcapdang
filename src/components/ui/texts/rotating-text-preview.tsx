@@ -3,6 +3,7 @@
 import { useControls } from "@/components/ui/card-component/customize-ctx"
 import dynamic from "next/dynamic"
 import { Skeleton } from "../skeleton"
+
 const RotatingText = dynamic(
   () =>
     import("./rotating-text").then((module) => ({

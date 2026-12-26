@@ -3,6 +3,7 @@ import defaultMdxComponents from "fumadocs-ui/mdx"
 import type { MDXComponents } from "mdx/types"
 import { ComponentProps } from "react"
 import CardComponent from "./ui/card-component"
+import { ComponentCard } from "./ui/card-component/component-card"
 import { CustomizeProvider } from "./ui/card-component/customize-ctx"
 import { FileSource } from "./ui/card-component/file-source"
 
@@ -17,6 +18,7 @@ export function getMDXComponents(components?: MDXComponents) {
     ...components,
     CustomizeProvider,
     CardComponent,
+    ComponentCard,
     FileSource,
   } satisfies MDXComponents
 }

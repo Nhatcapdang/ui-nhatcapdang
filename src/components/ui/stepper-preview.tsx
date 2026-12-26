@@ -14,7 +14,8 @@ import {
   StepperTrigger,
 } from "@/components/ui/stepper"
 import { Button } from "./button"
-import { useControls } from "./card-component/customize-ctx"
+import { useControls } from "@/components/ui/card-component/customize-ctx"
+
 const controls = {
   orientation: {
     type: "select" as const,

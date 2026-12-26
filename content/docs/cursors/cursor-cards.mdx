@@ -3,19 +3,12 @@ title: Cursor Cards
 description: Cards light a radial glow and a colored border that follow the pointer when it comes near. UI Nhatcapdang.
 ---
 
+import { cursorCardsMeta } from "@/components/ui/cursors/cursor-cards-meta"
 import { CursorCardsPreview } from "@/components/ui/cursors/cursor-cards-preview"
 
-<CustomizeProvider
-  name="Cursor Cards"
-  description="Cards light a radial glow and a colored border that follow the pointer when it comes near. UI Nhatcapdang."
-  tags={["Cursors", "Motion"]}
-  related={["Trailing Image", "Magnetic Text", "Inverted Cursor"]}
-  source={["src/components/ui/cursors/cursor-cards.tsx"]}
->
-  <CardComponent hiddenLink>
-    <CursorCardsPreview />
-  </CardComponent>
-</CustomizeProvider>
+<ComponentCard hiddenLink {...cursorCardsMeta}>
+  <CursorCardsPreview />
+</ComponentCard>
 
 ## Installation
 
