@@ -2,18 +2,14 @@
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
 import { motion } from "motion/react"
-import dynamic from "next/dynamic"
-import { ComponentProps } from "react"
+import { lazy, type ComponentProps } from "react"
 import { Checkbox } from "../checkbox"
-import { Skeleton } from "../skeleton"
 
-const Hitbox = dynamic(() => import("./hitbox").then((mod) => mod.Hitbox), {
-  loading: () => (
-    <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
-  ),
-})
+const Hitbox = lazy(() =>
+  import("./hitbox").then((mod) => ({ default: mod.Hitbox }))
+)
 
-type HitboxType = ComponentProps<typeof Hitbox>
+type HitboxType = ComponentProps<typeof import("./hitbox").Hitbox>
 
 const controls = {
   size: {

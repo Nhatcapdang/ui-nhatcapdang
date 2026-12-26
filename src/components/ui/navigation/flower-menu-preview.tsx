@@ -11,15 +11,10 @@ import {
   User,
 } from "lucide-react"
 import { motion } from "motion/react"
-import dynamic from "next/dynamic"
+import { lazy } from "react"
 import { useControls } from "@/components/ui/card-component/customize-ctx"
-import { Skeleton } from "../skeleton"
 
-const FlowerMenu = dynamic(() => import("./flower-menu"), {
-  loading: () => (
-    <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
-  ),
-})
+const FlowerMenu = lazy(() => import("./flower-menu"))
 
 const menuItems = [
   {

@@ -9,6 +9,8 @@ import { Card, CardContent } from "./ui/card"
 import CardComponent from "./ui/card-component"
 import { ComponentCard } from "./ui/card-component/component-card"
 import { CustomizeProvider } from "./ui/card-component/customize-ctx"
+
+import { Suspense } from "react"
 import {
   Carousel,
   CarouselContent,
@@ -26,6 +28,7 @@ import LinkPreview from "./ui/link-preview"
 import { SwingGrid } from "./ui/scroll/swing-grid"
 import { RotatingText } from "./ui/texts/rotating-text"
 import { rotatingTextMeta } from "./ui/texts/rotating-text-meta"
+
 export default function Test() {
   return (
     <div>
@@ -53,7 +56,7 @@ export default function Test() {
       <HoverCard>
         <HoverCardTrigger>Slide commit</HoverCardTrigger>
         <HoverCardContent className="w-80 overflow-hidden p-0">
-          <div className="flex min-h-36 items-center justify-center bg-background px-4 py-8">
+          <div className="relative flex min-h-36 items-center justify-center bg-background px-4 py-8">
             <CustomizeProvider
               name="Slide commit"
               description="A slide commit button."

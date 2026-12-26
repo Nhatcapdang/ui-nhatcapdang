@@ -2,71 +2,22 @@
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
 import { motion } from "motion/react"
-import dynamic from "next/dynamic"
-import { Skeleton } from "../skeleton"
+import { lazy } from "react"
+
+const CursorCard = lazy(() =>
+  import("./cursor-cards").then((mod) => ({ default: mod.CursorCard }))
+)
+const CursorCardsContainer = lazy(() =>
+  import("./cursor-cards").then((mod) => ({
+    default: mod.CursorCardsContainer,
+  }))
+)
 
 const cards = [
   { title: "Design", body: "Tokens, type, and layout." },
   { title: "Motion", body: "Springs that follow the pointer." },
   { title: "Ship", body: "A card that lights on approach." },
 ]
-
-const CursorCardsDemo = dynamic(
-  () =>
-    import("./cursor-cards").then((mod) => {
-      const CursorCard = mod.CursorCard
-      const CursorCardsContainer = mod.CursorCardsContainer
-
-      function CursorCardsDemo({
-        proximityRange,
-        illuminationRadius,
-        illuminationOpacity,
-        primaryHue,
-        secondaryHue,
-        borderColor,
-      }: {
-        proximityRange: number
-        illuminationRadius: number
-        illuminationOpacity: number
-        primaryHue: string
-        secondaryHue: string
-        borderColor: string
-      }) {
-        return (
-          <motion.div layoutId="cursor-cards">
-            <CursorCardsContainer
-              className="grid w-full max-w-md grid-cols-1 gap-3 p-4 sm:grid-cols-3"
-              proximityRange={proximityRange}
-            >
-              {cards.map((card) => (
-                <CursorCard
-                  borderColor={borderColor}
-                  className="rounded-2xl"
-                  illuminationOpacity={illuminationOpacity}
-                  illuminationRadius={illuminationRadius}
-                  key={card.title}
-                  primaryHue={primaryHue}
-                  secondaryHue={secondaryHue}
-                >
-                  <div className="flex min-h-28 flex-col justify-center gap-1 p-4">
-                    <p className="text-sm font-medium">{card.title}</p>
-                    <p className="text-xs text-muted-foreground">{card.body}</p>
-                  </div>
-                </CursorCard>
-              ))}
-            </CursorCardsContainer>
-          </motion.div>
-        )
-      }
-
-      return CursorCardsDemo
-    }),
-  {
-    loading: () => (
-      <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
-    ),
-  }
-)
 
 const controls = {
   proximityRange: {
@@ -123,13 +74,28 @@ export function CursorCardsPreview() {
   } = useControls(controls)
 
   return (
-    <CursorCardsDemo
-      borderColor={borderColor}
-      illuminationOpacity={illuminationOpacity}
-      illuminationRadius={illuminationRadius}
-      primaryHue={primaryHue}
-      proximityRange={proximityRange}
-      secondaryHue={secondaryHue}
-    />
+    <motion.div layoutId="cursor-cards">
+      <CursorCardsContainer
+        className="grid w-full max-w-md grid-cols-1 gap-3 p-4 sm:grid-cols-3"
+        proximityRange={proximityRange}
+      >
+        {cards.map((card) => (
+          <CursorCard
+            borderColor={borderColor}
+            className="rounded-2xl"
+            illuminationOpacity={illuminationOpacity}
+            illuminationRadius={illuminationRadius}
+            key={card.title}
+            primaryHue={primaryHue}
+            secondaryHue={secondaryHue}
+          >
+            <div className="flex min-h-28 flex-col justify-center gap-1 p-4">
+              <p className="text-sm font-medium">{card.title}</p>
+              <p className="text-xs text-muted-foreground">{card.body}</p>
+            </div>
+          </CursorCard>
+        ))}
+      </CursorCardsContainer>
+    </motion.div>
   )
 }

@@ -1,13 +1,12 @@
 "use client"
 
-import dynamic from "next/dynamic"
-import { Skeleton } from "../skeleton"
+import { lazy } from "react"
 
-export const FluidTabsPreview = dynamic(
-  () =>
-    import("./fluid-tabs").then((mod) => {
-      const FluidTabs = mod.default
-      return function FluidTabsDemo() {
+const FluidTabsDemo = lazy(() =>
+  import("./fluid-tabs").then((mod) => {
+    const FluidTabs = mod.default
+    return {
+      default: function FluidTabsDemo() {
         return (
           <FluidTabs>
             <FluidTabs.List aria-label="Sections">
@@ -23,11 +22,11 @@ export const FluidTabsPreview = dynamic(
             </FluidTabs.List>
           </FluidTabs>
         )
-      }
-    }),
-  {
-    loading: () => (
-      <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
-    ),
-  }
+      },
+    }
+  })
 )
+
+export function FluidTabsPreview() {
+  return <FluidTabsDemo />
+}

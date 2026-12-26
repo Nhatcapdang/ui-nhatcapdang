@@ -1,16 +1,10 @@
 "use client"
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
-import dynamic from "next/dynamic"
-import { Skeleton } from "../skeleton"
+import { lazy } from "react"
 
-const FooterMarquee = dynamic(
-  () => import("./footer-marquee").then((mod) => mod.FooterMarquee),
-  {
-    loading: () => (
-      <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
-    ),
-  }
+const FooterMarquee = lazy(() =>
+  import("./footer-marquee").then((mod) => ({ default: mod.FooterMarquee }))
 )
 
 const controls = {

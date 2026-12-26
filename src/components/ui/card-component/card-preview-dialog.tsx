@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge"
 import { useClipboard } from "@mantine/hooks"
 import { ArrowUpRight, Check, Share, Smartphone, XIcon } from "lucide-react"
 import { useRouter } from "next/navigation"
+import { Suspense } from "react"
 import { Button } from "../button"
 import {
   Dialog,
@@ -14,6 +15,7 @@ import {
   DialogTrigger,
 } from "../dialog"
 import { Iphone } from "../iphone"
+import { Skeleton } from "../skeleton"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../tabs"
 import {
   Tooltip,
@@ -200,14 +202,26 @@ export default function CardPreviewDialog({
                   value="preview"
                   className="relative grid min-h-0 place-items-center px-4 sm:px-6 lg:px-8"
                 >
-                  {children}
+                  <Suspense
+                    fallback={
+                      <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
+                    }
+                  >
+                    {children}
+                  </Suspense>
                 </TabsContent>
                 <TabsContent
                   value="phone"
                   className="relative grid min-h-0 place-items-center overflow-hidden px-4 py-4 sm:px-6 sm:py-6 lg:px-8"
                 >
                   <Iphone className="h-full max-h-full w-auto max-w-full">
-                    {children}
+                    <Suspense
+                      fallback={
+                        <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
+                      }
+                    >
+                      {children}
+                    </Suspense>
                   </Iphone>
                 </TabsContent>
                 <TabsContent

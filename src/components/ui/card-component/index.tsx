@@ -6,8 +6,9 @@ import { motion, useReducedMotion } from "motion/react"
 import dynamic from "next/dynamic"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useState, useSyncExternalStore } from "react"
+import { Suspense, useState, useSyncExternalStore } from "react"
 import { Button } from "../button"
+import { Skeleton } from "../skeleton"
 import { useCustomizeContext } from "./customize-ctx"
 const CardPreviewDialog = dynamic(() => import("./card-preview-dialog"))
 
@@ -82,7 +83,13 @@ export default function CardComponent({
               className="not-prose relative flex h-full w-full max-w-full min-w-0 items-center justify-center overflow-hidden pb-13"
               data-slot="preview"
             >
-              {children}
+              <Suspense
+                fallback={
+                  <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
+                }
+              >
+                {children}
+              </Suspense>
             </div>
           </div>
         </div>

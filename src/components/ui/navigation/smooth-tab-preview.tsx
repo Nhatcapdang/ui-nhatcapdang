@@ -3,13 +3,9 @@
 import { SwipeTabItem } from "@/components/ui/navigation/smooth-tab"
 import { cn } from "@/lib/utils"
 import { motion } from "motion/react"
-import dynamic from "next/dynamic"
-import { Skeleton } from "../skeleton"
-const SmoothTab = dynamic(() => import("./smooth-tab"), {
-  loading: () => (
-    <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
-  ),
-})
+import { lazy } from "react"
+
+const SmoothTab = lazy(() => import("./smooth-tab"))
 /**
  * A Notionists face by Zoish (CC0), drawn by DiceBear from the name. It sits
  * over the initials, so they still show if the image can't load.
@@ -153,7 +149,7 @@ const DEFAULT_TABS: SwipeTabItem[] = [
 export function SmoothTabPreview() {
   return (
     <motion.div
-      className="@container w-full min-w-0 max-w-md"
+      className="@container w-full max-w-md min-w-0"
       layoutId="smooth-tab"
     >
       <SmoothTab items={DEFAULT_TABS} />

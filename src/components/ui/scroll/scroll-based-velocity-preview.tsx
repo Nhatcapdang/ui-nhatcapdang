@@ -1,23 +1,18 @@
 "use client"
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
-import dynamic from "next/dynamic"
-import { Skeleton } from "../skeleton"
+import { lazy } from "react"
 
-const ScrollVelocityContainer = dynamic(
-  () =>
-    import("./scroll-based-velocity").then(
-      (mod) => mod.ScrollVelocityContainer
-    ),
-  {
-    loading: () => (
-      <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
-    ),
-  }
+const ScrollVelocityContainer = lazy(() =>
+  import("./scroll-based-velocity").then((mod) => ({
+    default: mod.ScrollVelocityContainer,
+  }))
 )
 
-const ScrollVelocityRow = dynamic(() =>
-  import("./scroll-based-velocity").then((mod) => mod.ScrollVelocityRow)
+const ScrollVelocityRow = lazy(() =>
+  import("./scroll-based-velocity").then((mod) => ({
+    default: mod.ScrollVelocityRow,
+  }))
 )
 
 const controls = {

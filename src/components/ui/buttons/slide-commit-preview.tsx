@@ -1,19 +1,12 @@
 "use client"
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
-import dynamic from "next/dynamic"
-import { Skeleton } from "../skeleton"
+import { lazy } from "react"
 
-const SlideCommit = dynamic(
-  () =>
-    import("@/components/ui/buttons/slide-commit").then(
-      (mod) => mod.SlideCommit
-    ),
-  {
-    loading: () => (
-      <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
-    ),
-  }
+const SlideCommit = lazy(() =>
+  import("@/components/ui/buttons/slide-commit").then((mod) => ({
+    default: mod.SlideCommit,
+  }))
 )
 
 const controls = {

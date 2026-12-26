@@ -1,20 +1,14 @@
 "use client"
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
-import dynamic from "next/dynamic"
-import { Skeleton } from "./skeleton"
+import { lazy } from "react"
 
-const CloudOrbit = dynamic(
-  () => import("./cloud-orbit").then((mod) => mod.CloudOrbit),
-  {
-    loading: () => (
-      <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
-    ),
-  }
+const CloudOrbit = lazy(() =>
+  import("./cloud-orbit").then((mod) => ({ default: mod.CloudOrbit }))
 )
 
-const OrbitingImage = dynamic(() =>
-  import("./cloud-orbit").then((mod) => mod.OrbitingImage)
+const OrbitingImage = lazy(() =>
+  import("./cloud-orbit").then((mod) => ({ default: mod.OrbitingImage }))
 )
 
 const icon = (id: string) =>

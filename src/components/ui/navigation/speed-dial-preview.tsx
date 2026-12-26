@@ -13,14 +13,9 @@ import {
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
 import { motion } from "motion/react"
-import dynamic from "next/dynamic"
-import { Skeleton } from "../skeleton"
+import { lazy } from "react"
 
-const SpeedDial = dynamic(() => import("./speed-dial"), {
-  loading: () => (
-    <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
-  ),
-})
+const SpeedDial = lazy(() => import("./speed-dial"))
 const actionButtons = [
   {
     icon: <Pencil />,

@@ -1,16 +1,10 @@
 "use client"
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
-import dynamic from "next/dynamic"
-import { Skeleton } from "../skeleton"
+import { lazy } from "react"
 
-const NameReel = dynamic(
-  () => import("./name-reel").then((mod) => mod.NameReel),
-  {
-    loading: () => (
-      <Skeleton className="absolute top-0 left-0 h-full w-full rounded-(--r)" />
-    ),
-  }
+const NameReel = lazy(() =>
+  import("./name-reel").then((mod) => ({ default: mod.NameReel }))
 )
 
 const controls = {
