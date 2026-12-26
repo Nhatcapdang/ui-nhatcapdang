@@ -1,5 +1,6 @@
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
+import { WelcomeToast } from "@/components/welcome-toast"
 import { translations } from "@/lib/layout.shared"
 import { getShareMetadata } from "@/lib/og"
 import { cn } from "@/lib/utils"
@@ -55,6 +56,7 @@ export default async function Layout({
           >
             <div className="flex min-h-screen flex-col">{children}</div>
             <Toaster />
+            <WelcomeToast />
           </RootProvider>
         </ThemeProvider>
       </body>

@@ -4,9 +4,10 @@ import { i18n } from "./lib/i18n"
 export default createI18nMiddleware(i18n)
 
 export const config = {
-  // only the docs routes, add the ones of other features here
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|manifest.webmanifest|robots.txt|sitemap.xml|llms.txt|llms-full.txt|og|icons/|r/|svgs/).*)",
+    // Skip API, Next internals, root handlers, and any path with a file extension
+    // so new folders in /public do not need to be added here.
+    "/((?!api|og|r/|_next/static|_next/image|.*\\..*).*)",
     "/docs.md",
   ],
 }
