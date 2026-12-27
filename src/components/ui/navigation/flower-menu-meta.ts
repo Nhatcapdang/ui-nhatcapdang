@@ -5,7 +5,7 @@ export const flowerMenuMeta = {
   description:
     "A round toggle blooms a ring of icon links, then folds them back when the menu closes. UI Nhatcapdang.",
   tags: ["Navigation", "Keyboard"],
-  related: ["Fluid Tabs", "Smooth Tab", "Speed Dial"],
+  related: ["Pill Navbar", "Fluid Tabs", "Smooth Tab", "Speed Dial"],
   source: [
     "src/components/ui/navigation/flower-menu.tsx",
     "src/components/ui/navigation/flower-menu.css",

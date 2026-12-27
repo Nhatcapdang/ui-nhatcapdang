@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tilt",
+  "title": "Tilt",
+  "description": "A surface that tilts in 3D toward the pointer and settles flat when the pointer leaves.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/interactive/tilt.tsx",
+      "content": "\"use client\"\r\n\r\nimport {\r\n  MotionStyle,\r\n  SpringOptions,\r\n  motion,\r\n  useMotionTemplate,\r\n  useMotionValue,\r\n  useSpring,\r\n  useTransform,\r\n} from \"motion/react\"\r\nimport React, { useRef } from \"react\"\r\n\r\nexport type TiltProps = {\r\n  children: React.ReactNode\r\n  className?: string\r\n  style?: MotionStyle\r\n  rotationFactor?: number\r\n  isRevese?: boolean\r\n  springOptions?: SpringOptions\r\n}\r\n\r\nexport function Tilt({\r\n  children,\r\n  className,\r\n  style,\r\n  rotationFactor = 15,\r\n  isRevese = false,\r\n  springOptions,\r\n}: TiltProps) {\r\n  const ref = useRef<HTMLDivElement>(null)\r\n\r\n  const x = useMotionValue(0)\r\n  const y = useMotionValue(0)\r\n\r\n  const xSpring = useSpring(x, springOptions)\r\n  const ySpring = useSpring(y, springOptions)\r\n\r\n  const rotateX = useTransform(\r\n    ySpring,\r\n    [-0.5, 0.5],\r\n    isRevese\r\n      ? [rotationFactor, -rotationFactor]\r\n      : [-rotationFactor, rotationFactor]\r\n  )\r\n  const rotateY = useTransform(\r\n    xSpring,\r\n    [-0.5, 0.5],\r\n    isRevese\r\n      ? [-rotationFactor, rotationFactor]\r\n      : [rotationFactor, -rotationFactor]\r\n  )\r\n\r\n  const transform = useMotionTemplate`perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`\r\n\r\n  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {\r\n    if (!ref.current) return\r\n\r\n    const rect = ref.current.getBoundingClientRect()\r\n    const width = rect.width\r\n    const height = rect.height\r\n    const mouseX = e.clientX - rect.left\r\n    const mouseY = e.clientY - rect.top\r\n\r\n    const xPos = mouseX / width - 0.5\r\n    const yPos = mouseY / height - 0.5\r\n\r\n    x.set(xPos)\r\n    y.set(yPos)\r\n  }\r\n\r\n  const handleMouseLeave = () => {\r\n    x.set(0)\r\n    y.set(0)\r\n  }\r\n\r\n  return (\r\n    <motion.div\r\n      layoutId=\"tilt\"\r\n      ref={ref}\r\n      className={className}\r\n      style={{\r\n        transformStyle: \"preserve-3d\",\r\n        ...style,\r\n        transform,\r\n      }}\r\n      onMouseMove={handleMouseMove}\r\n      onMouseLeave={handleMouseLeave}\r\n    >\r\n      {children}\r\n    </motion.div>\r\n  )\r\n}\r\n",
+      "type": "registry:ui",
+      "target": "components/ui/tilt.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

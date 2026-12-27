@@ -1,0 +1,130 @@
+---
+title: Pill Navbar
+description: "A compact top-center capsule with a burger, a theme toggle, and a live clock. UI Nhatcapdang."
+---
+
+import { pillNavbarMeta } from "@/components/ui/navigation/pill-navbar-meta"
+import { PillNavbarPreview } from "@/components/ui/navigation/pill-navbar-preview"
+
+<ComponentCard hiddenLink {...pillNavbarMeta}>
+  <PillNavbarPreview />
+</ComponentCard>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add @nhatcapdang/pill-navbar.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add @nhatcapdang/pill-navbar.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add @nhatcapdang/pill-navbar.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add @nhatcapdang/pill-navbar.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `@mantine/hooks`, `@tanstack/react-hotkeys`, and `zod`, then writes `components/ui/pill-navbar.tsx` and `components/ui/pill-navbar.css`. The component imports that stylesheet, and it reads `cn` from `@/lib/utils`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Click the burger to open the menu. The pill widens and the panel slides down. Click outside the pill, or press Escape, to close it. Escape returns focus to the burger. The theme button swaps light and dark, and the clock shows the current local time. Pass `backdrop` to draw the demo page, and `showModeSwitch` for the V1 / V2 background toggle. With reduced motion, the width, panel, and icon transitions finish immediately.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
+
+```tsx
+import PillNavbar from "@/components/ui/pill-navbar"
+
+export function SiteHeader() {
+  return (
+    <PillNavbar
+      links={[
+        { label: "About", href: "/about" },
+        { label: "Pricing", href: "/pricing" },
+        { label: "Resources", href: "/resources" },
+        { label: "Our features", href: "/features" },
+      ]}
+    />
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource
+      path={[
+        "src/components/ui/navigation/pill-navbar.tsx",
+        "src/components/ui/navigation/pill-navbar.css",
+      ]}
+    />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop             | Type                                                                 | Default                         | What it does                                                                 |
+| ---------------- | -------------------------------------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------- |
+| `links`          | `{ label: string; href?: string }[]`                                 | About, Pricing, Resources, Our features | Primary menu links.                                                 |
+| `legal`          | `{ label: string; href?: string }[]`                                 | Privacy Policy, Terms & Conditions | Legal links under the divider.                                           |
+| `socials`        | `{ name: "instagram" \| "x" \| "tiktok" \| "youtube"; href?: string; label?: string }[]` | Instagram, X, TikTok, YouTube | Social icon links. `label` is the accessible name. |
+| `menuLabel`      | `string`                                                             | `"Menu"`                        | Closed burger label and nav landmark name.                                   |
+| `closeLabel`     | `string`                                                             | `"Close"`                       | Open burger label.                                                           |
+| `menuTag`        | `string`                                                             | `"Menu"`                        | Eyebrow above the primary links.                                             |
+| `legalTag`       | `string`                                                             | `"Legal"`                       | Eyebrow above the legal links.                                               |
+| `socialTag`      | `string`                                                             | `"Social media"`                | Eyebrow above the social icons.                                              |
+| `heading`        | `string`                                                             | `"Minimal Pill Navbar"`         | Demo heading when `backdrop` is on.                                          |
+| `text`           | `string`                                                             | Demo sentence                   | Demo copy under the heading.                                                 |
+| `image`          | `string`                                                             | `"/images/karina-8.jpg"`        | Full-bleed image used in V2.                                                 |
+| `defaultTheme`   | `"light" \| "dark"`                                                  | `"light"`                       | Theme on the first render.                                                   |
+| `persistTheme`   | `boolean`                                                            | `true`                          | Saves the theme in localStorage under `pill-nav-theme`.                      |
+| `defaultMode`    | `"v1" \| "v2"`                                                       | `"v1"`                          | Background mode on the first render.                                         |
+| `showModeSwitch` | `boolean`                                                            | `false`                         | Shows the V1 / V2 switch.                                                    |
+| `showClock`      | `boolean`                                                            | `true`                          | Shows the live `HH:MM` clock.                                                |
+| `backdrop`       | `boolean`                                                            | `false`                         | Draws the demo page behind the navbar.                                       |
+| `contained`      | `boolean`                                                            | `false`                         | Pins the navbar inside the parent instead of the window.                     |
+| `className`      | `string`                                                             | —                               | Classes merged onto the root.                                                |
+| `onToggle`       | `(open: boolean) => void`                                            | —                               | Called when the menu opens or closes.                                        |
+| `onThemeChange`  | `(theme: "light" \| "dark") => void`                                 | —                               | Called when the theme changes.                                               |
+| `onModeChange`   | `(mode: "v1" \| "v2") => void`                                       | —                               | Called when the background mode changes.                                     |
+| `onNavigate`     | `(link, section) => void`                                            | —                               | Called when a menu, legal, or social item is activated.                      |
+
+## Accessibility
+
+#### Keyboard Interactions
+
+| Key      | Description                                      |
+| -------- | ------------------------------------------------ |
+| `Enter`  | Opens or closes the menu when the burger is focused. |
+| `Space`  | Opens or closes the menu when the burger is focused. |
+| `Escape` | Closes the menu and returns focus to the burger. |
+| `Tab`    | Moves through the theme button, links, and social icons. |

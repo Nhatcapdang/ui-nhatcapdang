@@ -5,7 +5,7 @@ export const fluidTabsMeta = {
   description:
     "A pill tab list whose selected indicator springs from tab to tab. UI Nhatcapdang.",
   tags: ["Navigation", "Keyboard", "Motion"],
-  related: ["Flower Menu", "Smooth Tab", "Speed Dial"],
+  related: ["Pill Navbar", "Flower Menu", "Smooth Tab", "Speed Dial"],
   source: [
     "src/components/ui/navigation/fluid-tabs.tsx",
     "src/components/ui/navigation/shared.ts",

@@ -476,6 +476,174 @@
           "target": "lib/utils.ts"
         }
       ]
+    },
+    {
+      "name": "magnetic-text",
+      "type": "registry:ui",
+      "title": "Magnetic Text",
+      "description": "Hovering the word grows a circle that follows the pointer and reveals a second word inside it.",
+      "files": [
+        {
+          "path": "src/components/ui/cursors/magnetic-text.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/magnetic-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inverted-cursor",
+      "type": "registry:ui",
+      "title": "Inverted Cursor",
+      "description": "A circle follows the pointer and inverts the colors underneath it, while the native cursor stays hidden.",
+      "dependencies": ["motion", "@mantine/hooks"],
+      "files": [
+        {
+          "path": "src/components/ui/cursors/inverted-cursor.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/inverted-cursor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "credit-card",
+      "type": "registry:ui",
+      "title": "Credit Card",
+      "description": "A payment card that tilts toward the pointer and flips to the back when clicked.",
+      "dependencies": [
+        "@mantine/hooks",
+        "class-variance-authority",
+        "cn",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://ui.nhatcapdang.com/r/spotlight.json",
+        "https://ui.nhatcapdang.com/r/tilt.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/finance/credit-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/credit-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spotlight",
+      "type": "registry:ui",
+      "title": "Spotlight",
+      "description": "A blurred glow follows the pointer inside the parent and fades out when the pointer leaves.",
+      "dependencies": ["cn", "motion"],
+      "files": [
+        {
+          "path": "src/components/ui/interactive/spotlight.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/spotlight.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tilt",
+      "type": "registry:ui",
+      "title": "Tilt",
+      "description": "A surface that tilts in 3D toward the pointer and settles flat when the pointer leaves.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/interactive/tilt.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tilt.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quote-orbit",
+      "type": "registry:ui",
+      "title": "Quote Orbit",
+      "description": "A testimonial card under a slowly turning wireframe globe: coloured avatar dots orbit, and any one you click melts into the card with its quote.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/quote-orbit.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/quote-orbit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "orbit-carousel",
+      "type": "registry:ui",
+      "title": "Orbit Carousel",
+      "description": "A ring of photographs standing in a circle in 3D. Each step turns the ring one card, so the next photograph swings round to the front while the rest keep orbiting behind it.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/carousel/orbit-carousel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/orbit-carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "helix-scroll-gallery",
+      "type": "registry:ui",
+      "title": "Helix Scroll Gallery",
+      "description": "A 3D spiral of curved image cards that turns as you scroll.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/scroll/helix-scroll-gallery.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/helix-scroll-gallery.tsx"
+        }
+      ]
+    },
+    {
+      "name": "3d-parallax-unfurling-gallery",
+      "type": "registry:ui",
+      "title": "3D Parallax Unfurling Gallery",
+      "description": "A framed wall of image columns unfurls to the edges as you scroll, then leans in 3D while the columns drift at different speeds.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/scroll/3d-parallax-unfurling-gallery.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/3d-parallax-unfurling-gallery.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pill-navbar",
+      "type": "registry:ui",
+      "title": "Pill Navbar",
+      "description": "A compact top-center capsule with a burger, a theme toggle, and a live clock. Opening the burger widens the pill and slides out Menu, Legal, and Social sections.",
+      "dependencies": ["@mantine/hooks", "@tanstack/react-hotkeys", "zod"],
+      "files": [
+        {
+          "path": "src/components/ui/navigation/pill-navbar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pill-navbar.tsx"
+        },
+        {
+          "path": "src/components/ui/navigation/pill-navbar.css",
+          "type": "registry:file",
+          "target": "components/ui/pill-navbar.css"
+        }
+      ]
+    },
+    {
+      "name": "radial-scroll-gallery",
+      "type": "registry:ui",
+      "title": "Radial Scroll Gallery",
+      "description": "Items sit on a large circle that is partly hidden below the fold. Scrolling pins the gallery and turns the wheel through one full rotation.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/scroll/radial-scroll-gallery.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/radial-scroll-gallery.tsx"
+        }
+      ]
     }
   ]
 }

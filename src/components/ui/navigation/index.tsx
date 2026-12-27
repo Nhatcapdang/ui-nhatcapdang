@@ -3,6 +3,8 @@ import { flowerMenuMeta } from "./flower-menu-meta"
 import { FlowerMenuPreview } from "./flower-menu-preview"
 import { fluidTabsMeta } from "./fluid-tabs-meta"
 import { FluidTabsPreview } from "./fluid-tabs-preview"
+import { pillNavbarMeta } from "./pill-navbar-meta"
+import { PillNavbarPreview } from "./pill-navbar-preview"
 import { smoothTabMeta } from "./smooth-tab-meta"
 import { SmoothTabPreview } from "./smooth-tab-preview"
 import { speedDialMeta } from "./speed-dial-meta"
@@ -22,6 +24,9 @@ export default function Navigation() {
       </ComponentCard>
       <ComponentCard {...speedDialMeta}>
         <SpeedDialPreview />
+      </ComponentCard>
+      <ComponentCard {...pillNavbarMeta}>
+        <PillNavbarPreview />
       </ComponentCard>
     </div>
   )

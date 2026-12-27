@@ -5,7 +5,7 @@ export const speedDialMeta = {
   description:
     "A round plus button opens a line of icon actions, then closes after a choice, an outside click, or Escape. UI Nhatcapdang.",
   tags: ["Navigation", "Keyboard"],
-  related: ["Flower Menu", "Fluid Tabs", "Smooth Tab"],
+  related: ["Pill Navbar", "Flower Menu", "Fluid Tabs", "Smooth Tab"],
   source: [
     "src/components/ui/navigation/speed-dial.tsx",
     "src/components/ui/navigation/speed-dial.css",

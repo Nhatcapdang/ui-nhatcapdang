@@ -5,6 +5,6 @@ export const smoothTabMeta = {
   description:
     "A pill tab list whose indicator and panels follow a click, an arrow key, or a horizontal swipe. UI Nhatcapdang.",
   tags: ["Navigation", "Keyboard", "Motion"],
-  related: ["Flower Menu", "Fluid Tabs", "Speed Dial"],
+  related: ["Pill Navbar", "Flower Menu", "Fluid Tabs", "Speed Dial"],
   source: ["src/components/ui/navigation/smooth-tab.tsx"],
 } as const satisfies ComponentCardMeta

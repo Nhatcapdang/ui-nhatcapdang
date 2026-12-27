@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spotlight",
+  "title": "Spotlight",
+  "description": "A blurred glow follows the pointer inside the parent and fades out when the pointer leaves.",
+  "dependencies": [
+    "cn",
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/interactive/spotlight.tsx",
+      "content": "\"use client\"\r\nimport { cn } from \"@/lib/utils\"\r\nimport { SpringOptions, motion, useSpring, useTransform } from \"motion/react\"\r\nimport { useCallback, useEffect, useRef, useState } from \"react\"\r\n\r\nexport type SpotlightProps = {\r\n  className?: string\r\n  size?: number\r\n  springOptions?: SpringOptions\r\n}\r\n\r\nexport function Spotlight({\r\n  className,\r\n  size = 200,\r\n  springOptions = { bounce: 0 },\r\n}: SpotlightProps) {\r\n  const containerRef = useRef<HTMLDivElement>(null)\r\n  const [isHovered, setIsHovered] = useState(false)\r\n  const [parentElement, setParentElement] = useState<HTMLElement | null>(null)\r\n\r\n  const mouseX = useSpring(0, springOptions)\r\n  const mouseY = useSpring(0, springOptions)\r\n\r\n  const spotlightLeft = useTransform(mouseX, (x) => `${x - size / 2}px`)\r\n  const spotlightTop = useTransform(mouseY, (y) => `${y - size / 2}px`)\r\n\r\n  useEffect(() => {\r\n    if (containerRef.current) {\r\n      const parent = containerRef.current.parentElement\r\n      if (parent) {\r\n        parent.style.position = \"relative\"\r\n        parent.style.overflow = \"hidden\"\r\n        setParentElement(parent)\r\n      }\r\n    }\r\n  }, [])\r\n\r\n  const handleMouseMove = useCallback(\r\n    (event: MouseEvent) => {\r\n      if (!parentElement) return\r\n      const { left, top } = parentElement.getBoundingClientRect()\r\n      mouseX.set(event.clientX - left)\r\n      mouseY.set(event.clientY - top)\r\n    },\r\n    [mouseX, mouseY, parentElement]\r\n  )\r\n\r\n  useEffect(() => {\r\n    if (!parentElement) return\r\n\r\n    const abortController = new AbortController()\r\n\r\n    parentElement.addEventListener(\"mousemove\", handleMouseMove, {\r\n      signal: abortController.signal,\r\n    })\r\n    parentElement.addEventListener(\"mouseenter\", () => setIsHovered(true), {\r\n      signal: abortController.signal,\r\n    })\r\n    parentElement.addEventListener(\"mouseleave\", () => setIsHovered(false), {\r\n      signal: abortController.signal,\r\n    })\r\n\r\n    return () => {\r\n      abortController.abort()\r\n    }\r\n  }, [parentElement, handleMouseMove])\r\n\r\n  return (\r\n    <motion.div\r\n      ref={containerRef}\r\n      className={cn(\r\n        \"pointer-events-none absolute rounded-full bg-[radial-gradient(circle_at_center,var(--tw-gradient-from),var(--tw-gradient-via,var(--tw-gradient-from)),transparent_80%)] blur-xl transition-opacity duration-200\",\r\n        \"from-zinc-100 via-zinc-200 to-zinc-400 dark:from-zinc-50 dark:via-zinc-100 dark:to-zinc-200\",\r\n        isHovered ? \"opacity-100\" : \"opacity-0\",\r\n        className\r\n      )}\r\n      style={{\r\n        width: size,\r\n        height: size,\r\n        left: spotlightLeft,\r\n        top: spotlightTop,\r\n      }}\r\n    />\r\n  )\r\n}\r\n",
+      "type": "registry:ui",
+      "target": "components/ui/spotlight.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

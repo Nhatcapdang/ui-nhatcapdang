@@ -613,6 +613,25 @@
       ]
     },
     {
+      "name": "pill-navbar",
+      "type": "registry:ui",
+      "title": "Pill Navbar",
+      "description": "A compact top-center capsule with a burger, a theme toggle, and a live clock. Opening the burger widens the pill and slides out Menu, Legal, and Social sections.",
+      "dependencies": ["@mantine/hooks", "@tanstack/react-hotkeys", "zod"],
+      "files": [
+        {
+          "path": "src/components/ui/navigation/pill-navbar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pill-navbar.tsx"
+        },
+        {
+          "path": "src/components/ui/navigation/pill-navbar.css",
+          "type": "registry:file",
+          "target": "components/ui/pill-navbar.css"
+        }
+      ]
+    },
+    {
       "name": "radial-scroll-gallery",
       "type": "registry:ui",
       "title": "Radial Scroll Gallery",

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "inverted-cursor",
+  "title": "Inverted Cursor",
+  "description": "A circle follows the pointer and inverts the colors underneath it, while the native cursor stays hidden.",
+  "dependencies": [
+    "motion",
+    "@mantine/hooks"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/cursors/inverted-cursor.tsx",
+      "content": "\"use client\"\r\n\r\nimport { useMounted, useReducedMotion, useWindowEvent } from \"@mantine/hooks\"\r\nimport { useEffect, useRef, useState } from \"react\"\r\nimport { createPortal } from \"react-dom\"\r\n\r\ninterface InvertedCursorProps {\r\n  size?: number\r\n}\r\n\r\nconst FOLLOW = 0.2\r\n\r\nexport function InvertedCursor({ size = 60 }: InvertedCursorProps) {\r\n  const cursorRef = useRef<HTMLDivElement>(null)\r\n  const frameRef = useRef(0)\r\n  const pointerRef = useRef({ x: -size, y: -size })\r\n  const currentRef = useRef({ x: -size, y: -size })\r\n  const [isVisible, setIsVisible] = useState(false)\r\n  const isMounted = useMounted()\r\n  const prefersReducedMotion = useReducedMotion()\r\n  const reducedMotionRef = useRef(prefersReducedMotion)\r\n  reducedMotionRef.current = prefersReducedMotion\r\n\r\n  useWindowEvent(\"mousemove\", (event) => {\r\n    pointerRef.current = { x: event.clientX, y: event.clientY }\r\n    setIsVisible(true)\r\n  })\r\n\r\n  useEffect(() => {\r\n    if (!isMounted) return\r\n\r\n    const previousCursor = document.body.style.cursor\r\n    document.body.style.cursor = \"none\"\r\n\r\n    const handleEnter = () => setIsVisible(true)\r\n    const handleLeave = () => setIsVisible(false)\r\n\r\n    document.documentElement.addEventListener(\"mouseenter\", handleEnter)\r\n    document.documentElement.addEventListener(\"mouseleave\", handleLeave)\r\n\r\n    const tick = () => {\r\n      const cursor = cursorRef.current\r\n      if (cursor) {\r\n        const targetX = pointerRef.current.x - size / 2\r\n        const targetY = pointerRef.current.y - size / 2\r\n        const ease = reducedMotionRef.current ? 1 : FOLLOW\r\n\r\n        currentRef.current.x += (targetX - currentRef.current.x) * ease\r\n        currentRef.current.y += (targetY - currentRef.current.y) * ease\r\n\r\n        cursor.style.transform = `translate3d(${currentRef.current.x}px, ${currentRef.current.y}px, 0)`\r\n      }\r\n\r\n      frameRef.current = requestAnimationFrame(tick)\r\n    }\r\n\r\n    frameRef.current = requestAnimationFrame(tick)\r\n\r\n    return () => {\r\n      document.documentElement.removeEventListener(\"mouseenter\", handleEnter)\r\n      document.documentElement.removeEventListener(\"mouseleave\", handleLeave)\r\n      cancelAnimationFrame(frameRef.current)\r\n      document.body.style.cursor = previousCursor\r\n    }\r\n  }, [isMounted, size])\r\n\r\n  if (!isMounted) return null\r\n\r\n  return createPortal(\r\n    <div\r\n      ref={cursorRef}\r\n      aria-hidden=\"true\"\r\n      className=\"pointer-events-none fixed top-0 left-0 z-50 rounded-full bg-white mix-blend-difference transition-opacity duration-300\"\r\n      style={{\r\n        width: size,\r\n        height: size,\r\n        opacity: isVisible ? 1 : 0,\r\n      }}\r\n    />,\r\n    document.body\r\n  )\r\n}\r\n\r\nexport default InvertedCursor\r\n",
+      "type": "registry:ui",
+      "target": "components/ui/inverted-cursor.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}
