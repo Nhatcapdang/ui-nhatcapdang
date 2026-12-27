@@ -29,7 +29,7 @@ export function ParallaxUnfurlingGalleryPreview() {
       className="h-[min(125cqw,20rem)] w-full"
       layoutId="3d-parallax-unfurling-gallery-preview"
     >
-      <ParallaxUnfurlingGallery length={length} />
+      <ParallaxUnfurlingGallery contained length={length} />
     </motion.div>
   )
 }

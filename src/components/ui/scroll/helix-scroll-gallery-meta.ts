@@ -7,6 +7,7 @@ export const helixScrollGalleryMeta = {
   tags: ["Images", "Scroll"],
   related: [
     "3D Parallax Unfurling Gallery",
+    "Radial Scroll Gallery",
     "Scroll Reel",
     "Name Reel",
     "Swing Grid",

@@ -8,6 +8,7 @@ export const scrollBasedVelocityMeta = {
   related: [
     "3D Parallax Unfurling Gallery",
     "Helix Scroll Gallery",
+    "Radial Scroll Gallery",
     "Name Reel",
     "Scroll Reel",
     "Swing Grid",

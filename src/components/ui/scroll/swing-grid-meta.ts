@@ -8,6 +8,7 @@ export const swingGridMeta = {
   related: [
     "3D Parallax Unfurling Gallery",
     "Helix Scroll Gallery",
+    "Radial Scroll Gallery",
     "Scroll Reel",
     "Name Reel",
     "Scroll Based Velocity",

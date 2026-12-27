@@ -1,0 +1,136 @@
+---
+title: Radial Scroll Gallery
+description: "Items sit on a large circle that is partly hidden below the fold. Scrolling pins the gallery and turns the wheel through one full rotation. UI Nhatcapdang."
+---
+
+import { radialScrollGalleryMeta } from "@/components/ui/scroll/radial-scroll-gallery-meta"
+import { RadialScrollGalleryPreview } from "@/components/ui/scroll/radial-scroll-gallery-preview"
+
+<ComponentCard hiddenLink {...radialScrollGalleryMeta}>
+  <RadialScrollGalleryPreview />
+</ComponentCard>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add @nhatcapdang/radial-scroll-gallery.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add @nhatcapdang/radial-scroll-gallery.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add @nhatcapdang/radial-scroll-gallery.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add @nhatcapdang/radial-scroll-gallery.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion` and writes `components/ui/radial-scroll-gallery.tsx`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Scroll to pin the gallery and turn the wheel. Hover or focus an item to lift it. Click it, or press Enter or Space, to select it. Set `contained` to scroll inside the component. With reduced motion, the items appear in place and the wheel stays still.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { RadialScrollGallery } from "@/components/ui/radial-scroll-gallery"
+
+const projects = [
+  { title: "Nebula", img: "/images/karina-1.png" },
+  { title: "Decay", img: "/images/karina-2.jpg" },
+  { title: "Oceanic", img: "/images/karina-3.jpg" },
+  { title: "Neon", img: "/images/karina-4.jpg" },
+  { title: "Desert", img: "/images/karina-5.jpg" },
+]
+
+export function Work() {
+  return (
+    <RadialScrollGallery
+      baseRadius={400}
+      visiblePercentage={50}
+      scrollDuration={2000}
+    >
+      {(hoveredIndex) =>
+        projects.map((project, index) => (
+          <img
+            key={project.title}
+            src={project.img}
+            alt={project.title}
+            className={
+              hoveredIndex === index
+                ? "h-64 w-44 rounded-xl object-cover"
+                : "h-64 w-44 rounded-xl object-cover opacity-70"
+            }
+          />
+        ))
+      }
+    </RadialScrollGallery>
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/scroll/radial-scroll-gallery.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+The ref is forwarded to the root `div`.
+
+| Prop                | Type                                           | Default                                              | What it does                                                                 |
+| ------------------- | ---------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `children`          | `(hoveredIndex: number \| null) => ReactNode[]` | —                                                    | Returns the items placed on the wheel. Receives the hovered index.           |
+| `scrollDuration`    | `number`                                       | `2500`                                               | Scroll distance, in pixels, for one full turn.                               |
+| `visiblePercentage` | `number`                                       | `45`                                                 | Percent of the circle visible above the fold, from 10 to 100.                |
+| `baseRadius`        | `number`                                       | `550`                                                | Circle radius on screens 768px and wider.                                    |
+| `mobileRadius`      | `number`                                       | `220`                                                | Circle radius on screens narrower than 768px.                                |
+| `onItemSelect`      | `(index: number) => void`                      | —                                                    | Called when an item is clicked or activated with Enter or Space.             |
+| `direction`         | `"ltr" \| "rtl"`                               | `"ltr"`                                              | Mirrors the wheel.                                                           |
+| `disabled`          | `boolean`                                      | `false`                                              | Disables interaction and greys the wheel out.                                |
+| `contained`         | `boolean`                                      | `false`                                              | Scroll inside the component instead of the page.                             |
+| `label`             | `string`                                       | `"Radial gallery. Scroll to turn the wheel."`        | Accessible name of the gallery.                                              |
+| `className`         | `string`                                       | `""`                                                 | Classes merged onto the root.                                                |
+
+## Accessibility
+
+Each item is a button. Tab moves between items. Hover and focus lift the current item and dim the rest.
+
+#### Keyboard Interactions
+
+| Key     | Description                                      |
+| ------- | ------------------------------------------------ |
+| `Tab`   | Moves focus to the next item.                    |
+| `Enter` | Selects the focused item.                        |
+| `Space` | Selects the focused item.                        |

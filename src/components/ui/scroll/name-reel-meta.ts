@@ -8,6 +8,7 @@ export const nameReelMeta = {
   related: [
     "3D Parallax Unfurling Gallery",
     "Helix Scroll Gallery",
+    "Radial Scroll Gallery",
     "Scroll Reel",
     "Swing Grid",
     "Scroll Based Velocity",

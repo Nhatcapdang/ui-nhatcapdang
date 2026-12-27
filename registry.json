@@ -611,6 +611,20 @@
           "target": "components/ui/3d-parallax-unfurling-gallery.tsx"
         }
       ]
+    },
+    {
+      "name": "radial-scroll-gallery",
+      "type": "registry:ui",
+      "title": "Radial Scroll Gallery",
+      "description": "Items sit on a large circle that is partly hidden below the fold. Scrolling pins the gallery and turns the wheel through one full rotation.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/scroll/radial-scroll-gallery.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/radial-scroll-gallery.tsx"
+        }
+      ]
     }
   ]
 }
