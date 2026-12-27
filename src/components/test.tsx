@@ -11,6 +11,7 @@ import { ComponentCard } from "./ui/card-component/component-card"
 import { CustomizeProvider } from "./ui/card-component/customize-ctx"
 
 import { Suspense } from "react"
+import Lanyard from "./lanyard"
 import {
   Carousel,
   CarouselContent,
@@ -32,6 +33,29 @@ import { rotatingTextMeta } from "./ui/texts/rotating-text-meta"
 export default function Test() {
   return (
     <div>
+      <Lanyard
+        frontImage={"/images/nhatcapdang-4.JPEG"}
+        backImage={"/images/nhatcapdang.JPEG"}
+        strapImage={"/images/nhatcapdang-3.JPEG"}
+        imageFit="cover"
+        cardColor="#ce0df4"
+        orientation="portrait"
+        finish="glossy"
+        cornerRadius={0.3}
+        size={0.6}
+        anchor="center"
+        strapLength={0.45}
+        strapColor="#061c3f"
+        strapWidth={0.65}
+        metal="graphite"
+        gravity={1}
+        damping={0.5}
+        elasticity={0.5}
+        breeze={0.45}
+        interactive
+        intro
+        style={{ width: "100%", height: "100%" }}
+      />
       <Carousel opts={{ loop: true, align: "center", scale: 0.8, visible: 3 }}>
         <CarouselContent className="-ml-1">
           {Array.from({ length: 5 }).map((_, index) => (
