@@ -10,7 +10,7 @@ import { toast } from "sonner"
 
 const WELCOME_TOAST_ID = "welcome-visit"
 const WELCOME_TOAST_DELAY_MS = 10_000 // 10 seconds
-const WELCOME_TOAST_INTERVAL_MS = 5 * 60 * 1000 // 5 minutes
+const WELCOME_TOAST_INTERVAL_MS = 10 * 60 * 1000 // 10 minutes
 const WELCOME_IMAGE_SRC = "/videos/kiss-cat.gif"
 
 const socialLinks = [
@@ -18,19 +18,19 @@ const socialLinks = [
     href: myProfile.x,
     label: "X",
     variant: "outline",
-    logo: "svgs/x-logo.svg",
+    logo: "/svgs/x-logo.svg",
   },
   {
     href: myProfile.linkedin,
     label: "LinkedIn",
     variant: "outline",
-    logo: "svgs/linkedin.svg",
+    logo: "/svgs/linkedin.svg",
   },
   {
     href: myProfile.github,
     label: "GitHub",
     variant: "outline",
-    logo: "svgs/github.svg",
+    logo: "/svgs/github.svg",
   },
 ] as const
 

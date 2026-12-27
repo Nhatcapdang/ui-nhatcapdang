@@ -1,0 +1,139 @@
+---
+title: Helix Scroll Gallery
+description: "A 3D spiral of curved image cards that turns as you scroll. Each card leans with the spiral like a strip wrapped round a cylinder, and cards that face away show the back of the image: a mirrored, slightly darker version. UI Nhatcapdang."
+---
+
+import { helixScrollGalleryMeta } from "@/components/ui/scroll/helix-scroll-gallery-meta"
+import { HelixScrollGalleryPreview } from "@/components/ui/scroll/helix-scroll-gallery-preview"
+
+<ComponentCard hiddenLink {...helixScrollGalleryMeta}>
+  <HelixScrollGalleryPreview />
+</ComponentCard>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add @nhatcapdang/helix-scroll-gallery.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add @nhatcapdang/helix-scroll-gallery.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add @nhatcapdang/helix-scroll-gallery.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add @nhatcapdang/helix-scroll-gallery.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI writes `components/ui/helix-scroll-gallery.tsx`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Scroll the page to turn the spiral. With `pin` on, the gallery stays on screen for `scrollLength` vh while the spiral turns. With reduced motion, the spiral follows the scroll instantly and skips the easing.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { HelixScrollGallery } from "@/components/ui/scroll/helix-scroll-gallery"
+
+const images = [
+  {
+    src: "https://cdn.21st.dev/assets/mirror/41/41c48524e70e344c0949394738737cf249cdb8c586d6f79423a045264644b32a.webp",
+    alt: "Misty pine forest",
+  },
+  {
+    src: "https://cdn.21st.dev/assets/mirror/67/6772db742fe282572f694baf04dad31d3eddbd563d28c569b10d91d7502325b3.webp",
+    alt: "Lush river valley",
+  },
+  {
+    src: "https://cdn.21st.dev/assets/mirror/23/23dcfcc7ea93b28b30b12ee9093a2a7490ad6e4bc18855cb956982f4517477c8.webp",
+    alt: "Autumn woodland path",
+  },
+]
+
+export function Gallery() {
+  return (
+    <HelixScrollGallery
+      images={images}
+      pin
+      scrollLength={400}
+      background="var(--background)"
+    />
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/scroll/helix-scroll-gallery.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop           | Type                 | Default           | What it does                                                                         |
+| -------------- | -------------------- | ----------------- | ------------------------------------------------------------------------------------ |
+| `images`       | `HelixImage[]`       | —                 | Pictures for the cards. They repeat round the spiral.                                |
+| `pin`          | `boolean`            | `true`            | Keeps the gallery on screen while you scroll through it.                             |
+| `scrollLength` | `number`             | `400`             | How long it stays pinned, in vh. Used only when `pin` is on.                         |
+| `height`       | `number \| string`   | `600`             | Height of the box when `pin` is off. A number is pixels.                             |
+| `spins`        | `number`             | `1.5`             | Full turns over the whole scroll.                                                    |
+| `direction`    | `"left" \| "right"`  | `"left"`          | Turn direction while scrolling down.                                                 |
+| `travel`       | `"spiral" \| "spin"` | `"spiral"`        | `spiral` moves cards along the spiral. `spin` only turns it in place.                |
+| `cardsPerTurn` | `number`             | `7`               | Cards in one turn of the spiral. Values below 3 are raised to 3.                     |
+| `radius`       | `number`             | `42`              | Spiral width as a percent of the stage, capped so cards stay in proportion.          |
+| `cardGap`      | `number`             | `0.25`            | Space between cards. `0` touches, `0.8` is very spread out.                          |
+| `cardRatio`    | `number`             | `1.15`            | Card height divided by width. `1` is square, `1.5` is tall.                          |
+| `rise`         | `number`             | `0.45`            | How steeply the spiral climbs.                                                       |
+| `tilt`         | `number`             | `0`               | Lean of the whole spiral, in degrees.                                                |
+| `corners`      | `number`             | `10`              | Rounded corners, in pixels.                                                          |
+| `mirrorDim`    | `number`             | `0.35`            | How much darker the mirrored backs are, from 0 to 1.                                 |
+| `perspective`  | `number`             | `1600`            | Camera distance in pixels. Lower values make the 3D stronger.                        |
+| `smoothing`    | `number`             | `0.12`            | How quickly the spiral catches up with the scroll. `0.02` is floaty, `1` is instant. |
+| `curved`       | `boolean`            | `true`            | Bends each card round the spiral.                                                    |
+| `cardLean`     | `boolean`            | `true`            | Leans each card with the spiral slope.                                               |
+| `edgeFade`     | `boolean`            | `true`            | Fades the top and bottom into the background.                                        |
+| `background`   | `string`             | `"#0A0A0A"`       | Any CSS colour or theme variable, such as `var(--background)`.                       |
+| `label`        | `string`             | `"Image gallery"` | Accessible name of the gallery.                                                      |
+| `className`    | `string`             | `""`              | Classes merged onto the section.                                                     |
+| `style`        | `CSSProperties`      | —                 | Inline style merged onto the section.                                                |
+
+### HelixImage
+
+| Prop  | Type     | Default | What it does                                 |
+| ----- | -------- | ------- | -------------------------------------------- |
+| `src` | `string` | —       | Image URL.                                   |
+| `alt` | `string` | `""`    | Text for the screen-reader list of pictures. |
+
+## Accessibility
+
+The section uses `label` as its accessible name. The spiral itself is hidden from assistive technology, and a screen-reader-only list repeats each picture with its `alt` text.

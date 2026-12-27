@@ -1,4 +1,6 @@
 import { ComponentCard } from "../card-component/component-card"
+import { helixScrollGalleryMeta } from "./helix-scroll-gallery-meta"
+import { HelixScrollGalleryPreview } from "./helix-scroll-gallery-preview"
 import { nameReelMeta } from "./name-reel-meta"
 import { NameReelPreview } from "./name-reel-preview"
 import { scrollBasedVelocityMeta } from "./scroll-based-velocity-meta"
@@ -11,6 +13,9 @@ import { SwingGridPreview } from "./swing-grid-preview"
 export default function Scroll() {
   return (
     <div className="grid grid-cols-1 gap-4">
+      <ComponentCard {...helixScrollGalleryMeta}>
+        <HelixScrollGalleryPreview />
+      </ComponentCard>
       <ComponentCard {...scrollReelMeta}>
         <ScrollReelPreview />
       </ComponentCard>

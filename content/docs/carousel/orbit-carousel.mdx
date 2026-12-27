@@ -1,0 +1,125 @@
+---
+title: Orbit Carousel
+description: "A ring of photographs standing in a circle in 3D. Each step turns the ring one card, so the next photograph swings round to the front while the rest keep orbiting behind it. Click a card on the ring to bring it forward. UI Nhatcapdang."
+---
+
+import { orbitCarouselMeta } from "@/components/ui/carousel/orbit-carousel-meta"
+import { OrbitCarouselPreview } from "@/components/ui/carousel/orbit-carousel-preview"
+
+<ComponentCard hiddenLink {...orbitCarouselMeta}>
+  <OrbitCarouselPreview />
+</ComponentCard>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add @nhatcapdang/orbit-carousel.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add @nhatcapdang/orbit-carousel.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add @nhatcapdang/orbit-carousel.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add @nhatcapdang/orbit-carousel.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI writes `components/ui/orbit-carousel.tsx`. The component reads `cn` from `@/lib/utils`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+The ring turns on its own every `interval` ms. Hovering the tray pauses autoplay. Click a card, or use Previous and Next, to bring another photograph forward. With reduced motion, autoplay stays off and the ring still turns when you pick a card.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { OrbitCarousel } from "@/components/ui/carousel/orbit-carousel"
+
+export function LandscapeRing() {
+  return (
+    <OrbitCarousel
+      interval={4000}
+      items={[
+        {
+          image: "https://cdn.21st.dev/assets/mirror/41/41c48524e70e344c0949394738737cf249cdb8c586d6f79423a045264644b32a.webp",
+          title: "Misty pine forest",
+          subtitle: "Fog through the evergreens",
+        },
+        {
+          image: "https://cdn.21st.dev/assets/mirror/67/6772db742fe282572f694baf04dad31d3eddbd563d28c569b10d91d7502325b3.webp",
+          title: "Lush river valley",
+          subtitle: "Sunbeams over still water",
+        },
+      ]}
+    />
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/carousel/orbit-carousel.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+`OrbitCarousel` forwards its ref to the `section` element.
+
+| Prop        | Type                      | Default       | What it does                                                               |
+| ----------- | ------------------------- | ------------- | -------------------------------------------------------------------------- |
+| `items`     | `OrbitCarouselItem[]`     | sample photos | Photographs on the ring. Fewer than eight are repeated so the ring closes. |
+| `interval`  | `number`                  | `4000`        | Milliseconds between steps. `0` turns autoplay off.                        |
+| `onChange`  | `(index: number) => void` | —             | Called with the original item index when the front photograph changes.     |
+| `className` | `string`                  | —             | Classes merged onto the tray.                                              |
+
+### OrbitCarouselItem
+
+| Prop       | Type     | Default | What it does                                                      |
+| ---------- | -------- | ------- | ----------------------------------------------------------------- |
+| `image`    | `string` | —       | Photograph URL.                                                   |
+| `title`    | `string` | —       | Caption under the ring, and the card label when `alt` is omitted. |
+| `subtitle` | `string` | —       | Second line under the title.                                      |
+| `alt`      | `string` | —       | Accessible name of the card. Falls back to `title`.               |
+
+## Accessibility
+
+#### Keyboard Interactions
+
+Each photograph and the Previous and Next controls are buttons. Cards more than one step from the front are skipped in the tab order.
+
+| Key     | Description                                      |
+| ------- | ------------------------------------------------ |
+| `Tab`   | Moves between the nearby cards and the controls. |
+| `Enter` | Brings the focused card forward, or steps.       |
+| `Space` | Brings the focused card forward, or steps.       |

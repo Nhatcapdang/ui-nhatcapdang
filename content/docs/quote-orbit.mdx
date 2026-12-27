@@ -1,0 +1,139 @@
+---
+title: Quote Orbit
+description: "A testimonial card under a slowly turning wireframe globe: coloured avatar dots orbit, and any one you click melts into the card with its quote. Hover pauses the autoplay, drag spins the globe. UI Nhatcapdang."
+---
+
+import { quoteOrbitMeta } from "@/components/ui/quote-orbit-meta"
+import { QuoteOrbitPreview } from "@/components/ui/quote-orbit-preview"
+
+<ComponentCard hiddenLink {...quoteOrbitMeta}>
+  <QuoteOrbitPreview />
+</ComponentCard>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add @nhatcapdang/quote-orbit.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add @nhatcapdang/quote-orbit.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add @nhatcapdang/quote-orbit.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add @nhatcapdang/quote-orbit.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI writes `components/ui/quote-orbit.tsx`. It needs React 18 or 19.
+
+## Usage
+
+Click an avatar to show that quote. Drag the globe sideways to spin it; it springs back when you let go. Hovering the piece pauses autoplay. Arrow keys move to the next or previous voice. With reduced motion, the globe holds still and the card swaps without the melt.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { QuoteOrbit } from "@/components/ui/quote-orbit"
+
+export function Testimonials() {
+  return (
+    <div className="h-[520px] w-full">
+      <QuoteOrbit
+        title="What people make with these pieces."
+        subtitle="Invented sample voices that fill the layout, not real customers."
+        style={{ width: "100%", height: "100%", minHeight: 0 }}
+      />
+    </div>
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/quote-orbit.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop             | Type                      | Default                                                                 | What it does                                                                 |
+| ---------------- | ------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `voices`         | `QuoteVoice[]`            | sample voices                                                           | Testimonials. Each one is an avatar on the globe; the active one fills the card. |
+| `eyebrow`        | `string`                  | `"TESTIMONIALS"`                                                        | Small label above the title. An empty string hides it.                       |
+| `title`          | `string`                  | `"What people make with these pieces."`                                 | Heading above the globe. An empty string hides it.                           |
+| `subtitle`       | `string`                  | `"Invented sample voices that fill the layout, not real customers."`    | Line under the title. An empty string hides it.                              |
+| `active`         | `number`                  | —                                                                       | Controlled index of the voice in the card.                                   |
+| `defaultActive`  | `number`                  | `0`                                                                     | Index shown first when `active` is omitted.                                  |
+| `onActiveChange` | `(index: number) => void` | —                                                                       | Called when a visitor or autoplay picks another voice.                       |
+| `autoPlay`       | `boolean`                 | `true`                                                                  | Moves to the next voice every `interval` ms. Pauses while the pointer is over the piece. |
+| `interval`       | `number`                  | `5200`                                                                  | Milliseconds between autoplay steps.                                         |
+| `advanceTurn`    | `number`                  | `180`                                                                   | Degrees the globe turns when autoplay moves to the next voice.               |
+| `drift`          | `number`                  | `3`                                                                     | Idle globe drift in degrees per second. `0` holds it still.                  |
+| `rotation`       | `number`                  | —                                                                       | Controlled globe rotation in degrees. Drift, drag, and autoplay turns are ignored. |
+| `draggable`      | `boolean`                 | `true`                                                                  | Lets visitors drag the globe sideways.                                       |
+| `background`     | `string`                  | `"var(--background)"`                                                   | Page colour behind the piece.                                                |
+| `color`          | `string`                  | `"var(--foreground)"`                                                   | Title, quote, and name colour.                                               |
+| `mutedColor`     | `string`                  | `"var(--muted-foreground)"`                                             | Subtitle and bracket colour.                                                 |
+| `accent`         | `string`                  | `"var(--primary)"`                                                      | Colour of the two squares in the eyebrow.                                    |
+| `globeColor`     | `string`                  | `"var(--foreground)"`                                                   | Colour of the globe wireframe.                                               |
+| `lineColor`      | `string`                  | `"var(--border)"`                                                       | Colour of the hairline frame.                                                |
+| `cardColor`      | `string`                  | `"color-mix(in oklab, var(--card) 95%, transparent)"`                   | Card fill.                                                                   |
+| `font`           | `string`                  | `'Georgia, "Iowan Old Style", "Times New Roman", serif'`                | Font stack for the title and quotes.                                         |
+| `uiFont`         | `string`                  | `'-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Inter, Arial, sans-serif'` | Font stack for the eyebrow, subtitle, and names.                    |
+| `frame`          | `boolean`                 | `true`                                                                  | Draws the hairline frame around the piece.                                   |
+| `className`      | `string`                  | —                                                                       | Classes merged onto the root.                                                |
+| `style`          | `CSSProperties`           | —                                                                       | Inline style merged onto the root.                                           |
+
+### QuoteVoice
+
+| Prop    | Type               | Default | What it does                                                                 |
+| ------- | ------------------ | ------- | ---------------------------------------------------------------------------- |
+| `name`  | `string`           | —       | Name under the quote and the avatar's accessible label.                      |
+| `quote` | `string`           | —       | The quote. About 120 characters fits the card in four lines.                 |
+| `color` | `string`           | —       | Fill colour of the avatar dot.                                               |
+| `ring`  | `number`           | auto    | Latitude of the avatar on the globe, in degrees.                             |
+| `angle` | `number`           | auto    | Longitude of the avatar on the globe, in degrees.                            |
+| `glyph` | `"light" \| "dark"` | auto    | Person glyph colour. Picked from the fill brightness when omitted.           |
+
+## Accessibility
+
+#### Keyboard Interactions
+
+Each avatar is a button. Arrow keys change the active voice when focus is on an avatar or the region.
+
+| Key          | Description                                      |
+| ------------ | ------------------------------------------------ |
+| `ArrowRight` | Shows the next voice, wrapping to the first.     |
+| `ArrowLeft`  | Shows the previous voice, wrapping to the last.  |
+| `Enter`      | Shows the focused avatar's quote.                |
+| `Space`      | Shows the focused avatar's quote.                |

@@ -555,6 +555,48 @@
           "target": "components/ui/tilt.tsx"
         }
       ]
+    },
+    {
+      "name": "quote-orbit",
+      "type": "registry:ui",
+      "title": "Quote Orbit",
+      "description": "A testimonial card under a slowly turning wireframe globe: coloured avatar dots orbit, and any one you click melts into the card with its quote.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/quote-orbit.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/quote-orbit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "orbit-carousel",
+      "type": "registry:ui",
+      "title": "Orbit Carousel",
+      "description": "A ring of photographs standing in a circle in 3D. Each step turns the ring one card, so the next photograph swings round to the front while the rest keep orbiting behind it.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/orbit-carousel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/orbit-carousel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "helix-scroll-gallery",
+      "type": "registry:ui",
+      "title": "Helix Scroll Gallery",
+      "description": "A 3D spiral of curved image cards that turns as you scroll.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/helix-scroll-gallery.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/helix-scroll-gallery.tsx"
+        }
+      ]
     }
   ]
 }
