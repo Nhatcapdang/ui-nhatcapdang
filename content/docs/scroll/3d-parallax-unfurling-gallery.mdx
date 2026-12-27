@@ -1,0 +1,105 @@
+---
+title: 3D Parallax Unfurling Gallery
+description: "A framed wall of image columns sits inset, then unfurls to the edges as you scroll. After it opens, the wall leans in 3D and the columns drift at different speeds. UI Nhatcapdang."
+---
+
+import { parallaxUnfurlingGalleryMeta } from "@/components/ui/scroll/3d-parallax-unfurling-gallery-meta"
+import { ParallaxUnfurlingGalleryPreview } from "@/components/ui/scroll/3d-parallax-unfurling-gallery-preview"
+
+<ComponentCard hiddenLink {...parallaxUnfurlingGalleryMeta}>
+  <ParallaxUnfurlingGalleryPreview />
+</ComponentCard>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add @nhatcapdang/3d-parallax-unfurling-gallery.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add @nhatcapdang/3d-parallax-unfurling-gallery.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add @nhatcapdang/3d-parallax-unfurling-gallery.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add @nhatcapdang/3d-parallax-unfurling-gallery.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion` and writes `components/ui/3d-parallax-unfurling-gallery.tsx`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Scroll the gallery to unfurl the framed wall, then keep scrolling to lean the columns in 3D. Set `contained` to scroll inside the component. With reduced motion, the wall follows the scroll without the spring.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { ParallaxUnfurlingGallery } from "@/components/ui/3d-parallax-unfurling-gallery"
+
+const images = [
+  { src: "/images/karina-9.jpg", alt: "Portrait in soft light" },
+  { src: "/images/karina-1.png", alt: "Close portrait" },
+  { src: "/images/karina-2.jpg", alt: "Portrait looking aside" },
+  { src: "/images/karina-3.jpg", alt: "Portrait with dark hair" },
+]
+
+export function Lookbook() {
+  return <ParallaxUnfurlingGallery images={images} />
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/scroll/3d-parallax-unfurling-gallery.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop        | Type                         | Default                                              | What it does                                              |
+| ----------- | ---------------------------- | ---------------------------------------------------- | --------------------------------------------------------- |
+| `images`    | `ParallaxUnfurlingImage[]`   | sample portraits                                     | Pictures for the columns. They repeat to fill the wall.   |
+| `contained` | `boolean`                    | `false`                                              | Scroll inside the component instead of the page.          |
+| `length`    | `number`                     | `6`                                                  | How many viewports of scroll the unfurl takes.            |
+| `label`     | `string`                     | `"Image gallery. Scroll to unfurl the columns."`     | Accessible name of the gallery.                           |
+| `className` | `string`                     | `""`                                                 | Classes merged onto the root.                             |
+
+### ParallaxUnfurlingImage
+
+| Prop  | Type     | Default | What it does                                 |
+| ----- | -------- | ------- | -------------------------------------------- |
+| `src` | `string` | —       | Image URL.                                   |
+| `alt` | `string` | `""`    | Text for the screen-reader list of pictures. |
+
+## Accessibility
+
+The gallery uses `label` as its accessible name. The moving columns are hidden from assistive technology, and a screen-reader-only list repeats each picture with its `alt` text.

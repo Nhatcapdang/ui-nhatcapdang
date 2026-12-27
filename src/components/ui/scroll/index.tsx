@@ -1,4 +1,6 @@
 import { ComponentCard } from "../card-component/component-card"
+import { parallaxUnfurlingGalleryMeta } from "./3d-parallax-unfurling-gallery-meta"
+import { ParallaxUnfurlingGalleryPreview } from "./3d-parallax-unfurling-gallery-preview"
 import { helixScrollGalleryMeta } from "./helix-scroll-gallery-meta"
 import { HelixScrollGalleryPreview } from "./helix-scroll-gallery-preview"
 import { nameReelMeta } from "./name-reel-meta"
@@ -13,6 +15,9 @@ import { SwingGridPreview } from "./swing-grid-preview"
 export default function Scroll() {
   return (
     <div className="grid grid-cols-1 gap-4">
+      <ComponentCard {...parallaxUnfurlingGalleryMeta}>
+        <ParallaxUnfurlingGalleryPreview />
+      </ComponentCard>
       <ComponentCard {...helixScrollGalleryMeta}>
         <HelixScrollGalleryPreview />
       </ComponentCard>

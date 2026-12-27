@@ -578,7 +578,7 @@
       "dependencies": [],
       "files": [
         {
-          "path": "src/components/ui/orbit-carousel.tsx",
+          "path": "src/components/ui/carousel/orbit-carousel.tsx",
           "type": "registry:ui",
           "target": "components/ui/orbit-carousel.tsx"
         }
@@ -592,9 +592,23 @@
       "dependencies": [],
       "files": [
         {
-          "path": "src/components/ui/helix-scroll-gallery.tsx",
+          "path": "src/components/ui/scroll/helix-scroll-gallery.tsx",
           "type": "registry:ui",
           "target": "components/ui/helix-scroll-gallery.tsx"
+        }
+      ]
+    },
+    {
+      "name": "3d-parallax-unfurling-gallery",
+      "type": "registry:ui",
+      "title": "3D Parallax Unfurling Gallery",
+      "description": "A framed wall of image columns unfurls to the edges as you scroll, then leans in 3D while the columns drift at different speeds.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/scroll/3d-parallax-unfurling-gallery.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/3d-parallax-unfurling-gallery.tsx"
         }
       ]
     }
