@@ -12,35 +12,35 @@ const HelixScrollGallery = lazy(() =>
 
 const images = [
   {
-    src: "https://cdn.21st.dev/assets/mirror/41/41c48524e70e344c0949394738737cf249cdb8c586d6f79423a045264644b32a.webp",
+    src: "/images/karina-9.jpg",
     alt: "Misty pine forest",
   },
   {
-    src: "https://cdn.21st.dev/assets/mirror/67/6772db742fe282572f694baf04dad31d3eddbd563d28c569b10d91d7502325b3.webp",
+    src: "/images/karina-1.png",
     alt: "Lush river valley",
   },
   {
-    src: "https://cdn.21st.dev/assets/mirror/23/23dcfcc7ea93b28b30b12ee9093a2a7490ad6e4bc18855cb956982f4517477c8.webp",
+    src: "/images/karina-2.jpg",
     alt: "Autumn woodland path",
   },
   {
-    src: "https://cdn.21st.dev/assets/mirror/be/beb839296011d3edce1d587146d244f944c6a7905a7caae3ba79ecc1a79344a9.webp",
+    src: "/images/karina-3.jpg",
     alt: "Mountain falls",
   },
   {
-    src: "https://cdn.21st.dev/assets/mirror/c4/c40202f86cb88fffbda0abf81ea70d3e5a20d9d9d52b5cea6eb06175161dfbe6.webp",
+    src: "/images/karina-4.jpg",
     alt: "Emerald peak",
   },
   {
-    src: "https://cdn.21st.dev/assets/mirror/eb/eb5e0eada669a6339660ffdecd9ad905e4890d0d9dea9772f1c146c68ad54cc6.jpg",
+    src: "/images/karina-5.jpg",
     alt: "Alpine lake",
   },
   {
-    src: "https://cdn.21st.dev/assets/mirror/dc/dc6674934e478683cbc81240ba0cb46802228013a29d0b1a00717c21e2b093cc.webp",
+    src: "/images/karina-6.jpg",
     alt: "Coastal shore",
   },
   {
-    src: "https://cdn.21st.dev/assets/mirror/cc/cca596bafc2571c20e06d4c7fdee4b48683fb388c661e8813f2f8fad7aebf84f.webp",
+    src: "/images/karina-7.jpg",
     alt: "Desert dunes",
   },
 ]

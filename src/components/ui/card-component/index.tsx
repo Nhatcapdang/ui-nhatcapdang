@@ -37,7 +37,7 @@ export default function CardComponent({
   hiddenLink?: boolean
   className?: string
 }) {
-  const { name, store } = useCustomizeContext()
+  const { name, store, href } = useCustomizeContext()
   const pathname = usePathname()
   const reduceMotion = useReducedMotion()
   const alwaysRevealed = useSyncExternalStore(
@@ -100,7 +100,9 @@ export default function CardComponent({
           transition={transition}
         >
           <Link
-            href={`${pathname}/${name.toLowerCase().replaceAll(" ", "-")}`}
+            href={
+              href || `${pathname}/${name.toLowerCase().replaceAll(" ", "-")}`
+            }
             className={cn(
               "flex min-w-0 flex-1 items-baseline gap-2 text-[16px] outline-none focus-visible:ring-2 focus-visible:ring-accent",
               { invisible: hiddenLink }

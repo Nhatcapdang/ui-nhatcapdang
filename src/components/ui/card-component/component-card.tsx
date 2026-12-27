@@ -1,9 +1,9 @@
 "use client"
 
 import type { ReactNode } from "react"
-import CardComponent from "./index"
 import { CustomizeProvider } from "./customize-ctx"
 import type { ComponentCardMeta } from "./customize/types"
+import CardComponent from "./index"
 
 export function ComponentCard({
   children,
@@ -14,6 +14,7 @@ export function ComponentCard({
   tags,
   related,
   source,
+  href,
 }: ComponentCardMeta & {
   children: ReactNode
   hiddenLink?: boolean
@@ -26,6 +27,7 @@ export function ComponentCard({
       tags={tags}
       related={related}
       source={source}
+      href={href}
     >
       <CardComponent hiddenLink={hiddenLink} className={className}>
         {children}

@@ -31,13 +31,14 @@ export function CustomizeProvider({
   tags,
   related,
   source,
+  href,
 }: ComponentCardMeta & {
   children: ReactNode
 }) {
   const [store] = useState(() => createCustomizeStore())
   const value = useMemo(
-    () => ({ store, name, description, tags, related, source }),
-    [store, name, description, tags, related, source]
+    () => ({ store, name, description, tags, related, source, href }),
+    [store, name, description, tags, related, source, href]
   )
 
   return (

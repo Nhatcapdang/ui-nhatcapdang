@@ -273,7 +273,10 @@ export default function Page() {
               className="mx-auto grid max-w-6xl scroll-mt-20 grid-cols-1 gap-4 px-4 py-16 sm:px-6 lg:grid-cols-12"
             >
               <div className="col-span-12 lg:col-span-4">
-                <ComponentCard {...slideCommitMeta}>
+                <ComponentCard
+                  {...slideCommitMeta}
+                  href="/docs/buttons/slide-commit"
+                >
                   <SlideCommitPreview />
                 </ComponentCard>
               </div>
