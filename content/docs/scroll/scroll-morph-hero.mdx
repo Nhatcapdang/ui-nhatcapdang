@@ -1,0 +1,119 @@
+---
+title: Scroll Morph Hero
+description: "Prints scatter in, gather into a line, then open into a circle. Scrolling morphs the circle into a bottom arc. UI Nhatcapdang."
+---
+
+import { scrollMorphHeroMeta } from "@/components/ui/scroll/scroll-morph-hero-meta"
+import { ScrollMorphHeroPreview } from "@/components/ui/scroll/scroll-morph-hero-preview"
+
+<ComponentCard hiddenLink {...scrollMorphHeroMeta}>
+  <ScrollMorphHeroPreview />
+</ComponentCard>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add @nhatcapdang/scroll-morph-hero.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add @nhatcapdang/scroll-morph-hero.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add @nhatcapdang/scroll-morph-hero.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add @nhatcapdang/scroll-morph-hero.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion` and `@mantine/hooks`, and writes `components/ui/scroll-morph-hero.tsx`. It uses `cn` from `@/lib/utils`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Wait for the prints to scatter, line up, and open into a circle. Scroll to pin the stage, morph the circle into a bottom arc, and shuffle the prints along that arc. Hover or focus a print to flip it. Set `contained` to scroll inside the component. With reduced motion, the intro is skipped and the circle holds until you scroll.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { ScrollMorphHero } from "@/components/ui/scroll-morph-hero"
+
+const prints = [
+  { src: "/images/karina-1.png", alt: "Portrait 1" },
+  { src: "/images/karina-2.jpg", alt: "Portrait 2" },
+  { src: "/images/karina-3.jpg", alt: "Portrait 3" },
+  { src: "/images/karina-4.jpg", alt: "Portrait 4" },
+]
+
+export function Hero() {
+  return (
+    <ScrollMorphHero
+      images={prints}
+      count={16}
+      title="The future is built on AI."
+      heading="Explore Our Vision"
+    />
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/scroll/scroll-morph-hero.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop          | Type                              | Default                              | What it does                                              |
+| ------------- | --------------------------------- | ------------------------------------ | --------------------------------------------------------- |
+| `images`      | `{ src: string; alt?: string }[]` | sample portraits                     | Prints that scatter, line up, then ride the circle.       |
+| `count`       | `number`                          | `20`                                 | How many prints to place. Shorter lists repeat.           |
+| `title`       | `string`                          | `"The future is built on AI."`       | Intro heading.                                            |
+| `hint`        | `string`                          | `"Scroll to explore"`                | Hint under the intro heading.                             |
+| `heading`     | `string`                          | `"Explore Our Vision"`               | Heading that fades in after the arc forms.                |
+| `description` | `string`                          | a short supporting sentence          | Sentence under the arc heading.                           |
+| `length`      | `number`                          | `4`                                  | Stage-heights of scroll for one pass.                     |
+| `contained`   | `boolean`                         | `false`                              | Scroll inside the component instead of the page.          |
+| `label`       | `string`                          | a scroll hint                        | Accessible name for the gallery.                          |
+| `className`   | `string`                          | —                                    | Classes merged onto the root.                             |
+
+## Accessibility
+
+Each print is a button. Tab moves between prints. Hover and focus flip the current print.
+
+#### Keyboard Interactions
+
+| Key     | Description                   |
+| ------- | ----------------------------- |
+| `Tab`   | Moves focus to the next print. |
+| `Shift` | With Tab, moves to the previous print. |
+
+With reduced motion, the intro is skipped, prints do not flip, and the layout still follows scroll.

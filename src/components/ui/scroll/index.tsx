@@ -17,6 +17,8 @@ import { swingGridMeta } from "./swing-grid-meta"
 import { SwingGridPreview } from "./swing-grid-preview"
 import { scrollingAnimationMeta } from "./scrolling-animation-meta"
 import { ScrollingAnimationPreview } from "./scrolling-animation-preview"
+import { scrollMorphHeroMeta } from "./scroll-morph-hero-meta"
+import { ScrollMorphHeroPreview } from "./scroll-morph-hero-preview"
 
 export default function Scroll() {
   return (
@@ -44,6 +46,9 @@ export default function Scroll() {
       </ComponentCard>
       <ComponentCard {...scrollingAnimationMeta}>
         <ScrollingAnimationPreview />
+      </ComponentCard>
+      <ComponentCard {...scrollMorphHeroMeta}>
+        <ScrollMorphHeroPreview />
       </ComponentCard>
       <ComponentCard {...scrollBasedVelocityMeta}>
         <ScrollBasedVelocityPreview />
