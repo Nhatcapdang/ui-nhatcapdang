@@ -54,7 +54,7 @@ export default function CardComponent({
     : { duration: 0.3, ease: EASE }
 
   return (
-    <div className={cn(className)}>
+    <div className={cn("h-full", className)}>
       <motion.article
         className="relative grid h-full [grid-template-areas:'tile']"
         onHoverStart={() => setHovered(true)}

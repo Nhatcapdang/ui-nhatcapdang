@@ -24,19 +24,19 @@ const questions = [
     value: "count",
     question: "How many components are there?",
     answer:
-      "Nhatcapdang UI has more than 100 components. The cards on this page are placeholders until each Nhatcapdang block is published.",
+      "The catalog covers buttons, texts, scroll galleries, navigation, cursors, and more. Each docs page is a live preview of the source file.",
   },
   {
     value: "start",
     question: "Where do I browse components?",
     answer:
-      "Open the Nhatcapdang docs. Buttons and texts are published now. The rest of the Nhatcapdang catalog links there until its page is ready.",
+      "Open the Nhatcapdang docs. Texts, scroll, navigation, and cursors are published with live previews.",
   },
   {
     value: "install",
     question: "Do I need to install a package?",
     answer:
-      "No runtime package. Copy the Nhatcapdang component source into a React project that already uses Tailwind CSS and shadcn/ui.",
+      "No runtime package. Add the @nhatcapdang registry, then copy the component source into a React project that already uses Tailwind CSS and shadcn/ui.",
   },
   {
     value: "support",
