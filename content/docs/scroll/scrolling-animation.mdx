@@ -1,0 +1,115 @@
+---
+title: Scrolling Animation
+description: "Portraits start stacked in the center of a ring. Scrolling pins the stage and sends each portrait out along its spoke. UI Nhatcapdang."
+---
+
+import { scrollingAnimationMeta } from "@/components/ui/scroll/scrolling-animation-meta"
+import { ScrollingAnimationPreview } from "@/components/ui/scroll/scrolling-animation-preview"
+
+<ComponentCard hiddenLink {...scrollingAnimationMeta}>
+  <ScrollingAnimationPreview />
+</ComponentCard>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add @nhatcapdang/scrolling-animation.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add @nhatcapdang/scrolling-animation.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add @nhatcapdang/scrolling-animation.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add @nhatcapdang/scrolling-animation.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion` and writes `components/ui/scrolling-animation.tsx`. It uses `cn` from `@/lib/utils`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Scroll the page. The stage stays pinned while the portraits travel out from the center, the rings draw in, and the heading fades up. Scrolling up gathers the portraits back. Set `contained` to scroll inside the component. With reduced motion, the finished layout stays in place.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { ScrollingAnimation } from "@/components/ui/scrolling-animation"
+
+const portraits = [
+  { src: "/images/karina-1.png", alt: "Portrait 1" },
+  { src: "/images/karina-2.jpg", alt: "Portrait 2" },
+  { src: "/images/karina-3.jpg", alt: "Portrait 3" },
+  { src: "/images/karina-4.jpg", alt: "Portrait 4" },
+  { src: "/images/karina-5.jpg", alt: "Portrait 5" },
+  { src: "/images/karina-6.jpg", alt: "Portrait 6" },
+  { src: "/images/karina-7.jpg", alt: "Portrait 7" },
+  { src: "/images/karina-8.jpg", alt: "Portrait 8" },
+]
+
+export function Hero() {
+  return (
+    <ScrollingAnimation
+      images={portraits}
+      title="Empowering"
+      subtitle="Every User"
+      expandRadius={300}
+    />
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/scroll/scrolling-animation.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop           | Type                              | Default                         | What it does                                                     |
+| -------------- | --------------------------------- | ------------------------------- | ---------------------------------------------------------------- |
+| `images`       | `{ src: string; alt?: string }[]` | sample portraits                | Portraits that travel out from the center.                       |
+| `title`        | `string`                          | `"Empowering"`                  | First heading line.                                              |
+| `subtitle`     | `string`                          | `"Every User"`                  | Second heading line.                                             |
+| `description`  | `string`                          | a short supporting sentence     | Sentence under the heading.                                      |
+| `expandRadius` | `number`                          | `300`                           | How far each portrait travels from the center, in pixels.        |
+| `length`       | `number`                          | `2`                             | Stage-heights of scroll for one pass.                            |
+| `contained`    | `boolean`                         | `false`                         | Scroll inside the component instead of the page.                 |
+| `label`        | `string`                          | a scroll hint                   | Accessible name for the ring.                                    |
+| `className`    | `string`                          | —                               | Classes merged onto the root.                                    |
+
+## Accessibility
+
+The ring is a single image with an accessible name. The heading and supporting sentence stay in the document as the portraits move. There are no keyboard controls; the layout follows scroll.
+
+With reduced motion, the portraits stay at the expanded positions and the heading remains visible.

@@ -15,6 +15,8 @@ import { orbitFlipSliderMeta } from "./orbit-flip-slider-meta"
 import { OrbitFlipSliderPreview } from "./orbit-flip-slider-preview"
 import { swingGridMeta } from "./swing-grid-meta"
 import { SwingGridPreview } from "./swing-grid-preview"
+import { scrollingAnimationMeta } from "./scrolling-animation-meta"
+import { ScrollingAnimationPreview } from "./scrolling-animation-preview"
 
 export default function Scroll() {
   return (
@@ -39,6 +41,9 @@ export default function Scroll() {
       </ComponentCard>
       <ComponentCard {...swingGridMeta}>
         <SwingGridPreview />
+      </ComponentCard>
+      <ComponentCard {...scrollingAnimationMeta}>
+        <ScrollingAnimationPreview />
       </ComponentCard>
       <ComponentCard {...scrollBasedVelocityMeta}>
         <ScrollBasedVelocityPreview />

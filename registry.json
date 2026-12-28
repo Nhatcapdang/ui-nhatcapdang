@@ -79,6 +79,20 @@
       ]
     },
     {
+      "name": "scrolling-animation",
+      "type": "registry:ui",
+      "title": "Scrolling Animation",
+      "description": "Portraits start stacked in the center of a ring. Scrolling pins the stage and sends each portrait out along its spoke.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/scroll/scrolling-animation.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scrolling-animation.tsx"
+        }
+      ]
+    },
+    {
       "name": "marquee",
       "type": "registry:ui",
       "title": "Marquee",
