@@ -19,6 +19,8 @@ import { scrollingAnimationMeta } from "./scrolling-animation-meta"
 import { ScrollingAnimationPreview } from "./scrolling-animation-preview"
 import { scrollMorphHeroMeta } from "./scroll-morph-hero-meta"
 import { ScrollMorphHeroPreview } from "./scroll-morph-hero-preview"
+import { worksWheelMeta } from "./works-wheel-meta"
+import { WorksWheelPreview } from "./works-wheel-preview"
 
 export default function Scroll() {
   return (
@@ -49,6 +51,9 @@ export default function Scroll() {
       </ComponentCard>
       <ComponentCard {...scrollMorphHeroMeta}>
         <ScrollMorphHeroPreview />
+      </ComponentCard>
+      <ComponentCard {...worksWheelMeta}>
+        <WorksWheelPreview />
       </ComponentCard>
       <ComponentCard {...scrollBasedVelocityMeta}>
         <ScrollBasedVelocityPreview />

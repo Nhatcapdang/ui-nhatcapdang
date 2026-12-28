@@ -1,0 +1,111 @@
+---
+title: Works Wheel
+description: "At rest the work sits in a ring around a title. Scrolling blows the ring open into a vertical drum. UI Nhatcapdang."
+---
+
+import { worksWheelMeta } from "@/components/ui/scroll/works-wheel-meta"
+import { WorksWheelPreview } from "@/components/ui/scroll/works-wheel-preview"
+
+<ComponentCard hiddenLink {...worksWheelMeta}>
+  <WorksWheelPreview />
+</ComponentCard>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add @nhatcapdang/works-wheel.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add @nhatcapdang/works-wheel.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add @nhatcapdang/works-wheel.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add @nhatcapdang/works-wheel.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion`, `@mantine/hooks`, and `lucide-react`, and writes `components/ui/works-wheel.tsx`. It uses `cn` from `@/lib/utils`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Scroll to pin the wheel. The first stretch opens the ring into a drum, then each further stretch turns the next piece to the front. Click a title in the index to jump to that piece. Arrow keys turn the wheel when it is focused. Set `contained` to scroll inside the component. With reduced motion, the wheel follows the scroll without easing.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { WorksWheel } from "@/components/ui/works-wheel"
+
+const works = [
+  { title: "Nebula", image: "/images/karina-1.png" },
+  { title: "Decay", image: "/images/karina-2.jpg" },
+  { title: "Oceanic", image: "/images/karina-3.jpg" },
+  { title: "Neon", image: "/images/karina-4.jpg" },
+]
+
+export function Index() {
+  return <WorksWheel items={works} label="Works '26" action="View" />
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/scroll/works-wheel.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop        | Type                                              | Default                         | What it does                                              |
+| ----------- | ------------------------------------------------- | ------------------------------- | --------------------------------------------------------- |
+| `items`     | `{ title: string; image: string; href?: string }[]` | sample works                  | Pieces on the wheel.                                      |
+| `label`     | `string`                                          | `"Works '26"`                   | Title in the middle of the ring.                          |
+| `action`    | `string`                                          | `"View"`                        | Label on a linked card's hover affordance.                |
+| `length`    | `number`                                          | one screen plus one per item    | Stage-heights of scroll for one pass.                     |
+| `contained` | `boolean`                                         | `false`                         | Scroll inside the component instead of the page.          |
+| `className` | `string`                                          | —                               | Classes merged onto the root.                             |
+
+## Accessibility
+
+The stage is a listbox. Each card is an option. The index titles are buttons.
+
+#### Keyboard Interactions
+
+| Key         | Description                                      |
+| ----------- | ------------------------------------------------ |
+| `ArrowDown` | Turns the next piece to the front.               |
+| `ArrowUp`   | Turns the previous piece to the front.           |
+| `Home`      | Returns to the ring.                             |
+| `End`       | Turns the last piece to the front.               |
+| `Tab`       | Moves focus through the stage and the index.     |
+
+With reduced motion, the wheel still follows scroll and lands without easing.

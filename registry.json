@@ -107,6 +107,20 @@
       ]
     },
     {
+      "name": "works-wheel",
+      "type": "registry:ui",
+      "title": "Works Wheel",
+      "description": "At rest the work sits in a ring around a title, each card tangent to the circle. The first stretch of scroll blows the ring open into a vertical drum.",
+      "dependencies": ["motion", "@mantine/hooks", "lucide-react"],
+      "files": [
+        {
+          "path": "src/components/ui/scroll/works-wheel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/works-wheel.tsx"
+        }
+      ]
+    },
+    {
       "name": "marquee",
       "type": "registry:ui",
       "title": "Marquee",
