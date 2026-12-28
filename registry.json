@@ -644,6 +644,20 @@
           "target": "components/ui/radial-scroll-gallery.tsx"
         }
       ]
+    },
+    {
+      "name": "orbit-flip-slider",
+      "type": "registry:ui",
+      "title": "Orbit Flip Slider",
+      "description": "Photographs sit on a ring that slowly turns. Flat, Tilt, Ring, and Gallery reframe the same ring, and the cards flip from one layout to the next.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/scroll/orbit-flip-slider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/orbit-flip-slider.tsx"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,145 @@
+---
+title: Orbit Flip Slider
+description: Photographs sit on a ring that slowly turns. Flat, Tilt, Ring, and Gallery reframe the same ring, and the cards flip from one layout to the next. UI Nhatcapdang.
+---
+
+import { orbitFlipSliderMeta } from "@/components/ui/scroll/orbit-flip-slider-meta"
+import { OrbitFlipSliderPreview } from "@/components/ui/scroll/orbit-flip-slider-preview"
+
+Source: https://vault.hyperiux.com
+
+<ComponentCard hiddenLink {...orbitFlipSliderMeta}>
+  <OrbitFlipSliderPreview />
+</ComponentCard>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add @nhatcapdang/orbit-flip-slider.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add @nhatcapdang/orbit-flip-slider.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add @nhatcapdang/orbit-flip-slider.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add @nhatcapdang/orbit-flip-slider.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion` and writes `components/ui/orbit-flip-slider.tsx`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+The ring turns on its own. Click Flat, Tilt, Ring, or Gallery to flip the cards into that layout. Hover a card to lift it and tilt it toward the viewer. Tab moves between the layout buttons; Enter or Space selects the focused button. With reduced motion, the ring stays still and the layout changes without the flip.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
+
+```tsx
+import { OrbitFlipSlider } from "@/components/ui/orbit-flip-slider"
+
+const prints = [
+  { image: "/images/karina-1.png", alt: "Close portrait" },
+  { image: "/images/karina-2.jpg", alt: "Portrait looking aside" },
+  { image: "/images/karina-3.jpg", alt: "Portrait with dark hair" },
+  { image: "/images/karina-4.jpg", alt: "Portrait in a pale top" },
+]
+
+export function Work() {
+  return (
+    <OrbitFlipSlider
+      items={prints}
+      rotateSpeed={4}
+      stopRotationOnHover
+    />
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource path="src/components/ui/scroll/orbit-flip-slider.tsx" />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop                         | Type                                                       | Default          | What it does                                   |
+| ---------------------------- | ---------------------------------------------------------- | ---------------- | ---------------------------------------------- |
+| `items`                      | `{ id?: string \| number; image: string; alt?: string }[]` | sample prints    | Photographs placed on the ring.                |
+| `backgroundColor`            | `string`                                                   | `"#e9e9ea"`      | Fill behind the ring.                          |
+| `imageWidth`                 | `number`                                                   | `140`            | Card width in pixels.                          |
+| `imageHeight`                | `number`                                                   | `200`            | Card height in pixels.                         |
+| `imageGap`                   | `number`                                                   | `0`              | Extra space added to the orbit span.           |
+| `rounded`                    | `string`                                                   | `"rounded-none"` | Tailwind radius class on each card.            |
+| `enableHoverMovement`        | `boolean`                                                  | `true`           | Lift and tilt a card on hover.                 |
+| `hoverMoveY`                 | `number`                                                   | `-8`             | Hover lift in pixels.                          |
+| `perspectiveRotateValue`     | `number`                                                   | `180`            | Hover tilt in degrees.                         |
+| `perspectiveRotateDirection` | `"left" \| "right"`                                        | `"right"`        | Side the hover tilt turns toward.              |
+| `rotate`                     | `boolean`                                                  | `true`           | Turn the ring over time.                       |
+| `rotateSpeed`                | `number`                                                   | `4`              | Turn speed in degrees per second.              |
+| `stopRotationOnHover`        | `boolean`                                                  | `true`           | Pause the turn while a card is hovered.        |
+| `flatRadiusX`                | `number`                                                   | `1`              | Horizontal stretch of the Flat ring.           |
+| `flatRadiusY`                | `number`                                                   | `1`              | Vertical stretch of the Flat ring.             |
+| `flatScale`                  | `number`                                                   | `1`              | Zoom of the Flat ring.                         |
+| `ringRotateX`                | `number`                                                   | `31`             | X tilt of the Ring layout, in degrees.         |
+| `ringRotateY`                | `number`                                                   | `56`             | Y tilt of the Ring layout, in degrees.         |
+| `ringRotateZ`                | `number`                                                   | `-25`            | Screen spin of the Ring layout, in degrees.    |
+| `ringRadiusX`                | `number`                                                   | `1.5`            | Horizontal stretch of the Ring layout.         |
+| `ringRadiusY`                | `number`                                                   | `0.65`           | Vertical stretch of the Ring layout.           |
+| `ringScale`                  | `number`                                                   | `0.6`            | Zoom of the Ring layout.                       |
+| `tiltRotateX`                | `number`                                                   | `70`             | X tilt of the Tilt layout, in degrees.         |
+| `tiltRotateY`                | `number`                                                   | `0`              | Y tilt of the Tilt layout, in degrees.         |
+| `tiltRotateZ`                | `number`                                                   | `0`              | Screen spin of the Tilt layout, in degrees.    |
+| `tiltRadiusX`                | `number`                                                   | `1.2`            | Horizontal stretch of the Tilt layout.         |
+| `tiltRadiusY`                | `number`                                                   | `1`              | Vertical stretch of the Tilt layout.           |
+| `tiltScale`                  | `number`                                                   | `1`              | Zoom of the Tilt layout.                       |
+| `tiltMoveY`                  | `number`                                                   | `325`            | Downward pan of the Tilt layout, in pixels.    |
+| `galleryRotateX`             | `number`                                                   | `10`             | X tilt of the Gallery layout, in degrees.      |
+| `galleryRotateY`             | `number`                                                   | `0`              | Y tilt of the Gallery layout, in degrees.      |
+| `galleryRotateZ`             | `number`                                                   | `0`              | Screen spin of the Gallery layout, in degrees. |
+| `galleryRadiusX`             | `number`                                                   | `1`              | Horizontal stretch of the Gallery layout.      |
+| `galleryRadiusY`             | `number`                                                   | `1`              | Vertical stretch of the Gallery layout.        |
+| `galleryScale`               | `number`                                                   | `1`              | Zoom of the Gallery layout.                    |
+| `className`                  | `string`                                                   | `""`             | Classes merged onto the root.                  |
+
+## Accessibility
+
+The layout buttons are a group named Orbit layout. Each button reports whether it is the current layout. Tab moves between the buttons.
+
+#### Keyboard Interactions
+
+| Key     | Description                            |
+| ------- | -------------------------------------- |
+| `Tab`   | Moves focus to the next layout button. |
+| `Enter` | Selects the focused layout.            |
+| `Space` | Selects the focused layout.            |

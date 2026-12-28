@@ -6,12 +6,11 @@ export const swingGridMeta = {
     "Columns travel vertically and rows travel sideways as you scroll. The columns tilt with scroll speed and spring back upright when the scroll stops. Scrolling up reverses the swing. Reduced motion holds the grid still. UI Nhatcapdang.",
   tags: ["Scroll", "Images", "Motion"],
   related: [
-    "3D Parallax Unfurling Gallery",
-    "Helix Scroll Gallery",
+    "Orbit Flip Slider",
     "Radial Scroll Gallery",
+    "Helix Scroll Gallery",
     "Scroll Reel",
-    "Name Reel",
-    "Scroll Based Velocity",
+    "3D Parallax Unfurling Gallery",
   ],
   source: ["src/components/ui/scroll/swing-grid.tsx"],
 } as const satisfies ComponentCardMeta

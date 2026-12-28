@@ -43,25 +43,27 @@ export default function Page() {
   return (
     <HomeLayout
       {...baseOptions()}
-      links={[
-        {
-          type: "custom",
-          on: "nav",
-          children: (
-            <NavbarMenu>
-              <NavbarMenuTrigger>Documentation</NavbarMenuTrigger>
-              <NavbarMenuContent>
-                <NavbarMenuLink href="/docs">Catalog</NavbarMenuLink>
-                <NavbarMenuLink href="/docs/texts">Texts</NavbarMenuLink>
-                <NavbarMenuLink href="/docs/scroll">Scroll</NavbarMenuLink>
-                <NavbarMenuLink href="/docs/navigation">
-                  Navigation
-                </NavbarMenuLink>
-              </NavbarMenuContent>
-            </NavbarMenu>
-          ),
-        },
-      ]}
+      links={
+        [
+          // {
+          //   type: "custom",
+          //   on: "nav",
+          //   children: (
+          //     <NavbarMenu>
+          //       <NavbarMenuTrigger>Documentation</NavbarMenuTrigger>
+          //       <NavbarMenuContent>
+          //         <NavbarMenuLink href="/docs">Catalog</NavbarMenuLink>
+          //         <NavbarMenuLink href="/docs/texts">Texts</NavbarMenuLink>
+          //         <NavbarMenuLink href="/docs/scroll">Scroll</NavbarMenuLink>
+          //         <NavbarMenuLink href="/docs/navigation">
+          //           Navigation
+          //         </NavbarMenuLink>
+          //       </NavbarMenuContent>
+          //     </NavbarMenu>
+          //   ),
+          // },
+        ]
+      }
     >
       <ScrollChrome />
       <div className="min-h-svh bg-background text-foreground">

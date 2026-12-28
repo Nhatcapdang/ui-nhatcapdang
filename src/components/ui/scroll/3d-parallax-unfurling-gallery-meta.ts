@@ -8,10 +8,9 @@ export const parallaxUnfurlingGalleryMeta = {
   related: [
     "Radial Scroll Gallery",
     "Helix Scroll Gallery",
+    "Orbit Flip Slider",
     "Scroll Reel",
-    "Name Reel",
     "Swing Grid",
-    "Scroll Based Velocity",
   ],
   source: ["src/components/ui/scroll/3d-parallax-unfurling-gallery.tsx"],
 } as const satisfies ComponentCardMeta

@@ -11,6 +11,8 @@ import { scrollBasedVelocityMeta } from "./scroll-based-velocity-meta"
 import { ScrollBasedVelocityPreview } from "./scroll-based-velocity-preview"
 import { scrollReelMeta } from "./scroll-reel-meta"
 import { ScrollReelPreview } from "./scroll-reel-preview"
+import { orbitFlipSliderMeta } from "./orbit-flip-slider-meta"
+import { OrbitFlipSliderPreview } from "./orbit-flip-slider-preview"
 import { swingGridMeta } from "./swing-grid-meta"
 import { SwingGridPreview } from "./swing-grid-preview"
 
@@ -22,6 +24,9 @@ export default function Scroll() {
       </ComponentCard>
       <ComponentCard {...radialScrollGalleryMeta}>
         <RadialScrollGalleryPreview />
+      </ComponentCard>
+      <ComponentCard {...orbitFlipSliderMeta}>
+        <OrbitFlipSliderPreview />
       </ComponentCard>
       <ComponentCard {...helixScrollGalleryMeta}>
         <HelixScrollGalleryPreview />

@@ -29,7 +29,6 @@ import {
 } from "@/components/ui/cursors/cursor-cards"
 import { MagneticText } from "@/components/ui/cursors/magnetic-text"
 import TrailingImage from "@/components/ui/cursors/trailing-image"
-import { Spotlight } from "@/components/ui/interactive/spotlight"
 import FlowerMenu from "@/components/ui/navigation/flower-menu"
 import FluidTabs from "@/components/ui/navigation/fluid-tabs"
 import SmoothTab from "@/components/ui/navigation/smooth-tab"
@@ -220,7 +219,10 @@ export function ComponentBento() {
           {families
             .filter((item) => item.id === familyId)
             .map(({ intro, id }) => (
-              <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+              <div
+                key={id}
+                className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+              >
                 <div>
                   <p className="text-sm text-muted-foreground">{intro.label}</p>
                   <h2
@@ -972,7 +974,12 @@ function BentoCard({
       inViewOnce
     >
       <motion.div className="h-full" ref={ref} style={{ y }}>
-        <Tilt className="h-full" maxTilt={8} perspective={1200}>
+        <Tilt
+          className="h-full"
+          maxTilt={8}
+          perspective={1200}
+          style={{ transformStyle: "flat" }}
+        >
           <TiltContent
             className={cn(
               "relative h-full overflow-hidden rounded-[24px] border bg-card shadow-sm",
@@ -980,12 +987,6 @@ function BentoCard({
               className
             )}
           >
-            <Spotlight
-              className={
-                invert ? "from-white/20 via-white/10 to-transparent" : undefined
-              }
-              size={420}
-            />
             {children}
           </TiltContent>
         </Tilt>

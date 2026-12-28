@@ -6,12 +6,11 @@ export const scrollReelMeta = {
     "Scrolling down walks a diagonal of prints and a line of names forward. Scrolling up runs them back. The name at the center turns gold. Reduced motion holds a still frame. UI Nhatcapdang.",
   tags: ["Scroll", "Images", "Motion"],
   related: [
-    "3D Parallax Unfurling Gallery",
-    "Helix Scroll Gallery",
-    "Radial Scroll Gallery",
     "Name Reel",
+    "Orbit Flip Slider",
+    "Radial Scroll Gallery",
+    "Helix Scroll Gallery",
     "Swing Grid",
-    "Scroll Based Velocity",
   ],
   source: [
     "src/components/ui/scroll/scroll-reel.tsx",
