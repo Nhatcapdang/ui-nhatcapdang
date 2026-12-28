@@ -1,6 +1,5 @@
 "use client"
 
-import { ActionSwapCascadeIcon } from "@/components/ui/casino/mines/action-swap-cascade"
 import {
   AdaptiveStepper,
   AdaptiveStepperDecrement,
@@ -11,7 +10,6 @@ import { NumberTicker } from "@/components/ui/casino/mines/number-ticker"
 import { devWarn } from "@/lib/dev-warn"
 import { EASE_OUT } from "@/lib/ease"
 import { createGameSounds, type GameSounds } from "@/lib/game-sounds"
-import { useMessages } from "@/lib/locale"
 import { PresenceGate, type PresenceGateRenderProps } from "@/lib/presence-gate"
 import { cn } from "@/lib/utils"
 import { Gem, Volume2, VolumeX } from "lucide-react"
@@ -28,6 +26,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react"
+import { ActionSwapCascadeIcon } from "../../action-swap"
 import { Button } from "../../button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../tooltip"
 import { formatMultiplier, formatOdds } from "./game-parts"
@@ -36,7 +35,7 @@ export { formatMultiplier } from "./game-parts"
 
 export type MinesTile = "gem" | "mine"
 
-/** English defaults. Override per instance with `labels`, or app-wide with `LocaleProvider`. */
+/** English defaults. Override per instance with `labels`. */
 export const minesMessages = {
   label: "Mines",
   mineCount: "Mine count",
@@ -171,7 +170,8 @@ export function Mines({
   labels,
   className,
 }: MinesProps) {
-  const t = useMessages("mines", minesMessages, labels)
+  const t: Translate = (key, values) =>
+    formatMinesMessage(labels?.[key] ?? minesMessages[key], values)
   const mineCount = (count: number) =>
     t(count === 1 ? "mineOne" : "mineMany", { count })
   const reduce = useReducedMotion() ?? false
@@ -1027,6 +1027,17 @@ function OddsRing({ safe, reduce }: { safe: number; reduce: boolean }) {
       />
     </svg>
   )
+}
+
+function formatMinesMessage(
+  template: string,
+  values?: Record<string, string | number>
+) {
+  if (!values) return template
+  return template.replace(/\{(\w+)\}/g, (match, name: string) => {
+    const value = values[name]
+    return value === undefined ? match : String(value)
+  })
 }
 
 /** What a tile shows, and for revealed tiles whether the player picked it. */

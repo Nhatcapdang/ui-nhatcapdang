@@ -1,5 +1,14 @@
 "use client"
 
+/**
+ * Action Swap
+ *
+ * A button steps through a list of labels and icons. Each press swaps the
+ * current item for the next, with a blur, roll, or letter cascade. The same
+ * swap can run on a standalone text or icon. Reduced motion skips the swap
+ * and shows the next item at once.
+ */
+
 import { EASE_OUT, SPRING_LAYOUT, SPRING_PRESS, SPRING_SWAP } from "@/lib/ease"
 import { cn } from "@/lib/utils"
 import { useMounted } from "@mantine/hooks"
@@ -28,7 +37,12 @@ export type ActionSwapButtonVariant =
   "primary" | "secondary" | "outline" | "ghost"
 export type ActionSwapButtonSize = "sm" | "md" | "lg" | "icon"
 export type ActionSwapAnimation = "blur" | "roll" | "cascade"
-
+export type ActionSwapCascadeButtonProps = Omit<
+  ActionSwapButtonProps,
+  "animation"
+>
+export type ActionSwapCascadeTextProps = Omit<ActionSwapTextProps, "animation">
+export type ActionSwapCascadeIconProps = Omit<ActionSwapIconProps, "animation">
 /** Animations with a single-element variant set (cascade animates per letter). */
 type CoreAnimation = "blur" | "roll"
 
@@ -431,4 +445,16 @@ export function ActionSwapButton({
       ) : null}
     </motion.button>
   )
+}
+
+export function ActionSwapCascadeButton(props: ActionSwapCascadeButtonProps) {
+  return <ActionSwapButton {...props} animation="cascade" />
+}
+
+export function ActionSwapCascadeText(props: ActionSwapCascadeTextProps) {
+  return <ActionSwapText {...props} animation="cascade" />
+}
+
+export function ActionSwapCascadeIcon(props: ActionSwapCascadeIconProps) {
+  return <ActionSwapIcon {...props} animation="cascade" />
 }

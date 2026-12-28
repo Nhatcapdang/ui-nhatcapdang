@@ -384,15 +384,15 @@
       "title": "Mines",
       "description": "A mines board: pick tiles to find gems, each one raising the multiplier, and cash out before you hit a mine.",
       "dependencies": [
-        "@animate-ui/react",
-        "@base-ui/react",
-        "@mantine/hooks",
-        "class-variance-authority",
         "clsx",
-        "cn",
         "lucide-react",
         "motion",
         "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://ui.nhatcapdang.com/r/action-swap.json",
+        "https://ui.nhatcapdang.com/r/button.json",
+        "https://ui.nhatcapdang.com/r/tooltip.json"
       ],
       "files": [
         {
@@ -406,16 +406,6 @@
           "target": "components/ui/casino/mines/game-parts.tsx"
         },
         {
-          "path": "src/components/ui/casino/mines/action-swap.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/casino/mines/action-swap.tsx"
-        },
-        {
-          "path": "src/components/ui/casino/mines/action-swap-cascade.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/casino/mines/action-swap-cascade.tsx"
-        },
-        {
           "path": "src/components/ui/casino/mines/adaptive-stepper.tsx",
           "type": "registry:ui",
           "target": "components/ui/casino/mines/adaptive-stepper.tsx"
@@ -424,16 +414,6 @@
           "path": "src/components/ui/casino/mines/number-ticker.tsx",
           "type": "registry:ui",
           "target": "components/ui/casino/mines/number-ticker.tsx"
-        },
-        {
-          "path": "src/components/ui/button.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/button.tsx"
-        },
-        {
-          "path": "src/components/ui/tooltip.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/tooltip.tsx"
         },
         {
           "path": "src/lib/dev-warn.ts",
@@ -449,11 +429,6 @@
           "path": "src/lib/game-sounds.ts",
           "type": "registry:lib",
           "target": "lib/game-sounds.ts"
-        },
-        {
-          "path": "src/lib/locale.tsx",
-          "type": "registry:lib",
-          "target": "lib/locale.tsx"
         },
         {
           "path": "src/lib/presence-gate.tsx",
@@ -642,6 +617,126 @@
           "path": "src/components/ui/scroll/radial-scroll-gallery.tsx",
           "type": "registry:ui",
           "target": "components/ui/radial-scroll-gallery.tsx"
+        }
+      ]
+    },
+    {
+      "name": "orbit-flip-slider",
+      "type": "registry:ui",
+      "title": "Orbit Flip Slider",
+      "description": "Photographs sit on a ring that slowly turns. Flat, Tilt, Ring, and Gallery reframe the same ring, and the cards flip from one layout to the next.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "src/components/ui/scroll/orbit-flip-slider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/orbit-flip-slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "action-swap",
+      "type": "registry:ui",
+      "title": "Action Swap",
+      "description": "A button steps through a list of labels and icons. Each press swaps the current item for the next, with a blur, roll, or letter cascade.",
+      "dependencies": ["@mantine/hooks", "clsx", "motion", "tailwind-merge"],
+      "files": [
+        {
+          "path": "src/components/ui/action-swap.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/action-swap.tsx"
+        },
+        {
+          "path": "src/lib/ease.ts",
+          "type": "registry:lib",
+          "target": "lib/ease.ts"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "plinko",
+      "type": "registry:ui",
+      "title": "Plinko",
+      "description": "A Plinko board: balls drop through rows of pegs, bounce left or right off each one and land in a slot.",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://ui.nhatcapdang.com/r/action-swap.json",
+        "https://ui.nhatcapdang.com/r/button.json",
+        "https://ui.nhatcapdang.com/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/casino/plinko/index.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/casino/plinko/index.tsx"
+        },
+        {
+          "path": "src/lib/dev-warn.ts",
+          "type": "registry:lib",
+          "target": "lib/dev-warn.ts"
+        },
+        {
+          "path": "src/lib/ease.ts",
+          "type": "registry:lib",
+          "target": "lib/ease.ts"
+        },
+        {
+          "path": "src/lib/hooks/use-hydrated.ts",
+          "type": "registry:hook",
+          "target": "lib/hooks/use-hydrated.ts"
+        },
+        {
+          "path": "src/lib/tick-sound.ts",
+          "type": "registry:lib",
+          "target": "lib/tick-sound.ts"
+        },
+        {
+          "path": "src/lib/audio-context.ts",
+          "type": "registry:lib",
+          "target": "lib/audio-context.ts"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A button with variant and size styles.",
+      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+      "files": [
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A tooltip that appears on hover or focus.",
+      "dependencies": ["@animate-ui/react", "cn"],
+      "files": [
+        {
+          "path": "src/components/ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tooltip.tsx"
         }
       ]
     }

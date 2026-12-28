@@ -1,0 +1,134 @@
+---
+title: Plinko
+description: Balls drop through rows of pegs, bounce left or right, and land in a slot. UI Nhatcapdang.
+---
+
+import { plinkoMeta } from "@/components/ui/casino/plinko/plinko-meta"
+import { PlinkoPreview } from "@/components/ui/casino/plinko/plinko-preview"
+
+<ComponentCard hiddenLink {...plinkoMeta}>
+  <PlinkoPreview />
+</ComponentCard>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add @nhatcapdang/plinko.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add @nhatcapdang/plinko.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add @nhatcapdang/plinko.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add @nhatcapdang/plinko.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion`, `lucide-react`, `@mantine/hooks`, `@base-ui/react`, `@animate-ui/react`, `class-variance-authority`, `cn`, `clsx`, and `tailwind-merge`. It writes `components/ui/casino/plinko/index.tsx`, `components/ui/action-swap.tsx`, `button`, `tooltip`, and the lib helpers they import. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Press Drop ball to release a ball. It falls through the pegs and lands in a slot. Toggle peg flash or sound with the icon buttons. Enter or Space activates the focused button. With reduced motion, a ball lands at once and the peg flash button is hidden.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
+
+```tsx
+"use client"
+
+import { Plinko } from "@/components/ui/casino/plinko"
+
+export function Board() {
+  return (
+    <Plinko
+      rows={12}
+      onLand={(slot, value) => {
+        console.log(slot, value)
+      }}
+    />
+  )
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource
+      path={[
+        "src/components/ui/casino/plinko/index.tsx",
+        "src/components/ui/action-swap.tsx",
+        "src/components/ui/button.tsx",
+        "src/components/ui/tooltip.tsx",
+        "src/lib/dev-warn.ts",
+        "src/lib/ease.ts",
+        "src/lib/hooks/use-hydrated.ts",
+        "src/lib/tick-sound.ts",
+        "src/lib/audio-context.ts",
+        "src/lib/utils.ts",
+      ]}
+    />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+| Prop                | Type                                      | Default          | What it does                                                                                          |
+| ------------------- | ----------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------- |
+| `rows`              | `number`                                  | `12`             | Rows of pegs when `slots` is omitted.                                                                 |
+| `slots`             | `(string \| number)[]`                    | from `rows`      | Slot values, left to right. Their count sets the board. Fewer than 2 slots render nothing.             |
+| `onLand`            | `(slot: number, value: string \| number) => void` | —          | Called with the slot index and its value when a ball lands.                                           |
+| `maxBalls`          | `number`                                  | `12`             | Balls allowed in flight at once.                                                                      |
+| `dropLabel`         | `string`                                  | `"Drop ball"`    | Label of the drop button.                                                                             |
+| `pegFlash`          | `boolean`                                 | —                | Flash each peg as the ball hits it, when controlled.                                                  |
+| `defaultPegFlash`   | `boolean`                                 | `true`           | Initial peg flash state when uncontrolled.                                                            |
+| `onPegFlashChange`  | `(pegFlash: boolean) => void`             | —                | Called when the peg flash button is toggled.                                                          |
+| `pegFlashLabel`     | `string`                                  | `"Peg flash"`    | Tooltip and accessible name of the peg flash button.                                                  |
+| `sound`             | `boolean`                                 | —                | Click on every peg hit and landing, when controlled.                                                  |
+| `defaultSound`      | `boolean`                                 | `false`          | Initial sound state when uncontrolled.                                                                |
+| `onSoundChange`     | `(sound: boolean) => void`                | —                | Called when the sound button is toggled.                                                              |
+| `soundLabel`        | `string`                                  | `"Sound"`        | Tooltip and accessible name of the sound button.                                                      |
+| `aria-label`        | `string`                                  | `"Plinko board"` | Accessible name for the board.                                                                        |
+| `labels`            | `Partial<PlinkoMessages>`                 | —                | Override built-in text for this instance.                                                             |
+| `className`         | `string`                                  | —                | Classes merged onto the root element.                                                                 |
+
+`plinkoSlots(rows)` builds the default slot values: `1` in the centre, growing to `100` at both edges.
+
+## Accessibility
+
+The board is a named region. Drop ball uses `aria-disabled` when the board is full so focus stays on the button. Peg flash and sound are toggle buttons with `aria-pressed`. Landings are announced in a polite live region.
+
+#### Keyboard Interactions
+
+| Key     | Description                                      |
+| ------- | ------------------------------------------------ |
+| `Tab`   | Moves focus between Drop ball and the toggles.   |
+| `Enter` | Drops a ball, or toggles the focused setting.    |
+| `Space` | Drops a ball, or toggles the focused setting.    |

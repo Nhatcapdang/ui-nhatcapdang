@@ -5,7 +5,7 @@
 // toggle and the small state label above a readout.
 
 import { Button } from "@/components/ui/button"
-import { ActionSwapCascadeIcon } from "@/components/ui/casino/mines/action-swap-cascade"
+
 // import { Button } from "@/components/motion/button"
 import {
   Tooltip,
@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils"
 import { Check, Volume2, VolumeX, X } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
 import { memo, useCallback, useLayoutEffect, useRef } from "react"
+import { ActionSwapCascadeIcon } from "../../action-swap"
 
 // Presses this soon after a round starts or ends are the same press repeated
 // (a double tap, a held key), not the next action (ms).

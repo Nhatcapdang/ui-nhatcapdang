@@ -1,7 +1,6 @@
 "use client"
 
 import { EASE_OUT } from "@/lib/ease"
-import { useLocale } from "@/lib/locale"
 import { cn } from "@/lib/utils"
 import { animate, motion, useInView, useReducedMotion } from "motion/react"
 import { useEffect, useMemo, useRef, useState } from "react"
@@ -38,8 +37,8 @@ export interface NumberTickerProps {
   /** Classes merged onto each rolling digit. */
   digitClassName?: string
   /**
-   * Insert locale group separators. `true` uses the `LocaleProvider` locale
-   * (or the runtime default without one); a BCP 47 tag such as `"de-DE"` pins it.
+   * Insert locale group separators. `true` uses the runtime default locale;
+   * a BCP 47 tag such as `"de-DE"` pins it.
    */
   locale?: boolean | string
   /** Custom formatter. Client-only - server components must use `locale` instead. */
@@ -68,7 +67,6 @@ export function NumberTicker({
   const containerRef = useRef<HTMLSpanElement>(null)
   const inView = useInView(containerRef, { once: true, amount: 0.6 })
   const [armed, setArmed] = useState(!startOnView || !animateOnMount)
-  const { locale: contextLocale } = useLocale()
 
   if (startOnView && inView && !armed) {
     setArmed(true)
@@ -82,7 +80,7 @@ export function NumberTicker({
       ? format(rounded)
       : locale
         ? rounded.toLocaleString(
-            typeof locale === "string" ? locale : contextLocale,
+            typeof locale === "string" ? locale : undefined,
             {
               minimumFractionDigits: places,
               maximumFractionDigits: places,
@@ -90,7 +88,7 @@ export function NumberTicker({
           )
         : rounded.toFixed(places)
     return pad ? formatted.padStart(pad, "0") : formatted
-  }, [value, pad, decimals, format, locale, contextLocale])
+  }, [value, pad, decimals, format, locale])
   const glyphs = useMemo(() => {
     const chars = text.split("")
     // Key by place value (position from the right): a changing digit keeps its

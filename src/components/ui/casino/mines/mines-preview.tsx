@@ -4,6 +4,7 @@ import {
   useControls,
   useCustomizeContext,
 } from "@/components/ui/card-component/customize-ctx"
+import { motion } from "motion/react"
 import { lazy } from "react"
 
 const Mines = lazy(() =>
@@ -44,14 +45,16 @@ export function MinesPreview() {
   const mineCount = Math.min(mines, size * size - 1)
   const { store } = useCustomizeContext()
   return (
-    <Mines
-      key={`${size}-${mineCount}`}
-      size={size}
-      defaultMines={mineCount}
-      sound={sound}
-      onSoundChange={(next) => store.set("sound", next)}
-      showResult={showResult}
-      className="my-10 max-w-sm"
-    />
+    <motion.div layoutId="mines-preview">
+      <Mines
+        key={`${size}-${mineCount}`}
+        size={size}
+        defaultMines={mineCount}
+        sound={sound}
+        onSoundChange={(next) => store.set("sound", next)}
+        showResult={showResult}
+        className="my-10 max-w-sm"
+      />
+    </motion.div>
   )
 }

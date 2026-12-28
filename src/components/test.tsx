@@ -10,7 +10,7 @@ import CardComponent from "./ui/card-component"
 import { ComponentCard } from "./ui/card-component/component-card"
 import { CustomizeProvider } from "./ui/card-component/customize-ctx"
 
-import { Suspense } from "react"
+import { Suspense, useState } from "react"
 import Lanyard from "./lanyard"
 import {
   Carousel,
@@ -21,6 +21,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "./ui/carousel"
+import { Plinko } from "./ui/casino/plinko"
 import ImageTrail from "./ui/cursors/trailing-image"
 import { trailingImageMeta } from "./ui/cursors/trailing-image-meta"
 import { TrailingImagePreview } from "./ui/cursors/trailing-image-preview"
@@ -28,12 +29,41 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from "./ui/hover-card"
 import LinkPreview from "./ui/link-preview"
 import OrbitFlipSlider from "./ui/scroll/orbit-flip-slider"
 import { SwingGrid } from "./ui/scroll/swing-grid"
+import { Tabs, TabsList, TabsTrigger } from "./ui/tabs"
 import { RotatingText } from "./ui/texts/rotating-text"
 import { rotatingTextMeta } from "./ui/texts/rotating-text-meta"
 
 export default function Test() {
+  const ROW_COUNTS = ["8", "12", "16"]
+
+  const [rows, setRows] = useState("12")
+  const [score, setScore] = useState(0)
+  const [drops, setDrops] = useState(0)
+
   return (
     <div>
+      <div className="flex w-full max-w-xl flex-col items-center gap-3">
+        <Tabs value={rows} onValueChange={setRows}>
+          <TabsList>
+            {ROW_COUNTS.map((count) => (
+              <TabsTrigger key={count} value={count}>
+                {count} rows
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+        <p className="text-sm text-muted-foreground tabular-nums">
+          Score <span className="font-medium text-foreground">{score}</span> ·{" "}
+          {drops} {drops === 1 ? "ball" : "balls"}
+        </p>
+        <Plinko
+          rows={Number(rows)}
+          onLand={(_, value) => {
+            setScore((total) => total + Number(value))
+            setDrops((count) => count + 1)
+          }}
+        />
+      </div>
       <OrbitFlipSlider />
       <Carousel opts={{ loop: true, align: "center", scale: 0.8, visible: 3 }}>
         <CarouselContent className="-ml-1">

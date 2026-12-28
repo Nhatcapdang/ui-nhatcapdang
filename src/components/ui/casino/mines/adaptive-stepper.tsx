@@ -1,7 +1,6 @@
 "use client"
 
 import { EASE_OUT, SPRING_PRESS } from "@/lib/ease"
-import { formatNumber, useLocale, useMessages } from "@/lib/locale"
 import { mergeRefs } from "@/lib/merge-refs"
 import { cn } from "@/lib/utils"
 import { Minus, Plus } from "lucide-react"
@@ -24,7 +23,7 @@ import {
   type Ref,
 } from "react"
 
-/** English defaults. Override per instance with `labels`, or app-wide with `LocaleProvider`. */
+/** English defaults. Override per instance with `labels`. */
 export const adaptiveStepperMessages = {
   label: "Quantity",
   summary: "{label}. Current value: {value}",
@@ -44,7 +43,10 @@ type AdaptiveStepperContextValue = {
   atMax: boolean
   disabled: boolean
   reduce: boolean
-  t: (key: keyof AdaptiveStepperMessages & string) => string
+  t: (
+    key: keyof AdaptiveStepperMessages & string,
+    values?: Record<string, string | number>
+  ) => string
   decrement: (restoreFocus: boolean) => void
   increment: (restoreFocus: boolean) => void
   decrementRef: React.MutableRefObject<HTMLButtonElement | null>
@@ -104,7 +106,7 @@ export interface AdaptiveStepperProps {
   disabled?: boolean
   /** Form field name. Renders a hidden input carrying the value. */
   name?: string
-  /** Formats the value read to screen readers. Defaults to a locale number. */
+  /** Formats the value read to screen readers. Defaults to the number as text. */
   formatValueText?: (value: number) => string
   /** Classes merged onto the root fieldset. */
   className?: string
@@ -129,8 +131,14 @@ export function AdaptiveStepper({
   "aria-label": ariaLabelProp,
   labels,
 }: AdaptiveStepperProps) {
-  const t = useMessages("adaptiveStepper", adaptiveStepperMessages, labels)
-  const { locale } = useLocale()
+  const t = (
+    key: keyof AdaptiveStepperMessages,
+    values?: Record<string, string | number>
+  ) =>
+    formatStepperMessage(
+      labels?.[key] ?? adaptiveStepperMessages[key],
+      values
+    )
   const ariaLabel = ariaLabelProp ?? t("label")
   const reduce = useReducedMotion() ?? false
   const decrementRef = useRef<HTMLButtonElement>(null)
@@ -197,7 +205,7 @@ export function AdaptiveStepper({
   )
 
   const valueText =
-    formatValueText?.(currentValue) ?? formatNumber(currentValue, locale)
+    formatValueText?.(currentValue) ?? String(currentValue)
   const context = useMemo<AdaptiveStepperContextValue>(
     () => ({
       value: currentValue,
@@ -406,4 +414,15 @@ export function AdaptiveStepperValue({
 
 export function AdaptiveStepperIncrement(props: AdaptiveStepperActionProps) {
   return <StepperAction {...props} direction={1} />
+}
+
+function formatStepperMessage(
+  template: string,
+  values?: Record<string, string | number>
+) {
+  if (!values) return template
+  return template.replace(/\{(\w+)\}/g, (match, name: string) => {
+    const value = values[name]
+    return value === undefined ? match : String(value)
+  })
 }

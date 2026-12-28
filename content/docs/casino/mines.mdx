@@ -49,7 +49,7 @@ bunx --bun shadcn@latest add @nhatcapdang/mines.json
   </CodeBlockTab>
 </CodeBlockTabs>
 
-The CLI installs `motion`, `lucide-react`, `@mantine/hooks`, `@base-ui/react`, `@animate-ui/react`, `class-variance-authority`, `cn`, `clsx`, and `tailwind-merge`. It writes the Mines files, `button`, `tooltip`, and the lib helpers they import. It needs React 18 or 19 and Tailwind CSS v4.
+The CLI installs `motion`, `lucide-react`, `@mantine/hooks`, `@base-ui/react`, `@animate-ui/react`, `class-variance-authority`, `cn`, `clsx`, and `tailwind-merge`. It writes the Mines files, `components/ui/action-swap.tsx`, `button`, `tooltip`, and the lib helpers they import. It needs React 18 or 19 and Tailwind CSS v4.
 
 ## Usage
 
@@ -95,8 +95,7 @@ export function MinesPreview() {
       path={[
         "src/components/ui/casino/mines/index.tsx",
         "src/components/ui/casino/mines/game-parts.tsx",
-        "src/components/ui/casino/mines/action-swap.tsx",
-        "src/components/ui/casino/mines/action-swap-cascade.tsx",
+        "src/components/ui/action-swap.tsx",
         "src/components/ui/casino/mines/adaptive-stepper.tsx",
         "src/components/ui/casino/mines/number-ticker.tsx",
         "src/components/ui/button.tsx",
@@ -104,7 +103,6 @@ export function MinesPreview() {
         "src/lib/dev-warn.ts",
         "src/lib/ease.ts",
         "src/lib/game-sounds.ts",
-        "src/lib/locale.tsx",
         "src/lib/presence-gate.tsx",
         "src/lib/merge-refs.ts",
         "src/lib/audio-context.ts",

@@ -1,0 +1,159 @@
+---
+title: Action Swap
+description: A button steps through a list of labels and icons. Each press swaps the current item for the next. UI Nhatcapdang.
+---
+
+import { actionSwapMeta } from "@/components/ui/action-swap-meta"
+import { ActionSwapPreview } from "@/components/ui/action-swap-preview"
+
+<ComponentCard hiddenLink {...actionSwapMeta}>
+  <ActionSwapPreview />
+</ComponentCard>
+
+## Installation
+
+<CodeBlockTabs defaultValue="npm">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="npm">npm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="pnpm">pnpm</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="yarn">yarn</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="bun">bun</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="npm">
+
+```bash
+npx shadcn@latest add @nhatcapdang/action-swap.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="pnpm">
+
+```bash
+pnpm dlx shadcn@latest add @nhatcapdang/action-swap.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="yarn">
+
+```bash
+yarn dlx shadcn@latest add @nhatcapdang/action-swap.json
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="bun">
+
+```bash
+bunx --bun shadcn@latest add @nhatcapdang/action-swap.json
+```
+
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+The CLI installs `motion`, `@mantine/hooks`, `clsx`, and `tailwind-merge`, and writes `components/ui/action-swap.tsx`, `lib/ease.ts`, and `lib/utils.ts`. It needs React 18 or 19 and Tailwind CSS v4.
+
+## Usage
+
+Press the button to advance to the next item, wrapping at the end. Enter or Space does the same. `ActionSwapText` and `ActionSwapIcon` swap when their `value` changes. With reduced motion, the next item appears without the swap.
+
+<CodeBlockTabs defaultValue="Usage">
+  <CodeBlockTabsList>
+    <CodeBlockTabsTrigger value="Usage">Usage</CodeBlockTabsTrigger>
+    <CodeBlockTabsTrigger value="Code">Code</CodeBlockTabsTrigger>
+  </CodeBlockTabsList>
+  <CodeBlockTab value="Usage" className="h-full bg-sidebar [&_figure]:border-none">
+
+```tsx
+"use client"
+
+import { CheckIcon, CopyIcon } from "lucide-react"
+import { ActionSwapButton } from "@/components/ui/action-swap"
+
+const items = [
+  {
+    id: "copy",
+    label: "Copy",
+    icon: <CopyIcon aria-hidden="true" />,
+  },
+  {
+    id: "copied",
+    label: "Copied",
+    icon: <CheckIcon aria-hidden="true" />,
+  },
+]
+
+export function CopyAction() {
+  return <ActionSwapButton items={items} animation="cascade" />
+}
+```
+
+  </CodeBlockTab>
+  <CodeBlockTab value="Code" className="h-125" keepMounted>
+    <FileSource
+      path={[
+        "src/components/ui/action-swap.tsx",
+        "src/lib/ease.ts",
+        "src/lib/utils.ts",
+      ]}
+    />
+  </CodeBlockTab>
+</CodeBlockTabs>
+
+## Props
+
+`ActionSwapButton` forwards its ref to the `button`.
+
+### ActionSwapButton
+
+| Prop            | Type                                              | Default                         | What it does                                                                 |
+| --------------- | ------------------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------- |
+| `items`         | `ActionSwapItem[]`                                | —                               | States the button steps through, each with a label and optional icon.        |
+| `value`         | `string`                                          | —                               | Id of the shown item, for controlled use.                                    |
+| `defaultValue`  | `string`                                          | first item                      | Initial item id when uncontrolled.                                           |
+| `onValueChange` | `(value: string, item: ActionSwapItem) => void`   | —                               | Called with the next item's id and the item when a press advances it.        |
+| `variant`       | `"primary" \| "secondary" \| "outline" \| "ghost"` | `"secondary"`                   | Visual style of the button.                                                  |
+| `size`          | `"sm" \| "md" \| "lg" \| "icon"`                  | `"md"`                          | Button height and padding.                                                   |
+| `animation`     | `"blur" \| "roll" \| "cascade"`                   | `"blur"`                        | How the label and icon swap between items.                                   |
+| `iconOnly`      | `boolean`                                         | `true` when size is `"icon"`    | Show only the icon and use the label as the accessible name.                 |
+| `cycle`         | `boolean`                                         | `true`                          | Advance to the next item on each press, wrapping at the end.                 |
+| `className`     | `string`                                          | —                               | Classes merged onto the button.                                              |
+
+### ActionSwapText
+
+| Prop         | Type                            | Default  | What it does                                              |
+| ------------ | ------------------------------- | -------- | --------------------------------------------------------- |
+| `value`      | `string`                        | —        | Key for the current text. A new value plays the swap.     |
+| `children`   | `ReactNode`                     | —        | Text shown for the current value.                         |
+| `animation`  | `"blur" \| "roll" \| "cascade"` | `"blur"` | How the old text leaves and the new text enters.          |
+| `className`  | `string`                        | —        | Classes merged onto the root element.                     |
+
+### ActionSwapIcon
+
+| Prop         | Type                            | Default  | What it does                                                                 |
+| ------------ | ------------------------------- | -------- | ---------------------------------------------------------------------------- |
+| `value`      | `string`                        | —        | Key for the current icon. A new value plays the swap.                        |
+| `children`   | `ReactNode`                     | —        | Icon shown for the current value.                                            |
+| `animation`  | `"blur" \| "roll" \| "cascade"` | `"blur"` | How the old icon leaves and the new one enters. Cascade plays as roll.       |
+| `className`  | `string`                        | —        | Classes merged onto the root element.                                        |
+
+### ActionSwapCascadeButton
+
+Same props as `ActionSwapButton`, without `animation`. The swap always uses cascade.
+
+### ActionSwapCascadeText
+
+Same props as `ActionSwapText`, without `animation`. The swap always uses cascade.
+
+### ActionSwapCascadeIcon
+
+Same props as `ActionSwapIcon`, without `animation`. The swap always uses cascade.
+
+## Accessibility
+
+The button uses the active item's `ariaLabel`, or a string label when `iconOnly` is on. Cascade letters are hidden from readers; the whole label is announced.
+
+#### Keyboard Interactions
+
+| Key     | Description                         |
+| ------- | ----------------------------------- |
+| `Enter` | Advances to the next item.          |
+| `Space` | Advances to the next item.          |
