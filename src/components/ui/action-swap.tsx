@@ -422,11 +422,7 @@ export function ActionSwapButton({
           transition={layoutTransition}
           className="inline-flex shrink-0"
         >
-          <ActionSwapIcon
-            value={activeItem.id}
-            animation={animation}
-            className="h-4 w-4"
-          >
+          <ActionSwapIcon value={activeItem.id} animation={animation}>
             {activeItem.icon ?? null}
           </ActionSwapIcon>
         </motion.span>

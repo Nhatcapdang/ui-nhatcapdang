@@ -1,8 +1,28 @@
 'use client';
 import { cn } from '../../lib/utils';
 import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/react-dom';
+import {
+  useDisclosure,
+  useInputState,
+  useLocalStorage,
+  useOs,
+  useTimeout,
+  useWindowEvent,
+} from '@mantine/hooks';
+import { useHotkey } from '@tanstack/react-hotkeys';
 import { buttonVariants } from '../ui/button';
-import { CornerDownRightIcon, ThumbsDown, ThumbsUp } from 'lucide-react';
+import FluidTabs from '../ui/navigation/fluid-tabs';
+import {
+  PopoverForm,
+  PopoverFormSuccess,
+} from '../ui/popover-form';
+import {
+  CornerDownRightIcon,
+  FaceGrinning,
+  FaceNeutral,
+  FaceSlightlyFrowning,
+  FaceSlightlySmiling,
+} from 'lucide-react';
 import {
   type HTMLAttributes,
   type ReactNode,
@@ -13,8 +33,6 @@ import {
   useState,
   useTransition,
 } from 'react';
-import { Collapsible, CollapsibleContent } from '../ui/collapsible';
-import { cva } from 'class-variance-authority';
 import {
   actionResponse,
   blockFeedback,
@@ -22,21 +40,10 @@ import {
   type ActionResponse,
   type BlockFeedback,
   type PageFeedback,
+  type PageFeedbackOpinion,
 } from './schema';
 import { z } from 'zod/mini';
 import { usePathname } from 'fumadocs-core/framework';
-
-const rateButtonVariants = cva(
-  'inline-flex items-center gap-2 px-3 py-2 rounded-full font-medium border text-sm [&_svg]:size-4 disabled:cursor-not-allowed',
-  {
-    variants: {
-      active: {
-        true: 'bg-fd-accent text-fd-accent-foreground [&_svg]:fill-current',
-        false: 'text-fd-muted-foreground',
-      },
-    },
-  },
-);
 
 const pageFeedbackResult = z.extend(pageFeedback, {
   response: actionResponse,
@@ -45,6 +52,82 @@ const pageFeedbackResult = z.extend(pageFeedback, {
 const blockFeedbackResult = z.extend(blockFeedback, {
   response: actionResponse,
 });
+
+type PageFeedbackResult = z.infer<typeof pageFeedbackResult>;
+type BlockFeedbackResult = z.infer<typeof blockFeedbackResult>;
+
+const FEEDBACK_FACES: {
+  opinion: PageFeedbackOpinion;
+  label: string;
+  Icon: typeof FaceSlightlyFrowning;
+}[] = [
+  { opinion: 'awful', label: 'Not helpful', Icon: FaceSlightlyFrowning },
+  { opinion: 'bad', label: 'Could be better', Icon: FaceNeutral },
+  { opinion: 'good', label: 'Helpful', Icon: FaceSlightlySmiling },
+  { opinion: 'great', label: 'Very helpful', Icon: FaceGrinning },
+];
+
+const SUCCESS_CLOSE_MS = 1800;
+
+function parseStoredPageFeedback(value: string | undefined): PageFeedbackResult | null {
+  if (!value) return null;
+  try {
+    const result = pageFeedbackResult.safeParse(JSON.parse(value));
+    return result.success ? result.data : null;
+  } catch {
+    return null;
+  }
+}
+
+function parseStoredBlockFeedback(value: string | undefined): BlockFeedbackResult | null {
+  if (!value) return null;
+  try {
+    const result = blockFeedbackResult.safeParse(JSON.parse(value));
+    return result.success ? result.data : null;
+  } catch {
+    return null;
+  }
+}
+
+function FeedbackFaces({
+  activeIndex,
+  disabled,
+  onActiveIndexChange,
+}: {
+  activeIndex: number;
+  disabled?: boolean;
+  onActiveIndexChange: (index: number) => void;
+}) {
+  return (
+    <FluidTabs
+      activeIndex={activeIndex}
+      onActiveIndexChange={onActiveIndexChange}
+      className="w-auto max-w-none"
+      indicatorClassName="bg-blue-500 shadow-none dark:bg-blue-500"
+    >
+      <FluidTabs.List
+        aria-label="How helpful was this page?"
+        className="h-8 gap-0.5 bg-transparent p-0 dark:bg-transparent"
+      >
+        {FEEDBACK_FACES.map((face) => (
+          <FluidTabs.Tab
+            key={face.opinion}
+            label={face.label}
+            disabled={disabled}
+            className={cn(
+              'size-8 flex-none px-0 text-fd-muted-foreground',
+              'aria-selected:text-white',
+            )}
+          >
+            <FluidTabs.Icon>
+              <face.Icon aria-hidden="true" />
+            </FluidTabs.Icon>
+          </FluidTabs.Tab>
+        ))}
+      </FluidTabs.List>
+    </FluidTabs>
+  );
+}
 
 /**
  * A feedback component to be attached at the end of page
@@ -55,140 +138,219 @@ export function Feedback({
   onSendAction: (feedback: PageFeedback) => Promise<ActionResponse>;
 }) {
   const pathname = usePathname();
-  const { previous, setPrevious } = useSubmissionStorage(pathname, (v) => {
-    const result = pageFeedbackResult.safeParse(v);
-    return result.success ? result.data : null;
-  });
-  const [opinion, setOpinion] = useState<'good' | 'bad' | null>(null);
-  const [message, setMessage] = useState('');
+  const os = useOs();
+  const [open, openHandlers] = useDisclosure(false);
+  const [isPreview, previewHandlers] = useDisclosure(false);
+  const [opinionIndex, setOpinionIndex] = useState(-1);
+  const [message, setMessage] = useInputState('');
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const [previous, setPrevious, removePrevious] = useLocalStorage<PageFeedbackResult | null>({
+    key: `docs-feedback-${pathname}`,
+    defaultValue: null,
+    deserialize: parseStoredPageFeedback,
+  });
 
-  function submit(e?: SyntheticEvent) {
-    if (opinion == null) return;
+  const selectedFace = FEEDBACK_FACES[opinionIndex];
+  const canSubmit =
+    selectedFace != null && message.trim().length > 0 && !isPending && !showSuccess;
+  const shortcutLabel = os === 'macos' || os === 'ios' ? '⌘↵' : 'Ctrl+↵';
 
-    startTransition(async () => {
-      const feedback: PageFeedback = {
-        url: location.href,
-        opinion,
-        message,
-      };
+  const closeAfterSuccess = useTimeout(() => {
+    setShowSuccess(false);
+    openHandlers.close();
+    setOpinionIndex(-1);
+    setMessage('');
+    previewHandlers.close();
+  }, SUCCESS_CLOSE_MS);
 
-      const response = await onSendAction(feedback);
-      setPrevious({
-        response,
-        ...feedback,
-      });
+  function handleOpenChange(next: boolean) {
+    if (next) {
+      openHandlers.open();
+      return;
+    }
+
+    closeAfterSuccess.clear();
+    openHandlers.close();
+    setShowSuccess(false);
+    previewHandlers.close();
+    setErrorMessage(null);
+
+    if (!previous) {
+      setOpinionIndex(-1);
       setMessage('');
-      setOpinion(null);
-    });
-
-    e?.preventDefault();
+    }
   }
 
-  const activeOpinion = previous?.opinion ?? opinion;
+  function handleFaceChange(index: number) {
+    if (previous) return;
+    setOpinionIndex(index);
+    setErrorMessage(null);
+    if (!open) openHandlers.open();
+  }
+
+  function submit(e?: SyntheticEvent) {
+    e?.preventDefault();
+    if (!canSubmit || selectedFace == null) return;
+
+    startTransition(async () => {
+      const parsed = pageFeedback.safeParse({
+        url: location.href,
+        opinion: selectedFace.opinion,
+        message: message.trim(),
+      });
+
+      if (!parsed.success) {
+        setErrorMessage('Please add a short note before sending.');
+        return;
+      }
+
+      try {
+        const response = await onSendAction(parsed.data);
+        setPrevious({
+          response,
+          ...parsed.data,
+        });
+        setShowSuccess(true);
+        closeAfterSuccess.start();
+      } catch {
+        setErrorMessage('Could not send feedback. Please try again.');
+      }
+    });
+  }
+
+  useHotkey('Escape', () => handleOpenChange(false), {
+    enabled: open,
+    ignoreInputs: false,
+  });
+
+  useHotkey('Mod+Enter', () => submit(), {
+    enabled: open && canSubmit,
+    ignoreInputs: false,
+    preventDefault: true,
+  });
+
+  const collapsedTrigger = previous ? (
+    <div className="flex items-center gap-3 rounded-full border bg-fd-card px-4 py-2 text-sm shadow-lg">
+      <p className="font-medium">Thanks for the feedback!</p>
+      {previous.response.githubUrl ? (
+        <a
+          href={previous.response.githubUrl}
+          rel="noreferrer noopener"
+          target="_blank"
+          className="text-fd-muted-foreground underline-offset-4 hover:underline"
+        >
+          View on GitHub
+        </a>
+      ) : null}
+      <button
+        type="button"
+        className="text-fd-muted-foreground underline-offset-4 hover:underline"
+        onClick={() => {
+          removePrevious();
+          setOpinionIndex(-1);
+          setMessage('');
+        }}
+      >
+        Submit again
+      </button>
+    </div>
+  ) : (
+    <div className="flex items-center gap-4 rounded-full border bg-fd-card px-4 py-1.5 shadow-lg">
+      <p className="text-sm font-medium">Was this helpful?</p>
+      <FeedbackFaces
+        activeIndex={-1}
+        onActiveIndexChange={handleFaceChange}
+      />
+    </div>
+  );
 
   return (
-    <Collapsible
-      open={opinion !== null || previous !== null}
-      onOpenChange={(v) => {
-        if (!v) setOpinion(null);
-      }}
-      className="border-y py-3"
-    >
-      <div className="flex flex-row items-center gap-2">
-        <p className="text-sm font-medium pe-2">How is this guide?</p>
-        <button
-          disabled={previous !== null}
-          className={cn(
-            rateButtonVariants({
-              active: activeOpinion === 'good',
-            }),
-          )}
-          onClick={() => {
-            setOpinion('good');
-          }}
-        >
-          <ThumbsUp />
-          Good
-        </button>
-        <button
-          disabled={previous !== null}
-          className={cn(
-            rateButtonVariants({
-              active: activeOpinion === 'bad',
-            }),
-          )}
-          onClick={() => {
-            setOpinion('bad');
-          }}
-        >
-          <ThumbsDown />
-          Bad
-        </button>
-      </div>
-      <CollapsibleContent className="mt-3">
-        {previous ? (
-          <div className="px-3 py-6 flex flex-col items-center gap-3 bg-fd-card text-fd-muted-foreground text-sm text-center rounded-xl">
-            <p>Thank you for your feedback!</p>
-            <div className="flex flex-row items-center gap-2">
-              <a
-                href={previous.response?.githubUrl}
-                rel="noreferrer noopener"
-                target="_blank"
-                className={cn(
-                  buttonVariants({
-                    variant: 'default',
-                  }),
-                  'text-xs',
-                )}
-              >
-                View on GitHub
-              </a>
+    <div className="relative z-50 overflow-visible border-y py-3">
+      <PopoverForm
+        title="Was this helpful?"
+        open={open}
+        setOpen={handleOpenChange}
+        showSuccess={showSuccess}
+        hideTitle
+        width="min(100%, 420px)"
+        height="340px"
+        className="z-50 justify-start"
+        trigger={collapsedTrigger}
+        openChild={
+          <form className="flex h-full flex-col" onSubmit={submit}>
+            <div className="flex items-center justify-between gap-3 px-4 pt-3.5">
+              <p className="text-sm font-medium">Was this helpful?</p>
+              <FeedbackFaces
+                activeIndex={opinionIndex}
+                onActiveIndexChange={handleFaceChange}
+              />
+            </div>
 
+            <div className="mt-4 flex items-center justify-between px-4">
+              <span className="text-[11px] font-medium tracking-[0.14em] text-fd-muted-foreground uppercase">
+                Feedback
+              </span>
               <button
-                className={cn(
-                  buttonVariants({
-                    variant: 'secondary',
-                  }),
-                  'text-xs',
-                )}
-                onClick={() => {
-                  setOpinion(previous.opinion);
-                  setPrevious(null);
-                }}
+                type="button"
+                className="rounded-full bg-fd-secondary px-2.5 py-0.5 text-[11px] font-medium text-fd-muted-foreground"
+                onClick={previewHandlers.toggle}
               >
-                Submit Again
+                {isPreview ? 'Edit' : 'Preview'}
               </button>
             </div>
-          </div>
-        ) : (
-          <form className="flex flex-col gap-3" onSubmit={submit}>
-            <textarea
-              autoFocus
-              required
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              className="border rounded-lg bg-fd-secondary text-fd-secondary-foreground p-3 resize-none focus-visible:outline-hidden placeholder:text-fd-muted-foreground"
-              placeholder="Leave your feedback..."
-              onKeyDown={(e) => {
-                // keyCode 229: Safari fires `compositionend` before this keydown, `isComposing` is already false
-                if (e.nativeEvent.isComposing || e.keyCode === 229) return;
-                if (!e.shiftKey && e.key === 'Enter') {
-                  submit(e);
-                }
-              }}
-            />
-            <button
-              type="submit"
-              className={cn(buttonVariants({ variant: 'outline' }), 'w-fit px-3')}
-              disabled={isPending}
-            >
-              Submit
-            </button>
+
+            <div className="relative mx-4 mt-2 min-h-0 flex-1">
+              {isPreview ? (
+                <div className="h-full overflow-auto rounded-xl border bg-fd-secondary p-3 text-sm whitespace-pre-wrap text-fd-secondary-foreground">
+                  {message.trim() ? message : 'Your feedback...'}
+                </div>
+              ) : (
+                <textarea
+                  autoFocus
+                  required
+                  value={message}
+                  onChange={setMessage}
+                  aria-label="Your feedback"
+                  placeholder="Your feedback..."
+                  className="h-full w-full resize-none rounded-xl border bg-fd-secondary p-3 pb-7 text-sm text-fd-secondary-foreground outline-none placeholder:text-fd-muted-foreground focus-visible:outline-hidden"
+                />
+              )}
+              <span className="pointer-events-none absolute end-3 bottom-2 text-[11px] text-fd-muted-foreground">
+                {shortcutLabel} supported
+              </span>
+            </div>
+
+            {errorMessage ? (
+              <p className="px-4 pt-2 text-xs text-fd-muted-foreground">{errorMessage}</p>
+            ) : null}
+
+            <div className="mt-3 flex items-center justify-between gap-3 border-t px-4 py-3">
+              <p className="text-xs text-fd-muted-foreground">We appreciate your input.</p>
+              <button
+                type="submit"
+                disabled={!canSubmit}
+                className={cn(
+                  'rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
+                  canSubmit
+                    ? 'bg-foreground text-background'
+                    : 'bg-fd-secondary text-fd-muted-foreground',
+                )}
+              >
+                {isPending ? 'Sending…' : 'Send Feedback'}
+              </button>
+            </div>
           </form>
-        )}
-      </CollapsibleContent>
-    </Collapsible>
+        }
+        successChild={
+          <PopoverFormSuccess
+            title="Thanks for the feedback!"
+            description="We appreciate your input."
+          />
+        }
+      />
+    </div>
   );
 }
 
@@ -279,11 +441,6 @@ export function FeedbackText({ onSendAction, children }: FeedbackTextProps) {
     _setPopup({ mode: 'tooltip', range, selection: selectionText, blockId });
   });
 
-  const closeOnEscape = useEffectEvent((event: KeyboardEvent) => {
-    if (popup === null) return;
-    if (event.key === 'Escape') closePopup();
-  });
-
   const closeOnPointerDown = useEffectEvent((event: PointerEvent) => {
     const target = event.target;
     if (popup === null || !(target instanceof Node)) return;
@@ -298,6 +455,13 @@ export function FeedbackText({ onSendAction, children }: FeedbackTextProps) {
     closePopup();
   });
 
+  useHotkey('Escape', () => closePopup(), {
+    enabled: popup !== null,
+    ignoreInputs: false,
+  });
+
+  useWindowEvent('pointerdown', closeOnPointerDown);
+
   useEffect(() => {
     let frame: number | null = null;
 
@@ -311,12 +475,8 @@ export function FeedbackText({ onSendAction, children }: FeedbackTextProps) {
     }
 
     document.addEventListener('selectionchange', scheduleSelectionPopover);
-    document.addEventListener('keydown', closeOnEscape);
-    document.addEventListener('pointerdown', closeOnPointerDown);
 
     return () => {
-      document.removeEventListener('keydown', closeOnEscape);
-      document.removeEventListener('pointerdown', closeOnPointerDown);
       document.removeEventListener('selectionchange', scheduleSelectionPopover);
       if (frame !== null) window.cancelAnimationFrame(frame);
     };
@@ -382,27 +542,28 @@ function FeedbackTextForm({
   onClose: () => void;
 }) {
   const pathname = usePathname();
-  const { previous, setPrevious } = useSubmissionStorage(`${pathname}-${blockId}`, (v) => {
-    const result = blockFeedbackResult.safeParse(v);
-    if (result.success) return result.data;
-    return null;
+  const [previous, setPrevious, removePrevious] = useLocalStorage<BlockFeedbackResult | null>({
+    key: `docs-feedback-${pathname}-${blockId}`,
+    defaultValue: null,
+    deserialize: parseStoredBlockFeedback,
   });
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useInputState('');
   const [isPending, startTransition] = useTransition();
 
   function submit(e?: SyntheticEvent) {
     startTransition(async () => {
-      const feedback: BlockFeedback = {
+      const parsed = blockFeedback.safeParse({
         blockId,
         blockBody: selection,
         url: location.href,
         message,
-      };
+      });
+      if (!parsed.success) return;
 
-      const response = await onSendAction(feedback);
+      const response = await onSendAction(parsed.data);
       setPrevious({
         response,
-        ...feedback,
+        ...parsed.data,
       });
       setMessage('');
     });
@@ -443,7 +604,7 @@ function FeedbackTextForm({
               'text-xs',
             )}
             onClick={() => {
-              setPrevious(null);
+              removePrevious();
             }}
           >
             Submit Again
@@ -462,7 +623,7 @@ function FeedbackTextForm({
         autoFocus
         required
         value={message}
-        onChange={(e) => setMessage(e.target.value)}
+        onChange={setMessage}
         className="border rounded-lg bg-fd-secondary text-fd-secondary-foreground p-3 resize-none focus-visible:outline-hidden placeholder:text-fd-muted-foreground"
         placeholder="Leave your feedback..."
         onKeyDown={(e) => {
@@ -493,28 +654,4 @@ function FeedbackTextForm({
       </div>
     </form>
   );
-}
-
-function useSubmissionStorage<Result>(key: string, validate: (v: unknown) => Result | null) {
-  const storageKey = `docs-feedback-${key}`;
-  const [value, setValue] = useState<Result | null>(null);
-  const validateCallback = useEffectEvent(validate);
-
-  useEffect(() => {
-    const item = localStorage.getItem(storageKey);
-    if (item === null) return;
-    const validated = validateCallback(JSON.parse(item));
-
-    if (validated !== null) setValue(validated);
-  }, [storageKey]);
-
-  return {
-    previous: value,
-    setPrevious(result: Result | null) {
-      if (result) localStorage.setItem(storageKey, JSON.stringify(result));
-      else localStorage.removeItem(storageKey);
-
-      setValue(result);
-    },
-  };
 }

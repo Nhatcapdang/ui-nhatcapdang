@@ -39,6 +39,7 @@ type FluidTabsContextValue = {
   focusedIndex: number;
   setFocusedIndex: (index: number) => void;
   indicatorLayoutId: string;
+  indicatorClassName?: string;
 };
 
 const FluidTabsContext = createContext<FluidTabsContextValue | null>(null);
@@ -76,6 +77,7 @@ type FluidTabsRootProps = {
   activeIndex?: number;
   onActiveIndexChange?: (index: number) => void;
   className?: string;
+  indicatorClassName?: string;
 };
 
 function FluidTabsRoot({
@@ -84,6 +86,7 @@ function FluidTabsRoot({
   activeIndex: activeIndexProp,
   onActiveIndexChange,
   className,
+  indicatorClassName,
 }: FluidTabsRootProps) {
   const { activeIndex, setActiveIndex, focusedIndex, setFocusedIndex } = useTabSelection({
     defaultActiveIndex,
@@ -99,8 +102,16 @@ function FluidTabsRoot({
       focusedIndex,
       setFocusedIndex,
       indicatorLayoutId,
+      indicatorClassName,
     }),
-    [activeIndex, setActiveIndex, focusedIndex, setFocusedIndex, indicatorLayoutId],
+    [
+      activeIndex,
+      setActiveIndex,
+      focusedIndex,
+      setFocusedIndex,
+      indicatorLayoutId,
+      indicatorClassName,
+    ],
   );
 
   return (
@@ -188,7 +199,8 @@ function FluidTabsTab({
   onFocus,
   ...props
 }: FluidTabsTabProps) {
-  const { activeIndex, setActiveIndex, setFocusedIndex, indicatorLayoutId } = useFluidTabs();
+  const { activeIndex, setActiveIndex, setFocusedIndex, indicatorLayoutId, indicatorClassName } =
+    useFluidTabs();
   const { index } = useFluidTabSlot();
   const isSelected = activeIndex === index;
 
@@ -221,7 +233,10 @@ function FluidTabsTab({
       {isSelected ? (
         <motion.span
           layoutId={indicatorLayoutId}
-          className="absolute inset-0 block rounded-full bg-background shadow-sm dark:bg-white/[0.16]"
+          className={cn(
+            "absolute inset-0 block rounded-full bg-background shadow-sm dark:bg-white/[0.16]",
+            indicatorClassName,
+          )}
           transition={INDICATOR_SPRING}
           aria-hidden
         />

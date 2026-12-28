@@ -135,6 +135,7 @@ function ContactFormExampleView({
         height="390px"
         showCloseButton={formState !== "success"}
         showSuccess={formState === "success"}
+        className="z-50"
         openChild={
           <form
             onSubmit={(e) => {
@@ -250,9 +251,12 @@ const PopoverFormPreviewDemo = lazy(() =>
   loadPopoverForm().then((mod) => {
     function PopoverFormPreviewDemo() {
       return (
-        <div className="grid grid-cols-1 grid-rows-2 gap-4">
-          <ContactFormExampleView {...mod} />
+        <div
+          className="grid grid-cols-1 grid-rows-2 gap-4"
+          data-slot="popover-form"
+        >
           <ColorThemeSwitcherExampleView PopoverForm={mod.PopoverForm} />
+          <ContactFormExampleView {...mod} />
         </div>
       )
     }

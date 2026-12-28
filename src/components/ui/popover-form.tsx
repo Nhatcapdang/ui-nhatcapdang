@@ -1,8 +1,10 @@
 "use client"
 
+import { cn } from "@/lib/utils"
+import { useClickOutside } from "@mantine/hooks"
 import { ChevronUp, Loader } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
-import { ReactNode, RefObject, useEffect, useRef } from "react"
+import { ReactNode, useLayoutEffect, useRef, useState } from "react"
 
 type PopoverFormProps = {
   open: boolean
@@ -14,6 +16,10 @@ type PopoverFormProps = {
   height?: string
   showCloseButton?: boolean
   title: string
+  trigger?: ReactNode
+  inline?: boolean
+  hideTitle?: boolean
+  className?: string
 }
 
 export function PopoverForm({
@@ -26,36 +32,90 @@ export function PopoverForm({
   height = "192px",
   title = "Feedback",
   showCloseButton = false,
+  trigger,
+  inline = false,
+  hideTitle = false,
+  className,
 }: PopoverFormProps) {
-  const ref = useRef<HTMLDivElement>(null)
-  useClickOutside(ref, () => setOpen(false))
+  const wrapperRef = useRef<HTMLDivElement>(null)
+  const [openUp, setOpenUp] = useState(false)
+  const ref = useClickOutside<HTMLDivElement>(
+    () => setOpen(false),
+    undefined,
+    undefined,
+    open
+  )
+
+  useLayoutEffect(() => {
+    if (!open || inline) {
+      setOpenUp(false)
+      return
+    }
+
+    const node = wrapperRef.current
+    if (!node) return
+
+    const rect = node.getBoundingClientRect()
+    const popupHeight = Number.parseFloat(height) || 192
+    const overflowsBottom = rect.top + popupHeight > window.innerHeight - 8
+    const fitsAbove = rect.bottom - popupHeight >= 8
+    setOpenUp(overflowsBottom && fitsAbove)
+  }, [open, inline, height])
 
   return (
-    <div key={title} className="flex w-full items-center justify-center">
-      <motion.button
-        layoutId={`${title}-wrapper`}
-        onClick={() => setOpen(true)}
-        style={{ borderRadius: 8 }}
-        className="flex h-9 items-center border bg-white px-3 text-sm font-medium outline-none dark:bg-[#121212]"
-      >
-        <motion.span layoutId={`${title}-title`}>{title}</motion.span>
-      </motion.button>
+    <div
+      ref={wrapperRef}
+      key={title}
+      className={cn(
+        "relative flex w-full items-center justify-center overflow-visible",
+        inline && "justify-start",
+        className
+      )}
+    >
+      {(!inline || !open) &&
+        (trigger ? (
+          <motion.div
+            layoutId={`${title}-wrapper`}
+            inert={open && !inline ? true : undefined}
+            className={cn(open && !inline && "invisible")}
+            style={{ borderRadius: inline ? 999 : 8 }}
+          >
+            {trigger}
+          </motion.div>
+        ) : (
+          <motion.button
+            layoutId={`${title}-wrapper`}
+            onClick={() => setOpen(true)}
+            style={{ borderRadius: 8 }}
+            className="flex h-9 items-center border bg-white px-3 text-sm font-medium outline-none dark:bg-[#121212]"
+          >
+            <motion.span layoutId={`${title}-title`}>{title}</motion.span>
+          </motion.button>
+        ))}
       <AnimatePresence>
         {open && (
           <motion.div
             layoutId={`${title}-wrapper`}
-            className="absolute overflow-hidden bg-muted p-1 shadow-[0_0_0_1px_rgba(0,0,0,0.08),0px_1px_2px_rgba(0,0,0,0.04)] outline-none"
+            className={cn(
+              "overflow-hidden bg-muted p-1 shadow-[0_0_0_1px_rgba(0,0,0,0.08),0px_1px_2px_rgba(0,0,0,0.04)] outline-none",
+              inline ? "relative" : "absolute z-50",
+              !inline &&
+                trigger &&
+                (openUp ? "start-0 bottom-0" : "start-0 top-0")
+            )}
             ref={ref}
             style={{ borderRadius: 10, width, height }}
           >
-            <motion.span
-              aria-hidden
-              className="absolute start-4 top-[17px] text-sm text-muted-foreground data-[success]:text-transparent"
-              layoutId={`${title}-title`}
-              data-success={showSuccess}
-            >
-              {title}
-            </motion.span>
+            {!hideTitle && (
+              <motion.span
+                aria-hidden
+                className="absolute start-4 top-[17px] text-sm text-muted-foreground data-[success]:text-transparent"
+                layoutId={`${title}-title`}
+                data-success={showSuccess}
+              >
+                {title}
+              </motion.span>
+            )}
 
             {showCloseButton && (
               <div className="absolute start-1/2 -top-[5px] z-20 flex h-[26px] w-[12px] -translate-x-1/2 transform items-center justify-center rtl:translate-x-1/2">
@@ -143,26 +203,6 @@ export function PopoverFormButton({
       </AnimatePresence>
     </button>
   )
-}
-
-const useClickOutside = (
-  ref: RefObject<HTMLElement | null>,
-  handleOnClickOutside: (event: MouseEvent | TouchEvent) => void
-) => {
-  useEffect(() => {
-    const listener = (event: MouseEvent | TouchEvent) => {
-      if (!ref.current || ref.current.contains(event.target as Node)) {
-        return
-      }
-      handleOnClickOutside(event)
-    }
-    document.addEventListener("mousedown", listener)
-    document.addEventListener("touchstart", listener)
-    return () => {
-      document.removeEventListener("mousedown", listener)
-      document.removeEventListener("touchstart", listener)
-    }
-  }, [ref, handleOnClickOutside])
 }
 
 export function PopoverFormSuccess({
