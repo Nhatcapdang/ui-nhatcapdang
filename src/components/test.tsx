@@ -96,6 +96,7 @@ export default function Test() {
               tags={["Buttons", "Drag", "Motion"]}
               related={["Download", "Receipt", "Fuse", "Magnetic"]}
               source={["src/components/ui/buttons/slide-commit.tsx"]}
+              href="/examples/buttons/slide-commit"
             >
               <SlideCommitPreview />
             </CustomizeProvider>
@@ -125,6 +126,7 @@ export default function Test() {
         tags={["Cursors", "Images", "Motion"]}
         related={["Trailing image"]}
         source={["src/components/ui/image-trail.tsx"]}
+        href="/examples/cursors/trailing-image"
       >
         <CardComponent>
           <ImageTrail className="flex h-full w-full" exit="ghost" tilt={20}>
