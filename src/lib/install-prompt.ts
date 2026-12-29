@@ -1,3 +1,4 @@
+import { i18n, localeFromPathname, localePath } from "@/lib/i18n"
 import myProfile from "@/my-profile.json"
 import {
   registryItemSchema,
@@ -11,7 +12,7 @@ export function toRegistryName(name: string) {
 }
 
 export function docsPathFromIndex(index: string, slug: string, locale: string) {
-  const prefix = locale === "cn" ? "/cn/docs" : "/docs"
+  const prefix = localePath("/docs", locale)
   const pattern = new RegExp(
     `\\]\\((${prefix}(?:/[^)\\s]+)*/${slug}\\.md|${prefix}/${slug}\\.md)\\)`
   )
@@ -21,7 +22,11 @@ export function docsPathFromIndex(index: string, slug: string, locale: string) {
 
 export function docsPathFromPathname(pathname: string, slug: string) {
   const path = pathname.replace(/\/$/, "") || "/"
-  if (path === `/docs/${slug}` || path === `/cn/docs/${slug}`) return path
+  if (
+    i18n.languages.some((locale) => path === localePath(`/docs/${slug}`, locale))
+  ) {
+    return path
+  }
   if (path.endsWith(`/${slug}`) && path.includes("/docs/")) return path
   return null
 }
@@ -155,7 +160,7 @@ export async function loadInstallPrompt({
   pathname: string
 }) {
   const slug = toRegistryName(name)
-  const locale = pathname.startsWith("/cn/") ? "cn" : "en"
+  const locale = localeFromPathname(pathname)
   const itemResponse = await fetch(`/r/${slug}.json`)
   if (!itemResponse.ok) {
     throw new Error(`Registry item "${slug}" was not found.`)

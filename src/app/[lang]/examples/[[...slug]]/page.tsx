@@ -1,7 +1,7 @@
 import { ExamplePreviewLayout } from "@/components/layouts/example-preview-layouts"
 import { CustomizeProvider } from "@/components/ui/card-component/customize-ctx"
-import { examples, getExample, localePath } from "@/lib/examples"
-import { i18n } from "@/lib/i18n"
+import { examples, getExample } from "@/lib/examples"
+import { i18n, localePath } from "@/lib/i18n"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 

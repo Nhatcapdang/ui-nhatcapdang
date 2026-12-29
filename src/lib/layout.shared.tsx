@@ -1,4 +1,4 @@
-import { i18n } from "@/lib/i18n"
+import { i18n, localePath } from "@/lib/i18n"
 import { zhTW } from "@fumadocs/language/zh-tw"
 import { uiTranslations } from "fumadocs-ui/i18n"
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared"
@@ -25,7 +25,7 @@ export function baseOptions(
           loading="eager"
         />
       ),
-      url: locale === i18n.defaultLanguage ? "/" : `/${locale}`,
+      url: localePath("/", locale),
       transparentMode: "always",
     },
     slots: {

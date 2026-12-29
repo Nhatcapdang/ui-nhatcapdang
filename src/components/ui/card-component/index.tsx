@@ -1,12 +1,11 @@
 "use client"
 
-import { localePath } from "@/lib/examples"
+import { localePath } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import DynamicLink from "fumadocs-core/dynamic-link"
 import { RotateCcw } from "lucide-react"
 import { motion, useReducedMotion } from "motion/react"
 import dynamic from "next/dynamic"
-import Link from "next/link"
 import { useParams, usePathname } from "next/navigation"
 import { Suspense, useState, useSyncExternalStore } from "react"
 import { Button } from "../button"
@@ -104,7 +103,7 @@ export default function CardComponent({
           transition={transition}
         >
           <DynamicLink
-            href={href}
+            href={localePath(href, lang)}
             className={cn(
               "flex min-w-0 flex-1 items-baseline gap-2 text-[16px] outline-none focus-visible:ring-2 focus-visible:ring-accent",
               { invisible: hiddenLink }

@@ -37,7 +37,6 @@ import { highlighterMeta } from "@/components/ui/texts/highlighter-meta"
 import { infiniteRibbonMeta } from "@/components/ui/texts/infinite-ribbon-meta"
 import { rotatingTextMeta } from "@/components/ui/texts/rotating-text-meta"
 import { hitboxMeta } from "@/components/ui/utilities/hitbox-meta"
-import { i18n } from "@/lib/i18n"
 import type { ComponentType } from "react"
 
 export interface ExamplePreviewModule {
@@ -300,10 +299,4 @@ export function getExample(slug: string) {
 
 export function getExampleByDocsHref(href: string) {
   return examplesByDocsHref.get(href)
-}
-
-export function localePath(pathname: string, locale: string) {
-  if (locale === i18n.defaultLanguage) return pathname
-  if (pathname === "/") return `/${locale}`
-  return `/${locale}${pathname}`
 }

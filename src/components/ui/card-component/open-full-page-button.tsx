@@ -1,8 +1,9 @@
 "use client"
 
-import { getExampleByDocsHref, localePath } from "@/lib/examples"
+import { getExampleByDocsHref } from "@/lib/examples"
+import { localePath } from "@/lib/i18n"
 import { DynamicLink } from "fumadocs-core/dynamic-link"
-import { Maximize2 } from "lucide-react"
+import { Scan } from "lucide-react"
 import { useParams } from "next/navigation"
 import { Button } from "../button"
 import {
@@ -35,7 +36,7 @@ export function OpenFullPageButton({ className }: { className?: string }) {
               nativeButton={false}
               render={<DynamicLink href={previewHref} rel="noreferrer" />}
             >
-              <Maximize2 aria-hidden="true" />
+              <Scan aria-hidden="true" />
             </Button>
           }
         />

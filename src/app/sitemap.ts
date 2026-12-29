@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next"
 import { statSync } from "node:fs"
 
-import { localePath } from "@/lib/examples"
-import { i18n } from "@/lib/i18n"
+import { i18n, localePath } from "@/lib/i18n"
 import { source } from "@/lib/source"
 import myProfile from "@/my-profile.json"
 
@@ -27,22 +26,15 @@ function languageAlternates(pathname: string) {
   }
 }
 
-function pathWithoutLocale(url: string, locale?: string) {
-  if (!locale || locale === i18n.defaultLanguage) {
-    return url
+function docsLanguageAlternates(slugs: string[]) {
+  return {
+    languages: Object.fromEntries(
+      i18n.languages.flatMap((locale) => {
+        const page = source.getPage(slugs, locale)
+        return page ? [[locale, absoluteUrl(page.url)]] : []
+      })
+    ),
   }
-
-  const prefix = `/${locale}`
-
-  if (url === prefix) {
-    return "/"
-  }
-
-  if (url.startsWith(`${prefix}/`)) {
-    return url.slice(prefix.length)
-  }
-
-  return url
 }
 
 function fileModified(absolutePath?: string) {
@@ -70,7 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: fileModified(page.absolutePath),
     changeFrequency: "weekly" as const,
     priority: page.slugs.length === 0 ? 0.8 : 0.6,
-    alternates: languageAlternates(pathWithoutLocale(page.url, page.locale)),
+    alternates: docsLanguageAlternates(page.slugs),
   }))
 
   return [...homeEntries, ...docsEntries]
