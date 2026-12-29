@@ -76,7 +76,7 @@ export interface ComponentCardMeta {
   tags: readonly string[]
   related: readonly string[]
   source?: readonly string[]
-  href?: string
+  href: string
 }
 
 export const SERVER_SNAPSHOT: Snapshot = { values: {}, controls: [] }

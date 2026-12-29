@@ -16,4 +16,5 @@ export const scrollReelMeta = {
     "src/components/ui/scroll/scroll-reel.tsx",
     "src/components/ui/scroll/name-reel.tsx",
   ],
+  href: "/docs/scroll/scroll-reel",
 } as const satisfies ComponentCardMeta

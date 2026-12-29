@@ -26,6 +26,7 @@ import {
 import { CopyPromptButton } from "./copy-prompt-button"
 import { CustomizeFields, useCustomizeContext } from "./customize-ctx"
 import { FileSource } from "./file-source"
+import { OpenFullPageButton } from "./open-full-page-button"
 
 // const TOOLS = [
 //   [MessageSquare, "Feedback"],
@@ -262,6 +263,7 @@ export default function CardPreviewDialog({
                   </TabsList>
                   <span className="mx-1 h-4 w-px shrink-0 bg-border" />
                   <Tools />
+                  <OpenFullPageButton className="shrink-0 rounded-full" />
                   <CopyPromptButton />
                 </div>
               </div>

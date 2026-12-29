@@ -1,8 +1,8 @@
 import { ComponentCard } from "../card-component/component-card"
 import { minesMeta } from "./mines/mines-meta"
-import { MinesPreview } from "./mines/mines-preview"
+import MinesPreview from "./mines/mines-preview"
 import { plinkoMeta } from "./plinko/plinko-meta"
-import { PlinkoPreview } from "./plinko/plinko-preview"
+import PlinkoPreview from "./plinko/plinko-preview"
 
 export default function Casino() {
   return (

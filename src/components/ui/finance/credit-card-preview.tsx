@@ -65,7 +65,7 @@ const controls = {
   },
 }
 
-export function CreditCardPreview() {
+export default function CreditCardPreview() {
   const { type, company, cardHolder, width, tilt } = useControls(controls)
 
   return (

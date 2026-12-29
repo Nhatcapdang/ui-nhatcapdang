@@ -75,7 +75,7 @@ export function PopoverForm({
       {(!inline || !open) &&
         (trigger ? (
           <motion.div
-            layoutId={`${title}-wrapper`}
+            // layoutId={`${title}-wrapper`}
             inert={open && !inline ? true : undefined}
             className={cn(open && !inline && "invisible")}
             style={{ borderRadius: inline ? 999 : 8 }}

@@ -44,11 +44,11 @@ const controls = {
   },
 }
 
-export function ScrollMorphHeroPreview() {
+export default function ScrollMorphHeroPreview() {
   const { count, length } = useControls(controls)
 
   return (
-    <div className="h-[min(125cqw,20rem)] w-full">
+    <div className="h-[min(125cqw,20rem)] w-full in-data-[slot=example-preview]:h-full">
       <ScrollMorphHero
         contained
         images={prints}

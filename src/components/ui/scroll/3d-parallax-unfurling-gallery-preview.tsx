@@ -21,12 +21,12 @@ const controls = {
   },
 }
 
-export function ParallaxUnfurlingGalleryPreview() {
+export default function ParallaxUnfurlingGalleryPreview() {
   const { length } = useControls(controls)
 
   return (
     <motion.div
-      className="h-[min(125cqw,20rem)] w-full"
+      className="h-[min(125cqw,20rem)] w-full in-data-[slot=example-preview]:h-full"
       layoutId="3d-parallax-unfurling-gallery-preview"
     >
       <ParallaxUnfurlingGallery contained length={length} />

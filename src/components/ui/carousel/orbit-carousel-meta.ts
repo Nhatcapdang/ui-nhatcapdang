@@ -7,4 +7,5 @@ export const orbitCarouselMeta = {
   tags: ["Images", "Keyboard"],
   related: [],
   source: ["src/components/ui/carousel/orbit-carousel.tsx"],
+  href: "/docs/carousel/orbit-carousel",
 } as const satisfies ComponentCardMeta

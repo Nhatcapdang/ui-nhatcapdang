@@ -7,4 +7,5 @@ export const invertedCursorMeta = {
   tags: ["Cursors", "Motion"],
   related: ["Cursor Cards", "Trailing Image", "Magnetic Text"],
   source: ["src/components/ui/cursors/inverted-cursor.tsx"],
+  href: "/docs/cursors/inverted-cursor",
 } as const satisfies ComponentCardMeta

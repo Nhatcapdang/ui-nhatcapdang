@@ -1,6 +1,6 @@
 import { ComponentCard } from "../card-component/component-card"
 import { hitboxMeta } from "./hitbox-meta"
-import { HitboxPreview } from "./hitbox-preview"
+import HitboxPreview from "./hitbox-preview"
 
 export default function Utilities() {
   return (

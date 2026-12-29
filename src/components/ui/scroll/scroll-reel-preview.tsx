@@ -60,7 +60,7 @@ const controls = {
   },
 }
 
-export function ScrollReelPreview() {
+export default function ScrollReelPreview() {
   const { length, photo, rotateX, rotateY, perspective, behind } =
     useControls(controls)
 

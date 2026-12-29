@@ -26,7 +26,7 @@ const controls = {
   },
 }
 
-export function ScrollBasedVelocityPreview() {
+export default function ScrollBasedVelocityPreview() {
   const { baseVelocity } = useControls(controls)
 
   return (

@@ -1,6 +1,6 @@
 import { ComponentCard } from "../card-component/component-card"
 import { footerMarqueeMeta } from "./footer-marquee-meta"
-import { FooterMarqueePreview } from "./footer-marquee-preview"
+import FooterMarqueePreview from "./footer-marquee-preview"
 
 export default function Footers() {
   return (

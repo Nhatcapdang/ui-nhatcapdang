@@ -7,4 +7,5 @@ export const popoverFormMeta = {
   tags: ["Form", "Motion"],
   related: [],
   source: ["src/components/ui/popover-form.tsx"],
+  href: "/docs/popover-form",
 } as const satisfies ComponentCardMeta

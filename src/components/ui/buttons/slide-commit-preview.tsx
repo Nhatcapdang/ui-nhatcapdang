@@ -52,7 +52,7 @@ const controls = {
   },
 }
 
-export function SlideCommitPreview() {
+export default function SlideCommitPreview() {
   const { threshold, resetAfter, text, pending, accent, uppercase } =
     useControls(controls)
   const label = uppercase ? text.toUpperCase() : text

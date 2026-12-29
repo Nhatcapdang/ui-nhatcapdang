@@ -10,4 +10,5 @@ export const pillNavbarMeta = {
     "src/components/ui/navigation/pill-navbar.tsx",
     "src/components/ui/navigation/pill-navbar.css",
   ],
+  href: "/docs/navigation/pill-navbar",
 } as const satisfies ComponentCardMeta

@@ -66,7 +66,7 @@ const controls = {
   },
 }
 
-export function ActionSwapPreview() {
+export default function ActionSwapPreview() {
   const { animation, variant, size } = useControls(controls)
 
   return (

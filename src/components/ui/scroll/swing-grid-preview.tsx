@@ -45,7 +45,7 @@ const controls = {
   },
 }
 
-export function SwingGridPreview() {
+export default function SwingGridPreview() {
   const { columns, tilt, columnSwing, rowSwing } = useControls(controls)
 
   return (

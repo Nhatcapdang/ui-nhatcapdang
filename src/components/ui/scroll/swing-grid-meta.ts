@@ -13,4 +13,5 @@ export const swingGridMeta = {
     "3D Parallax Unfurling Gallery",
   ],
   source: ["src/components/ui/scroll/swing-grid.tsx"],
+  href: "/docs/scroll/swing-grid",
 } as const satisfies ComponentCardMeta

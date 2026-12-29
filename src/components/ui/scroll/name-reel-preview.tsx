@@ -28,7 +28,7 @@ const controls = {
   },
 }
 
-export function NameReelPreview() {
+export default function NameReelPreview() {
   const { duration, photo } = useControls(controls)
 
   return (

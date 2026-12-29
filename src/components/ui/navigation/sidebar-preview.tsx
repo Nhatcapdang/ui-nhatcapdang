@@ -4,10 +4,10 @@ import { lazy } from "react"
 
 const SidebarPreviewDemo = lazy(() =>
   import("./sidebar-preview-demo").then((mod) => ({
-    default: mod.SidebarPreview,
+    default: mod.default,
   }))
 )
 
-export function SidebarPreview() {
+export default function SidebarPreview() {
   return <SidebarPreviewDemo />
 }

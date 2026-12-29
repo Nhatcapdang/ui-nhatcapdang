@@ -7,4 +7,5 @@ export const highlighterMeta = {
   tags: ["Texts", "Motion"],
   related: ["Rotating Text", "Circular Text", "Infinite Ribbon"],
   source: ["src/components/ui/texts/highlighter.tsx"],
+  href: "/docs/texts/highlighter",
 } as const satisfies ComponentCardMeta

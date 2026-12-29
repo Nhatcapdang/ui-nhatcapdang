@@ -119,7 +119,7 @@ Preview, at the top:
 
 ```mdx
 import { fluidTabsMeta } from "@/components/ui/navigation/fluid-tabs-meta"
-import { FluidTabsPreview } from "@/components/ui/navigation/fluid-tabs-preview"
+import FluidTabsPreview from "@/components/ui/navigation/fluid-tabs-preview"
 
 <ComponentCard hiddenLink {...fluidTabsMeta}>
   <FluidTabsPreview />

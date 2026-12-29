@@ -10,4 +10,5 @@ export const footerMarqueeMeta = {
     "src/components/ui/footers/footer-marquee.tsx",
     "src/components/ui/marquee.tsx",
   ],
+  href: "/docs/footers/footer-marquee",
 } as const satisfies ComponentCardMeta

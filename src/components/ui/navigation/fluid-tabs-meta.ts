@@ -10,4 +10,5 @@ export const fluidTabsMeta = {
     "src/components/ui/navigation/fluid-tabs.tsx",
     "src/components/ui/navigation/shared.ts",
   ],
+  href: "/docs/navigation/fluid-tabs",
 } as const satisfies ComponentCardMeta

@@ -7,4 +7,5 @@ export const stepperMeta = {
   tags: ["Steps", "Keyboard"],
   related: [],
   source: ["src/components/ui/stepper.tsx", "src/components/ui/direction.tsx"],
+  href: "/docs/stepper",
 } as const satisfies ComponentCardMeta

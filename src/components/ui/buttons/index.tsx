@@ -1,6 +1,6 @@
 import { ComponentCard } from "../card-component/component-card"
 import { slideCommitMeta } from "./slide-commit-meta"
-import { SlideCommitPreview } from "./slide-commit-preview"
+import SlideCommitPreview from "./slide-commit-preview"
 
 export default function Buttons() {
   return (

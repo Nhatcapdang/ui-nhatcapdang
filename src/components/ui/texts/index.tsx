@@ -1,12 +1,12 @@
 import { ComponentCard } from "../card-component/component-card"
 import { circularTextMeta } from "./circular-text-meta"
-import { CircularTextPreview } from "./circular-text-preview"
+import CircularTextPreview from "./circular-text-preview"
 import { highlighterMeta } from "./highlighter-meta"
-import { HighlighterPreview } from "./highlighter-preview"
+import HighlighterPreview from "./highlighter-preview"
 import { infiniteRibbonMeta } from "./infinite-ribbon-meta"
-import { InfiniteRibbonPreview } from "./infinite-ribbon-preview"
+import InfiniteRibbonPreview from "./infinite-ribbon-preview"
 import { rotatingTextMeta } from "./rotating-text-meta"
-import { RotatingTextPreview } from "./rotating-text-preview"
+import RotatingTextPreview from "./rotating-text-preview"
 
 export default function Texts() {
   return (

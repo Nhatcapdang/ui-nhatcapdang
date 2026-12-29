@@ -20,7 +20,7 @@ const controls = {
   },
 }
 
-export function OrbitCarouselPreview() {
+export default function OrbitCarouselPreview() {
   const { interval } = useControls(controls)
 
   return (

@@ -34,7 +34,7 @@ const controls = {
   },
 }
 
-export function PlinkoPreview() {
+export default function PlinkoPreview() {
   const { rows, pegFlash, sound } = useControls(controls)
   const { store } = useCustomizeContext()
   const [score, setScore] = useState(0)

@@ -13,4 +13,5 @@ export const nameReelMeta = {
     "Swing Grid",
   ],
   source: ["src/components/ui/scroll/name-reel.tsx"],
+  href: "/docs/scroll/name-reel",
 } as const satisfies ComponentCardMeta

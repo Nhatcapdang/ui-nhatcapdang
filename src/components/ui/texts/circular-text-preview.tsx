@@ -32,7 +32,7 @@ const controls = {
   },
 }
 
-export function CircularTextPreview() {
+export default function CircularTextPreview() {
   const { text, spinDuration, radius } = useControls(controls)
 
   return (

@@ -40,7 +40,7 @@ const controls = {
   },
 }
 
-export function MinesPreview() {
+export default function MinesPreview() {
   const { size, mines, sound, showResult } = useControls(controls)
   const mineCount = Math.min(mines, size * size - 1)
   const { store } = useCustomizeContext()

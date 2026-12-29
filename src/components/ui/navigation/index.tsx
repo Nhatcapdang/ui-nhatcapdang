@@ -1,14 +1,14 @@
 import { ComponentCard } from "../card-component/component-card"
 import { flowerMenuMeta } from "./flower-menu-meta"
-import { FlowerMenuPreview } from "./flower-menu-preview"
+import FlowerMenuPreview from "./flower-menu-preview"
 import { fluidTabsMeta } from "./fluid-tabs-meta"
-import { FluidTabsPreview } from "./fluid-tabs-preview"
+import FluidTabsPreview from "./fluid-tabs-preview"
 import { pillNavbarMeta } from "./pill-navbar-meta"
-import { PillNavbarPreview } from "./pill-navbar-preview"
+import PillNavbarPreview from "./pill-navbar-preview"
 import { smoothTabMeta } from "./smooth-tab-meta"
-import { SmoothTabPreview } from "./smooth-tab-preview"
+import SmoothTabPreview from "./smooth-tab-preview"
 import { speedDialMeta } from "./speed-dial-meta"
-import { SpeedDialPreview } from "./speed-dial-preview"
+import SpeedDialPreview from "./speed-dial-preview"
 
 export default function Navigation() {
   return (

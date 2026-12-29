@@ -2,7 +2,7 @@
 
 import { useControls } from "@/components/ui/card-component/customize-ctx"
 import { motion } from "motion/react"
-import { lazy } from "react"
+import { lazy, useLayoutEffect, useRef, useState } from "react"
 
 const HelixScrollGallery = lazy(() =>
   import("./helix-scroll-gallery").then((mod) => ({
@@ -74,15 +74,25 @@ const controls = {
   },
 }
 
-export function HelixScrollGalleryPreview() {
+export default function HelixScrollGalleryPreview() {
   const { spins, direction, travel, curved } = useControls(controls)
+  const ref = useRef<HTMLDivElement>(null)
+  const [isFullPage, setIsFullPage] = useState(false)
+
+  useLayoutEffect(() => {
+    setIsFullPage(Boolean(ref.current?.closest("[data-slot=example-preview]")))
+  }, [])
 
   return (
-    <motion.div className="w-full" layoutId="helix-scroll-gallery-preview">
+    <motion.div
+      ref={ref}
+      className={isFullPage ? "w-full" : "h-[420px] w-full"}
+      layoutId="helix-scroll-gallery-preview"
+    >
       <HelixScrollGallery
         images={images}
-        pin={false}
-        height={420}
+        pin={isFullPage}
+        height="100%"
         spins={spins}
         direction={direction as "left" | "right"}
         travel={travel as "spiral" | "spin"}

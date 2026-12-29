@@ -1,6 +1,6 @@
 import { ComponentCard } from "../card-component/component-card"
 import { creditCardMeta } from "./credit-card-meta"
-import { CreditCardPreview } from "./credit-card-preview"
+import CreditCardPreview from "./credit-card-preview"
 
 export default function Finance() {
   return (

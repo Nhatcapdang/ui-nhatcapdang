@@ -31,11 +31,11 @@ const controls = {
   },
 }
 
-export function OrbitFlipSliderPreview() {
+export default function OrbitFlipSliderPreview() {
   const { rotateSpeed, rotate, stopRotationOnHover } = useControls(controls)
 
   return (
-    <div className="h-[min(125cqw,20rem)] w-full">
+    <div className="h-[min(125cqw,20rem)] w-full in-data-[slot=example-preview]:h-full">
       <OrbitFlipSlider
         className="h-full"
         imageWidth={72}

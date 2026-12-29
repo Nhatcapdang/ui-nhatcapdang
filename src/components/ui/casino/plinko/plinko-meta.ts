@@ -18,4 +18,5 @@ export const plinkoMeta = {
     "src/lib/audio-context.ts",
     "src/lib/utils.ts",
   ],
+  href: "/docs/casino/plinko",
 } as const satisfies ComponentCardMeta

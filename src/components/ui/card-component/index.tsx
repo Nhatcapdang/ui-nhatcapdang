@@ -1,15 +1,18 @@
 "use client"
 
+import { localePath } from "@/lib/examples"
 import { cn } from "@/lib/utils"
+import DynamicLink from "fumadocs-core/dynamic-link"
 import { RotateCcw } from "lucide-react"
 import { motion, useReducedMotion } from "motion/react"
 import dynamic from "next/dynamic"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { useParams, usePathname } from "next/navigation"
 import { Suspense, useState, useSyncExternalStore } from "react"
 import { Button } from "../button"
 import { Skeleton } from "../skeleton"
 import { useCustomizeContext } from "./customize-ctx"
+import { OpenFullPageButton } from "./open-full-page-button"
 const CardPreviewDialog = dynamic(() => import("./card-preview-dialog"))
 
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -38,6 +41,7 @@ export default function CardComponent({
   className?: string
 }) {
   const { name, store, href } = useCustomizeContext()
+  const { lang } = useParams<{ lang: string }>()
   const pathname = usePathname()
   const reduceMotion = useReducedMotion()
   const alwaysRevealed = useSyncExternalStore(
@@ -99,17 +103,15 @@ export default function CardComponent({
           animate={{ opacity: revealed ? 1 : 0 }}
           transition={transition}
         >
-          <Link
-            href={
-              href || `${pathname}/${name.toLowerCase().replaceAll(" ", "-")}`
-            }
+          <DynamicLink
+            href={href}
             className={cn(
               "flex min-w-0 flex-1 items-baseline gap-2 text-[16px] outline-none focus-visible:ring-2 focus-visible:ring-accent",
               { invisible: hiddenLink }
             )}
           >
             <span className="text-ink truncate font-medium">{name}</span>
-          </Link>
+          </DynamicLink>
           <div className="flex items-center justify-end gap-2">
             <Button
               type="button"
@@ -122,6 +124,7 @@ export default function CardComponent({
               Replay
               <RotateCcw className="lucide lucide-rotate-ccw size-3.5" />
             </Button>
+            <OpenFullPageButton className="rounded-full" />
             <CardPreviewDialog>{children}</CardPreviewDialog>
           </div>
         </motion.div>

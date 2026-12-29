@@ -13,4 +13,5 @@ export const orbitFlipSliderMeta = {
     "Swing Grid",
   ],
   source: ["src/components/ui/scroll/orbit-flip-slider.tsx"],
+  href: "/docs/scroll/orbit-flip-slider",
 } as const satisfies ComponentCardMeta

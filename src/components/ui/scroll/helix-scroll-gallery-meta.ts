@@ -13,4 +13,5 @@ export const helixScrollGalleryMeta = {
     "Swing Grid",
   ],
   source: ["src/components/ui/scroll/helix-scroll-gallery.tsx"],
+  href: "/docs/scroll/helix-scroll-gallery",
 } as const satisfies ComponentCardMeta

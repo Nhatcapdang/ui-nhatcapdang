@@ -11,4 +11,5 @@ export const creditCardMeta = {
     "src/components/ui/interactive/spotlight.tsx",
     "src/components/ui/interactive/tilt.tsx",
   ],
+  href: "/docs/finance/credit-card",
 } as const satisfies ComponentCardMeta

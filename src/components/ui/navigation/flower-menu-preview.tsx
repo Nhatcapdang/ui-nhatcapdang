@@ -125,7 +125,7 @@ const controls = {
     label: "Menu Label",
   },
 }
-export function FlowerMenuPreview() {
+export default function FlowerMenuPreview() {
   const {
     backgroundColor,
     iconColor,

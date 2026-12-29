@@ -19,7 +19,7 @@ const controls = {
   },
 }
 
-export function SpotlightPreview() {
+export default function SpotlightPreview() {
   const { size } = useControls(controls)
 
   return (

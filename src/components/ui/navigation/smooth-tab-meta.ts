@@ -7,4 +7,5 @@ export const smoothTabMeta = {
   tags: ["Navigation", "Keyboard", "Motion"],
   related: ["Pill Navbar", "Flower Menu", "Fluid Tabs", "Speed Dial"],
   source: ["src/components/ui/navigation/smooth-tab.tsx"],
+  href: "/docs/navigation/smooth-tab",
 } as const satisfies ComponentCardMeta

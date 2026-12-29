@@ -1,6 +1,7 @@
-import { statSync } from "node:fs"
 import type { MetadataRoute } from "next"
+import { statSync } from "node:fs"
 
+import { localePath } from "@/lib/examples"
 import { i18n } from "@/lib/i18n"
 import { source } from "@/lib/source"
 import myProfile from "@/my-profile.json"
@@ -13,18 +14,6 @@ function absoluteUrl(pathname: string) {
   }
 
   return `${siteUrl}${pathname}`
-}
-
-function localePath(pathname: string, locale: string) {
-  if (locale === i18n.defaultLanguage) {
-    return pathname
-  }
-
-  if (pathname === "/") {
-    return `/${locale}`
-  }
-
-  return `/${locale}${pathname}`
 }
 
 function languageAlternates(pathname: string) {

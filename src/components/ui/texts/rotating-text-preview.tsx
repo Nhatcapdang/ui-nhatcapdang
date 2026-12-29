@@ -40,7 +40,7 @@ const controls = {
   },
 }
 
-export function RotatingTextPreview() {
+export default function RotatingTextPreview() {
   const { size, duration, boost, text } = useControls(controls)
 
   return (

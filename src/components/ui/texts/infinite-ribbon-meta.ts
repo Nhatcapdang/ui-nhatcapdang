@@ -7,4 +7,5 @@ export const infiniteRibbonMeta = {
   tags: ["Texts"],
   related: ["Rotating Text", "Circular Text", "Highlighter"],
   source: ["src/components/ui/texts/infinite-ribbon.tsx"],
+  href: "/docs/texts/infinite-ribbon",
 } as const satisfies ComponentCardMeta

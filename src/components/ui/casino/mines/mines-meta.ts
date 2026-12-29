@@ -22,4 +22,5 @@ export const minesMeta = {
     "src/lib/audio-context.ts",
     "src/lib/utils.ts",
   ],
+  href: "/docs/casino/mines",
 } as const satisfies ComponentCardMeta

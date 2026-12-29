@@ -22,7 +22,7 @@ const controls = {
   },
 }
 
-export function TiltPreview() {
+export default function TiltPreview() {
   const { rotationFactor, isRevese } = useControls(controls)
 
   return (

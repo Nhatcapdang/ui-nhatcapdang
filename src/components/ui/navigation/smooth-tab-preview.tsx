@@ -146,7 +146,7 @@ const DEFAULT_TABS: SwipeTabItem[] = [
     ),
   },
 ]
-export function SmoothTabPreview() {
+export default function SmoothTabPreview() {
   return (
     <motion.div
       className="@container w-full max-w-md min-w-0"

@@ -13,4 +13,5 @@ export const scrollMorphHeroMeta = {
     "3D Parallax Unfurling Gallery",
   ],
   source: ["src/components/ui/scroll/scroll-morph-hero.tsx"],
+  href: "/docs/scroll/scroll-morph-hero",
 } as const satisfies ComponentCardMeta

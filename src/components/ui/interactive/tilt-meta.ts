@@ -7,4 +7,5 @@ export const tiltMeta = {
   tags: ["Interactive", "Motion"],
   related: ["Spotlight"],
   source: ["src/components/ui/interactive/tilt.tsx"],
+  href: "/docs/interactive/tilt",
 } as const satisfies ComponentCardMeta

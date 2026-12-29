@@ -21,7 +21,7 @@ const controls = {
   },
 }
 
-export function MagneticTextPreview() {
+export default function MagneticTextPreview() {
   const { text, hoverText } = useControls(controls)
 
   return (

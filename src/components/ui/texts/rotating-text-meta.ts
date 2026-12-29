@@ -7,4 +7,5 @@ export const rotatingTextMeta = {
   tags: ["Texts", "Hover", "Motion"],
   related: ["Circular Text", "Highlighter", "Infinite Ribbon"],
   source: ["src/components/ui/texts/rotating-text.tsx"],
+  href: "/docs/texts/rotating-text",
 } as const satisfies ComponentCardMeta

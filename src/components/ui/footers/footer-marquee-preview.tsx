@@ -25,7 +25,7 @@ const controls = {
   },
 }
 
-export function FooterMarqueePreview() {
+export default function FooterMarqueePreview() {
   const { wordmark, speed } = useControls(controls)
 
   return (

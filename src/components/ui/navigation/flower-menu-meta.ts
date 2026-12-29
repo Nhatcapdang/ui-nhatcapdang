@@ -10,4 +10,5 @@ export const flowerMenuMeta = {
     "src/components/ui/navigation/flower-menu.tsx",
     "src/components/ui/navigation/flower-menu.css",
   ],
+  href: "/docs/navigation/flower-menu",
 } as const satisfies ComponentCardMeta

@@ -7,4 +7,5 @@ export const cloudOrbitMeta = {
   tags: ["Images", "Motion"],
   related: [],
   source: ["src/components/ui/cloud-orbit.tsx"],
+  href: "/docs/cloud-orbit",
 } as const satisfies ComponentCardMeta

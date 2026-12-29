@@ -124,9 +124,8 @@ export function HelixScrollGallery({
     const el = stageRef.current
     if (!el) return
     const read = () => {
-      const r = el.getBoundingClientRect()
-      const w = Math.round(r.width)
-      const h = Math.round(r.height)
+      const w = el.clientWidth
+      const h = el.clientHeight
       if (w > 0 && h > 0)
         setSize((s) =>
           Math.abs(s.w - w) > 1 || Math.abs(s.h - h) > 1 ? { w, h } : s
@@ -316,14 +315,17 @@ export function HelixScrollGallery({
       })
       io.observe(host)
     }
-    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("scroll", onScroll, {
+      passive: true,
+      capture: true,
+    })
     window.addEventListener("resize", onScroll)
     // First position straight away, without easing.
     targetRef.current = read()
     curRef.current = -1
     tick()
     return () => {
-      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("scroll", onScroll, { capture: true })
       window.removeEventListener("resize", onScroll)
       if (io) io.disconnect()
       if (raf) cancelAnimationFrame(raf)

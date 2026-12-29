@@ -155,7 +155,7 @@ const controls = {
   },
 }
 
-export function CloudOrbitPreview() {
+export default function CloudOrbitPreview() {
   const { duration, size } = useControls(controls)
 
   return (

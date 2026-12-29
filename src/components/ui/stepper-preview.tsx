@@ -155,15 +155,15 @@ const controls = {
   },
 }
 
-export function StepperHorizontalDemo() {
+function StepperHorizontalDemo() {
   return <StepperHorizontalDemoLazy />
 }
 
-export function StepperVerticalDemo() {
+function StepperVerticalDemo() {
   return <StepperVerticalDemoLazy />
 }
 
-export function StepperPreview() {
+export default function StepperPreview() {
   const { orientation } = useControls(controls)
   return (
     <>

@@ -28,11 +28,11 @@ const controls = {
   },
 }
 
-export function WorksWheelPreview() {
+export default function WorksWheelPreview() {
   const { length } = useControls(controls)
 
   return (
-    <div className="h-[min(125cqw,20rem)] w-full">
+    <div className="h-[min(125cqw,20rem)] w-full in-data-[slot=example-preview]:h-full">
       <WorksWheel contained items={works} length={length} />
     </div>
   )

@@ -27,6 +27,6 @@ const FluidTabsDemo = lazy(() =>
   })
 )
 
-export function FluidTabsPreview() {
+export default function FluidTabsPreview() {
   return <FluidTabsDemo />
 }

@@ -1,12 +1,12 @@
 import { ComponentCard } from "../card-component/component-card"
 import { cursorCardsMeta } from "./cursor-cards-meta"
-import { CursorCardsPreview } from "./cursor-cards-preview"
+import CursorCardsPreview from "./cursor-cards-preview"
 import { invertedCursorMeta } from "./inverted-cursor-meta"
-import { InvertedCursorPreview } from "./inverted-cursor-preview"
+import InvertedCursorPreview from "./inverted-cursor-preview"
 import { magneticTextMeta } from "./magnetic-text-meta"
-import { MagneticTextPreview } from "./magnetic-text-preview"
+import MagneticTextPreview from "./magnetic-text-preview"
 import { trailingImageMeta } from "./trailing-image-meta"
-import { TrailingImagePreview } from "./trailing-image-preview"
+import TrailingImagePreview from "./trailing-image-preview"
 
 export default function Cursors() {
   return (

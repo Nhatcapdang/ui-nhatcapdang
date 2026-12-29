@@ -7,4 +7,5 @@ export const hitboxMeta = {
   tags: ["Utilities", "Accessibility"],
   related: [],
   source: ["src/components/ui/utilities/hitbox.tsx"],
+  href: "/docs/utilities/hitbox",
 } as const satisfies ComponentCardMeta

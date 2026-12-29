@@ -41,12 +41,12 @@ const controls = {
   },
 }
 
-export function RadialScrollGalleryPreview() {
+export default function RadialScrollGalleryPreview() {
   const { visiblePercentage, scrollDuration } = useControls(controls)
 
   return (
     <motion.div
-      className="h-[min(125cqw,20rem)] w-full"
+      className="h-[min(125cqw,20rem)] w-full in-data-[slot=example-preview]:h-full"
       layoutId="radial-scroll-gallery-preview"
     >
       <RadialScrollGallery

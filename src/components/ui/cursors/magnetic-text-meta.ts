@@ -7,4 +7,5 @@ export const magneticTextMeta = {
   tags: ["Cursors"],
   related: ["Cursor Cards", "Trailing Image", "Inverted Cursor"],
   source: ["src/components/ui/cursors/magnetic-text.tsx"],
+  href: "/docs/cursors/magnetic-text",
 } as const satisfies ComponentCardMeta

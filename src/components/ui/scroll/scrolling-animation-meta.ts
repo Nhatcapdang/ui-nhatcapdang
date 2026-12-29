@@ -13,4 +13,5 @@ export const scrollingAnimationMeta = {
     "3D Parallax Unfurling Gallery",
   ],
   source: ["src/components/ui/scroll/scrolling-animation.tsx"],
+  href: "/docs/scroll/scrolling-animation",
 } as const satisfies ComponentCardMeta

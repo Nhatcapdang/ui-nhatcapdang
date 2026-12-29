@@ -361,7 +361,7 @@ function NavUser({ user }: { user: typeof data.user }) {
   )
 }
 
-export function SidebarPreview() {
+export default function SidebarPreview() {
   return (
     <div className="not-prose relative h-[42rem] overflow-hidden rounded-xl border [transform:translateZ(0)] [&_li]:list-none [&_ul]:m-0 [&_ul]:list-none [&_ul]:p-0">
       <SidebarProvider className="min-h-full">

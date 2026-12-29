@@ -90,7 +90,7 @@ const controls = {
   },
 }
 
-export function SpeedDialPreview() {
+export default function SpeedDialPreview() {
   const { numberOfItems, direction, triggerLabel } = useControls(controls)
 
   return (

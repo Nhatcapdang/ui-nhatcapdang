@@ -24,7 +24,7 @@ const controls = {
   },
 }
 
-export function PillNavbarPreview() {
+export default function PillNavbarPreview() {
   const { showClock, showModeSwitch, persistTheme } = useControls(controls)
 
   return (

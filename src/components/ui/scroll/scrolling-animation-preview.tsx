@@ -41,11 +41,11 @@ const controls = {
   },
 }
 
-export function ScrollingAnimationPreview() {
+export default function ScrollingAnimationPreview() {
   const { expandRadius, length } = useControls(controls)
 
   return (
-    <div className="h-[min(125cqw,20rem)] w-full">
+    <div className="h-[min(125cqw,20rem)] w-full in-data-[slot=example-preview]:h-full">
       <ScrollingAnimation
         contained
         images={prints}

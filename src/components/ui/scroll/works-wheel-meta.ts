@@ -13,4 +13,5 @@ export const worksWheelMeta = {
     "Scrolling Animation",
   ],
   source: ["src/components/ui/scroll/works-wheel.tsx"],
+  href: "/docs/scroll/works-wheel",
 } as const satisfies ComponentCardMeta

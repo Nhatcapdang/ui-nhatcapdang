@@ -7,4 +7,5 @@ export const spotlightMeta = {
   tags: ["Interactive", "Motion"],
   related: ["Tilt"],
   source: ["src/components/ui/interactive/spotlight.tsx"],
+  href: "/docs/interactive/spotlight",
 } as const satisfies ComponentCardMeta

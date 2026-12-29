@@ -34,7 +34,7 @@ const controls = {
   },
 }
 
-export function QuoteOrbitPreview() {
+export default function QuoteOrbitPreview() {
   const { autoPlay, draggable, frame, interval } = useControls(controls)
 
   return (

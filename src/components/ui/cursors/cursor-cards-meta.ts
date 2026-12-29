@@ -7,4 +7,5 @@ export const cursorCardsMeta = {
   tags: ["Cursors", "Motion"],
   related: ["Trailing Image", "Magnetic Text", "Inverted Cursor"],
   source: ["src/components/ui/cursors/cursor-cards.tsx"],
+  href: "/docs/cursors/cursor-cards",
 } as const satisfies ComponentCardMeta

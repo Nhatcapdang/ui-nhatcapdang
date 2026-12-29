@@ -10,4 +10,5 @@ export const speedDialMeta = {
     "src/components/ui/navigation/speed-dial.tsx",
     "src/components/ui/navigation/speed-dial.css",
   ],
+  href: "/docs/navigation/speed-dial",
 } as const satisfies ComponentCardMeta

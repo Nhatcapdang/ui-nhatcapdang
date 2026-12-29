@@ -63,7 +63,7 @@ const controls = {
   },
 }
 
-export function CursorCardsPreview() {
+export default function CursorCardsPreview() {
   const {
     proximityRange,
     illuminationRadius,

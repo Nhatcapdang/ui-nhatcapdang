@@ -219,34 +219,6 @@ function ContactFormExampleView({
   )
 }
 
-const ColorThemeSwitcherExampleLazy = lazy(() =>
-  loadPopoverForm().then((mod) => {
-    function ColorThemeSwitcherExample() {
-      return <ColorThemeSwitcherExampleView PopoverForm={mod.PopoverForm} />
-    }
-
-    return { default: ColorThemeSwitcherExample }
-  })
-)
-
-const ContactFormExampleLazy = lazy(() =>
-  loadPopoverForm().then((mod) => {
-    function ContactFormExample() {
-      return <ContactFormExampleView {...mod} />
-    }
-
-    return { default: ContactFormExample }
-  })
-)
-
-export function ColorThemeSwitcherExample() {
-  return <ColorThemeSwitcherExampleLazy />
-}
-
-export function ContactFormExample() {
-  return <ContactFormExampleLazy />
-}
-
 const PopoverFormPreviewDemo = lazy(() =>
   loadPopoverForm().then((mod) => {
     function PopoverFormPreviewDemo() {

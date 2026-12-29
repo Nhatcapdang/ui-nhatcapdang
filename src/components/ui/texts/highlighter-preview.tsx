@@ -74,7 +74,7 @@ const controls = {
   },
 }
 
-export function HighlighterPreview() {
+export default function HighlighterPreview() {
   const {
     action,
     color,

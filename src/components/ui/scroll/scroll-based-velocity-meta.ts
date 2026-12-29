@@ -13,4 +13,5 @@ export const scrollBasedVelocityMeta = {
     "Helix Scroll Gallery",
   ],
   source: ["src/components/ui/scroll/scroll-based-velocity.tsx"],
+  href: "/docs/scroll/scroll-based-velocity",
 } as const satisfies ComponentCardMeta

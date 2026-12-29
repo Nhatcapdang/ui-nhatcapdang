@@ -45,7 +45,7 @@ const controls = {
   },
 }
 
-export function HitboxPreview() {
+export default function HitboxPreview() {
   const { size, position, radius, debug } = useControls(controls)
   return (
     <motion.div layoutId="hitbox">

@@ -20,7 +20,7 @@ const controls = {
   },
 }
 
-export function InvertedCursorPreview() {
+export default function InvertedCursorPreview() {
   const { size } = useControls(controls)
 
   return (

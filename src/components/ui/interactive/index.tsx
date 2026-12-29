@@ -1,8 +1,8 @@
 import { ComponentCard } from "../card-component/component-card"
 import { spotlightMeta } from "./spotlight-meta"
-import { SpotlightPreview } from "./spotlight-preview"
+import SpotlightPreview from "./spotlight-preview"
 import { tiltMeta } from "./tilt-meta"
-import { TiltPreview } from "./tilt-preview"
+import TiltPreview from "./tilt-preview"
 
 export default function Interactive() {
   return (

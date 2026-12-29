@@ -7,4 +7,5 @@ export const quoteOrbitMeta = {
   tags: ["Keyboard"],
   related: [],
   source: ["src/components/ui/quote-orbit.tsx"],
+  href: "/docs/quote-orbit",
 } as const satisfies ComponentCardMeta

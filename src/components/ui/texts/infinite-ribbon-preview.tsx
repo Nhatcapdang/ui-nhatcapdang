@@ -41,7 +41,7 @@ const controls = {
   },
 }
 
-export function InfiniteRibbonPreview() {
+export default function InfiniteRibbonPreview() {
   const { repeat, duration, rotation, reverse } = useControls(controls)
 
   return (

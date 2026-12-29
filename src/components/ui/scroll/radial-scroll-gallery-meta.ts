@@ -13,4 +13,5 @@ export const radialScrollGalleryMeta = {
     "Name Reel",
   ],
   source: ["src/components/ui/scroll/radial-scroll-gallery.tsx"],
+  href: "/docs/scroll/radial-scroll-gallery",
 } as const satisfies ComponentCardMeta

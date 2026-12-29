@@ -11,4 +11,5 @@ export const actionSwapMeta = {
     "src/lib/ease.ts",
     "src/lib/utils.ts",
   ],
+  href: "/docs/action-swap",
 } as const satisfies ComponentCardMeta
